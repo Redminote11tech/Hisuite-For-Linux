@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window name="just_for_test" size="660,450" sizebox="4,4,6,6" caption="0,0,0,30" mininfo="660,480" maxinfo="660,480" showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33">
+	<Include source="font.xml" />
+	<VerticalLayout bkcolor="0xFFffffff" >
+		<HorizontalLayout height="38" bkcolor="0xFFececec">
+			<Text name="connect_wizard_title" text="连接设备" textid="IDS_CONNECTION_CONNECTEDDEVICES" textpadding="12,9,50,9" font="3" textcolor="#FF666666" />
+			<HorizontalLayout />
+			<Button name="connect_wizard_close_btn" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" width="20" padding="0,9,0,9" foreimage="file='rom_close_normal.png' " hotimage="file='rom_close_hover.png'" pushedimage="file='rom_close_hover.png'" selectedimage="file='rom_close_hover.png'"/>
+			<HorizontalLayout width="10"/>
+		</HorizontalLayout>
+		<!--分隔线-->
+		<Control height="1" bkcolor="#ffeaeaea"/>
+
+		<VerticalLayout  bkcolor="0xFFffffff" >
+			<TabLayout name="connect_wizard_tablayout">
+				<!--index 0 USB_HDB_STEP00 HDB连接向导页面 第0步-->
+				<VerticalLayout>
+					<HorizontalLayout height="19" padding="0,10,0,11">
+						<HorizontalLayout />
+						<Button name="connect_wizard_usb_hdb_00" width="19" height="19" normalimage="file='connect_wizard_step_1_sel.png'" hotimage="file='connect_wizard_step_1_sel.png'" pushedimage="file='connect_wizard_step_1_sel.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_hdb_01" width="19" height="19" normalimage="file='connect_wizard_step_2.png'" hotimage="file='connect_wizard_step_2.png'" pushedimage="file='connect_wizard_step_2.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_hdb_02" width="19" height="19" normalimage="file='connect_wizard_step_3.png'" hotimage="file='connect_wizard_step_3.png'" pushedimage="file='connect_wizard_step_3.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_hdb_03" width="19" height="19" normalimage="file='connect_wizard_step_4.png'" hotimage="file='connect_wizard_step_4.png'" pushedimage="file='connect_wizard_step_3.png'" />
+						<HorizontalLayout />
+					</HorizontalLayout>
+					
+					<HorizontalLayout height="330">
+						<VerticalLayout width="360" height="330" inset="50,60,0,0">
+							<Label name="" text="步骤一" textid="IDS_CONNECTION_STEPONE" width="310" height="14" textcolor="#ff333333" font="1" />
+							<Text name="" text="将手机与电脑通过USB连接，从手机顶部下滑进入通知栏，点击USB设置选择“传输文件”。" textid="IDS_OPEN_HDB_CONNECT_USB" width="310" padding="0,20,0,20" textcolor="#ff333333" font="3"/>
+						</VerticalLayout>
+						<VerticalLayout width="300" height="330" >
+							<Container name="connect_wizard_bkimage_hdb00" width="300" height="294" bkimage="file='connect_wizard_screen_bkimage.png' source='20,0,320,294'" />
+							<HorizontalLayout width="300" height="36" inset="0,10,0,0" >
+								<Control />
+								<Button name="connect_wizard_amotion_replay_btn" text="重播" textid="IDS_CONNECTION_REPLAY_MAC"  autoadaptwidth="true" height="16" align="center" font="1" textcolor="#ff007dff" disabledtextcolor="#ff999999" />
+								<Button name="connect_wizard_amotion_replay_btn"  width="15" height="16"  normalimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" hotimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" pushedimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" disabledimage="file='connect_wizard_amotion_again.png' dest='4,3,15,14'" />
+								<Control />
+							</HorizontalLayout>
+						</VerticalLayout>
+					</HorizontalLayout>
+
+					<HorizontalLayout height="41" inset="30,0,30,0">
+						<Control />
+						<Button name="connect_wizard_step_next" text="下一步" textid="IDS_COMMON_NEXT_MAC"  autoadaptwidth="true" height="16" padding="0,5,0,20" align="center" font="3" textcolor="#ff007dff" />
+						<Button name="connect_wizard_step_next"  width="11" height="16" padding="0,5,0,20" normalimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" hotimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" pushedimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" />
+					</HorizontalLayout>
+				</VerticalLayout>
+
+				<!--index 0 USB_HDB_STEP01 HDB连接向导页面 第1步-->
+				<VerticalLayout>
+					<HorizontalLayout height="19" padding="0,10,0,11">
+						<HorizontalLayout />
+                        <Button name="connect_wizard_usb_hdb_00" width="19" height="19" normalimage="file='connect_wizard_step_1.png'" hotimage="file='connect_wizard_step_1.png'" pushedimage="file='connect_wizard_step_1.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+                        <Button name="connect_wizard_usb_hdb_01" width="19" height="19" normalimage="file='connect_wizard_step_2_sel.png'" hotimage="file='connect_wizard_step_2_sel.png'" pushedimage="file='connect_wizard_step_2_sel.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_hdb_02" width="19" height="19" normalimage="file='connect_wizard_step_3.png'" hotimage="file='connect_wizard_step_3.png'" pushedimage="file='connect_wizard_step_3.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_hdb_03" width="19" height="19" normalimage="file='connect_wizard_step_4.png'" hotimage="file='connect_wizard_step_4.png'" pushedimage="file='connect_wizard_step_3.png'" />
+						<HorizontalLayout />
+					</HorizontalLayout>
+					
+					<HorizontalLayout height="330">
+						<VerticalLayout width="360" height="330" inset="50,60,0,0">
+							<Label name="" text="步骤二" textid="IDS_CONNECTION_STEPTWO" width="310" height="14" textcolor="#ff333333" font="1" />
+							<Text name="" text="点击进入[设置]，在搜索框输入“HDB”进行搜索，选择“允许通过HDB连接设备”。" textid="IDS_OPEN_HDB_CONNECT_MAC" width="310" padding="0,20,0,20" textcolor="#ff333333" font="3"/>
+							<Button name="connect_wizard_hdb_nofound" text="搜索不到HDB ?" textid="IDS_NO_SEARCH_HDB_MAC"  autoadaptwidth="true" height="16" textcolor="#ff007dff" font="3" />
+						</VerticalLayout>
+						<VerticalLayout width="300" height="330" >
+							<Container name="connect_wizard_bkimage_hdb01" width="300" height="294" bkimage="file='connect_wizard_screen_bkimage.png' source='20,0,320,294'" />
+							<HorizontalLayout width="300" height="36" inset="0,10,0,0" >
+								<Control />
+								<Button name="connect_wizard_amotion_replay_btn" text="重播" textid="IDS_CONNECTION_REPLAY_MAC"  autoadaptwidth="true" height="16" align="center" font="1" textcolor="#ff007dff" disabledtextcolor="#ff999999" />
+								<Button name="connect_wizard_amotion_replay_btn"  width="15" height="16"  normalimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" hotimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" pushedimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" disabledimage="file='connect_wizard_amotion_again.png' dest='4,3,15,14'" />
+								<Control />
+							</HorizontalLayout>
+						</VerticalLayout>
+					</HorizontalLayout>
+
+					<HorizontalLayout height="41" inset="30,0,30,0">
+						<Button name="connect_wizard_step_pre"  width="11" height="16" padding="0,5,0,20" normalimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" hotimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" pushedimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" />
+						<Button name="connect_wizard_step_pre" text="上一步" textid="IDS_COMMON_PREVIOUS_MAC"  autoadaptwidth="true" height="16" padding="0,5,0,20" align="center" font="3" textcolor="#ff007dff" />
+						<Control />
+						<Button name="connect_wizard_step_next" text="下一步" textid="IDS_COMMON_NEXT_MAC"  autoadaptwidth="true" height="16" padding="0,5,0,20" align="center" font="3" textcolor="#ff007dff" />
+						<Button name="connect_wizard_step_next"  width="11" height="16" padding="0,5,0,20" normalimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" hotimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" pushedimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" />
+					</HorizontalLayout>
+				</VerticalLayout>
+				
+				<!--index 1 USB_HDB_STEP02 HDB连接向导页面 第2步-->
+				<VerticalLayout>
+					<HorizontalLayout height="19" padding="0,10,0,11">
+						<HorizontalLayout />
+                        <Button name="connect_wizard_usb_hdb_00" width="19" height="19" normalimage="file='connect_wizard_step_1.png'" hotimage="file='connect_wizard_step_1.png'" pushedimage="file='connect_wizard_step_1.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_hdb_01" width="19" height="19" normalimage="file='connect_wizard_step_2.png'" hotimage="file='connect_wizard_step_2.png'" pushedimage="file='connect_wizard_step_2.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+                        <Button name="connect_wizard_usb_hdb_02" width="19" height="19" normalimage="file='connect_wizard_step_3_sel.png'" hotimage="file='connect_wizard_step_3_sel.png'" pushedimage="file='connect_wizard_step_3_sel.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_hdb_03" width="19" height="19" normalimage="file='connect_wizard_step_4.png'" hotimage="file='connect_wizard_step_4.png'" pushedimage="file='connect_wizard_step_3.png'" />
+						<HorizontalLayout />
+					</HorizontalLayout>
+					
+					<HorizontalLayout height="330">
+						<VerticalLayout width="360" height="330" inset="50,60,0,0">
+							<Label name="" text="步骤三" textid="IDS_CONNECTION_STEPTHREE" width="310" height="14" textcolor="#ff333333" font="1" />
+							<Text name="" text="打开[允许HiSuite通过HDB连接设备]开关，在设备授权框点“确定”。" textid="IDS_ENABLE_HDB_MAC" width="310" padding="0,20,0,20" textcolor="#ff333333" font="3"/>
+						</VerticalLayout>
+						<VerticalLayout width="300" height="330" >
+							<Container name="connect_wizard_bkimage_hdb02" width="300" height="294" bkimage="file='connect_wizard_screen_bkimage.png' source='20,0,320,294'" />
+							<HorizontalLayout width="300" height="36" inset="0,10,0,0" >
+								<Control />
+								<Button name="connect_wizard_amotion_replay_btn" text="重播" textid="IDS_CONNECTION_REPLAY_MAC"  autoadaptwidth="true" height="16" align="center" font="1" textcolor="#ff007dff" disabledtextcolor="#ff999999" />
+								<Button name="connect_wizard_amotion_replay_btn"  width="15" height="16"  normalimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" hotimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" pushedimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" disabledimage="file='connect_wizard_amotion_again.png' dest='4,3,15,14'" />
+								<Control />
+							</HorizontalLayout>
+						</VerticalLayout>
+					</HorizontalLayout>
+
+					<HorizontalLayout height="41" inset="30,0,30,0">
+						<Button name="connect_wizard_step_pre"  width="11" height="16" padding="0,5,0,20" normalimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" hotimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" pushedimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" />
+						<Button name="connect_wizard_step_pre" text="上一步" textid="IDS_COMMON_PREVIOUS_MAC"  autoadaptwidth="true" height="16" padding="0,5,0,20" align="center" font="3" textcolor="#ff007dff" />
+						<Control />
+						<Button name="connect_wizard_step_next" text="下一步" textid="IDS_COMMON_NEXT_MAC"  autoadaptwidth="true" height="16" padding="0,5,0,20" align="center" font="3" textcolor="#ff007dff" />
+						<Button name="connect_wizard_step_next"  width="11" height="16" padding="0,5,0,20" normalimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" hotimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" pushedimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" />					
+					</HorizontalLayout>
+				</VerticalLayout>
+				
+				<!--index 2 USB_HDB_STEP03 HDB连接向导页面 第3步-->
+				<VerticalLayout>
+					<HorizontalLayout height="19" padding="0,10,0,11">
+						<HorizontalLayout />
+                        <Button name="connect_wizard_usb_hdb_00" width="19" height="19" normalimage="file='connect_wizard_step_1.png'" hotimage="file='connect_wizard_step_1.png'" pushedimage="file='connect_wizard_step_1.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_hdb_01" width="19" height="19" normalimage="file='connect_wizard_step_2.png'" hotimage="file='connect_wizard_step_2.png'" pushedimage="file='connect_wizard_step_2.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_hdb_02" width="19" height="19" normalimage="file='connect_wizard_step_3.png'" hotimage="file='connect_wizard_step_3.png'" pushedimage="file='connect_wizard_step_3.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+                        <Button name="connect_wizard_usb_hdb_03" width="19" height="19" normalimage="file='connect_wizard_step_4_sel.png'" hotimage="file='connect_wizard_step_4_sel.png'" pushedimage="file='connect_wizard_step_4_sel.png'" />
+						<HorizontalLayout />
+					</HorizontalLayout>
+					
+					<HorizontalLayout height="330">
+						<VerticalLayout width="360" height="330" inset="50,60,0,0">
+							<Label name="" text="步骤四" textid="IDS_CONNECTION_STEPFOUR" width="310" height="14" textcolor="#ff333333" font="1" />
+							<Text name="" text="若移动端未安装华为手机助手，根据电脑上的提示完成安装，即可连接手机。" textid="IDS_CONNECTION_PROMPT_COMPLETE_INSTALLATION_MAC" width="310" padding="0,20,0,20" textcolor="#ff333333" font="3"/>
+						</VerticalLayout>
+						<VerticalLayout width="300" height="330" >
+							<Control name="" width="300" height="294" bkimage="file='connect_wizard_install_apk.png' dest='26,53,274,241'" />
+						</VerticalLayout>
+					</HorizontalLayout>
+
+					<HorizontalLayout height="41" inset="30,0,30,0">
+						<Button name="connect_wizard_step_pre"  width="11" height="16" padding="0,5,0,20" normalimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" hotimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" pushedimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" />
+						<Button name="connect_wizard_step_pre" text="上一步" textid="IDS_COMMON_PREVIOUS_MAC"  autoadaptwidth="true" height="16" padding="0,5,0,20" align="center" font="3" textcolor="#ff007dff" />						
+						<Control />
+					</HorizontalLayout>
+				</VerticalLayout>
+				
+				<!--index 3 USB_ADB_STEP01 ADB连接向导页面 第1步-->
+				<VerticalLayout>
+					<HorizontalLayout height="19" padding="0,10,0,11">
+						<HorizontalLayout />
+						<Button name="connect_wizard_usb_adb_01" width="19" height="19" normalimage="file='connect_wizard_step_1_sel.png'" hotimage="file='connect_wizard_step_1_sel.png'" pushedimage="file='connect_wizard_step_1_sel.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_adb_02" width="19" height="19" normalimage="file='connect_wizard_step_2.png'" hotimage="file='connect_wizard_step_2.png'" pushedimage="file='connect_wizard_step_2.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_adb_03" width="19" height="19" normalimage="file='connect_wizard_step_3.png'" hotimage="file='connect_wizard_step_3.png'" pushedimage="file='connect_wizard_step_3.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_adb_04" width="19" height="19" normalimage="file='connect_wizard_step_4.png'" hotimage="file='connect_wizard_step_4.png'" pushedimage="file='connect_wizard_step_4.png'" />
+						<HorizontalLayout />
+					</HorizontalLayout>
+					
+					<HorizontalLayout height="330">
+						<VerticalLayout width="360" height="330" inset="50,60,0,0">
+							<Label name="" text="步骤一" textid="IDS_CONNECTION_STEPONE" width="310" height="14" textcolor="#ff333333" font="1" />
+							<Text name="" text="点击[设置]进入[关于手机]，连续点击版本号数次，进入开发者模式。" textid="IDS_GOTO_DEVELOPER_MODE_MAC" width="310" padding="0,20,0,20" textcolor="#ff333333" font="3"/>
+						</VerticalLayout>
+						<VerticalLayout width="300" height="330" >
+							<Container name="connect_wizard_bkimage_adb01" width="300" height="294" bkimage="file='connect_wizard_screen_bkimage.png' source='20,0,320,294'" />
+							<HorizontalLayout width="300" height="36" inset="0,10,0,0" >
+								<Control />
+								<Button name="connect_wizard_amotion_replay_btn" text="重播" textid="IDS_CONNECTION_REPLAY_MAC"  autoadaptwidth="true" height="16" align="center" font="1" textcolor="#ff007dff" disabledtextcolor="#ff999999" />
+								<Button name="connect_wizard_amotion_replay_btn"  width="15" height="16"  normalimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" hotimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" pushedimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" disabledimage="file='connect_wizard_amotion_again.png' dest='4,3,15,14'" />
+								<Control />
+							</HorizontalLayout>
+						</VerticalLayout>
+					</HorizontalLayout>
+
+					<HorizontalLayout height="41" inset="30,0,30,0">
+						<Button name="connect_wizard_step_back"  width="11" height="16" padding="0,5,0,20" normalimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" hotimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" pushedimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" />
+						<Button name="connect_wizard_step_back" text="返回" textid="IDS_COMMON_RETURN"  autoadaptwidth="true" height="16" padding="0,5,0,20" align="center" font="3" textcolor="#ff007dff" />
+						<Control />
+						<Button name="connect_wizard_step_next" text="下一步" textid="IDS_COMMON_NEXT_MAC"  autoadaptwidth="true" height="16" padding="0,5,0,20" align="center" font="3" textcolor="#ff007dff" />
+						<Button name="connect_wizard_step_next"  width="11" height="16" padding="0,5,0,20" normalimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" hotimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" pushedimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" />					
+					</HorizontalLayout>
+				</VerticalLayout>
+				
+				<!--index 4 USB_ADB_STEP02 ADB连接向导页面 第2步-->
+				<VerticalLayout>
+					<HorizontalLayout height="19" padding="0,10,0,11">
+						<HorizontalLayout />
+						<Button name="connect_wizard_usb_adb_01" width="19" height="19" normalimage="file='connect_wizard_step_1.png'" hotimage="file='connect_wizard_step_1.png'" pushedimage="file='connect_wizard_step_1.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_adb_02" width="19" height="19" normalimage="file='connect_wizard_step_2_sel.png'" hotimage="file='connect_wizard_step_2_sel.png'" pushedimage="file='connect_wizard_step_2_sel.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_adb_03" width="19" height="19" normalimage="file='connect_wizard_step_3.png'" hotimage="file='connect_wizard_step_3.png'" pushedimage="file='connect_wizard_step_3.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_adb_04" width="19" height="19" normalimage="file='connect_wizard_step_4.png'" hotimage="file='connect_wizard_step_4.png'" pushedimage="file='connect_wizard_step_4.png'" />
+						<HorizontalLayout />
+					</HorizontalLayout>
+					
+					<HorizontalLayout height="330">
+						<VerticalLayout width="360" height="330" inset="50,60,0,0">
+							<Label name="" text="步骤二" textid="IDS_CONNECTION_STEPTWO" width="310" height="14" textcolor="#ff333333" font="1" />
+							<Text name="" text="返回[设置]页面，进入[开发者选项]，打开[开发者选项]开关。" textid="IDS_OPEN_DEVELOPER_DEBUG_MAC" width="310" padding="0,20,0,20" textcolor="#ff333333" font="3"/>
+						</VerticalLayout>
+						<VerticalLayout width="300" height="330" >
+							<Container name="connect_wizard_bkimage_adb02" width="300" height="294" bkimage="file='connect_wizard_screen_bkimage.png' source='20,0,320,294'" />
+							<HorizontalLayout width="300" height="36" inset="0,10,0,0" >
+								<Control />
+								<Button name="connect_wizard_amotion_replay_btn" text="重播" textid="IDS_CONNECTION_REPLAY_MAC"  autoadaptwidth="true" height="16" align="center" font="1" textcolor="#ff007dff" disabledtextcolor="#ff999999" />
+								<Button name="connect_wizard_amotion_replay_btn"  width="15" height="16"  normalimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" hotimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" pushedimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" disabledimage="file='connect_wizard_amotion_again.png' dest='4,3,15,14'" />
+								<Control />
+							</HorizontalLayout>
+						</VerticalLayout>
+					</HorizontalLayout>
+
+					<HorizontalLayout height="41" inset="30,0,30,0">
+						<Button name="connect_wizard_step_pre"  width="11" height="16" padding="0,5,0,20" normalimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" hotimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" pushedimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" />
+						<Button name="connect_wizard_step_pre" text="上一步" textid="IDS_COMMON_PREVIOUS_MAC"  autoadaptwidth="true" height="16" padding="0,5,0,20" align="center" font="3" textcolor="#ff007dff" />
+						<Control />
+						<Button name="connect_wizard_step_next" text="下一步" textid="IDS_COMMON_NEXT_MAC"  autoadaptwidth="true" height="16" padding="0,5,0,20" align="center" font="3" textcolor="#ff007dff" />
+						<Button name="connect_wizard_step_next"  width="11" height="16" padding="0,5,0,20" normalimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" hotimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" pushedimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" />					
+					</HorizontalLayout>
+				</VerticalLayout>
+								
+				<!--index 5 USB_ADB_STEP03 ADB连接向导页面 第3步-->
+				<VerticalLayout>
+					<HorizontalLayout height="19" padding="0,10,0,11">
+						<HorizontalLayout />
+						<Button name="connect_wizard_usb_adb_01" width="19" height="19" normalimage="file='connect_wizard_step_1.png'" hotimage="file='connect_wizard_step_1.png'" pushedimage="file='connect_wizard_step_1.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_adb_02" width="19" height="19" normalimage="file='connect_wizard_step_2.png'" hotimage="file='connect_wizard_step_2.png'" pushedimage="file='connect_wizard_step_2.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_adb_03" width="19" height="19" normalimage="file='connect_wizard_step_3_sel.png'" hotimage="file='connect_wizard_step_3_sel.png'" pushedimage="file='connect_wizard_step_3_sel.png'"/>
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_adb_04" width="19" height="19" normalimage="file='connect_wizard_step_4.png'" hotimage="file='connect_wizard_step_4.png'" pushedimage="file='connect_wizard_step_4.png'" />
+						<HorizontalLayout />
+					</HorizontalLayout>
+					
+					<HorizontalLayout height="330">
+						<VerticalLayout width="360" height="330" inset="50,60,0,0">
+							<Label name="" text="步骤三" textid="IDS_CONNECTION_STEPTHREE" width="310" height="14" textcolor="#ff333333" font="1" />
+							<Text name="" text="打开[USB调试]开关，在设备授权框点“确定”。" textid="IDS_OPEN_USB_AND_OK_MAC" width="310" padding="0,20,0,20" textcolor="#ff333333" font="3"/>
+						</VerticalLayout>
+						<VerticalLayout width="300" height="330" >
+							<Container name="connect_wizard_bkimage_adb03" width="300" height="294" bkimage="file='connect_wizard_screen_bkimage.png' source='20,0,320,294'" />
+							<HorizontalLayout width="300" height="36" inset="0,10,0,0" >
+								<Control />
+								<Button name="connect_wizard_amotion_replay_btn" text="重播" textid="IDS_CONNECTION_REPLAY_MAC"  autoadaptwidth="true" height="16" align="center" font="1" textcolor="#ff007dff" disabledtextcolor="#ff999999" />
+								<Button name="connect_wizard_amotion_replay_btn"  width="15" height="16"  normalimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" hotimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" pushedimage="file='connect_wizard_amotion_again_hover.png' dest='4,3,15,14'" disabledimage="file='connect_wizard_amotion_again.png' dest='4,3,15,14'" />
+								<Control />
+							</HorizontalLayout>
+						</VerticalLayout>
+					</HorizontalLayout>
+
+					<HorizontalLayout height="41" inset="30,0,30,0">
+						<Button name="connect_wizard_step_pre"  width="11" height="16" padding="0,5,0,20" normalimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" hotimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" pushedimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" />
+						<Button name="connect_wizard_step_pre" text="上一步" textid="IDS_COMMON_PREVIOUS_MAC"   autoadaptwidth="true" height="16" padding="0,5,0,20" align="center" font="3" textcolor="#ff007dff" />
+						<Control />
+						<Button name="connect_wizard_step_next" text="下一步" textid="IDS_COMMON_NEXT_MAC"  autoadaptwidth="true" height="16" padding="0,5,0,20" align="center" font="3" textcolor="#ff007dff" />
+						<Button name="connect_wizard_step_next"  width="11" height="16" padding="0,5,0,20" normalimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" hotimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" pushedimage="file='connect_wizard_step_pre.png' dest='4,3,11,16'" />					
+					</HorizontalLayout>
+				</VerticalLayout>
+				
+				<!--index 6 USB_ADB_STEP04 ADB连接向导页面 第4步-->
+				<VerticalLayout>
+					<HorizontalLayout height="19" padding="0,10,0,11">
+						<HorizontalLayout />
+						<Button name="connect_wizard_usb_adb_01" width="19" height="19" normalimage="file='connect_wizard_step_1.png'" hotimage="file='connect_wizard_step_1.png'" pushedimage="file='connect_wizard_step_1.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_adb_02" width="19" height="19" normalimage="file='connect_wizard_step_2.png'" hotimage="file='connect_wizard_step_2.png'" pushedimage="file='connect_wizard_step_2.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_adb_03" width="19" height="19" normalimage="file='connect_wizard_step_3.png'" hotimage="file='connect_wizard_step_3.png'" pushedimage="file='connect_wizard_step_3.png'" />
+						<Control name="" width="20" height="19" bkimage="connect_wizard_step_space.png" />
+						<Button name="connect_wizard_usb_adb_04" width="19" height="19" normalimage="file='connect_wizard_step_4_sel.png'" hotimage="file='connect_wizard_step_4_sel.png'" pushedimage="file='connect_wizard_step_4_sel.png'" />
+						<HorizontalLayout />
+					</HorizontalLayout>
+					
+					<HorizontalLayout height="330">
+						<VerticalLayout width="360" height="330" inset="50,60,0,0">
+							<Label name="" text="步骤四" textid="IDS_CONNECTION_STEPFOUR" width="310" height="14" textcolor="#ff333333" font="1" />
+							<Text name="" text="若移动端未安装华为手机助手，根据电脑上的提示完成安装，即可连接手机。" textid="IDS_CONNECTION_PROMPT_COMPLETE_INSTALLATION_MAC" width="310" padding="0,20,0,20" textcolor="#ff333333" font="3"/>
+						</VerticalLayout>
+						<VerticalLayout width="300" height="330" >
+							<Control name="" width="300" height="294" bkimage="file='connect_wizard_install_apk.png' dest='26,53,274,241'" />
+						</VerticalLayout>
+					</HorizontalLayout>
+
+					<HorizontalLayout height="41" inset="30,0,30,0">
+						<Button name="connect_wizard_step_pre"  width="11" height="16" padding="0,5,0,20" normalimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" hotimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" pushedimage="file='connect_wizard_step_next.png' dest='0,3,7,16'" />
+						<Button name="connect_wizard_step_pre" text="上一步"  textid="IDS_COMMON_PREVIOUS_MAC" autoadaptwidth="true" height="16" padding="0,5,0,20" align="center" font="3" textcolor="#ff007dff" />
+						<Control />				
+					</HorizontalLayout>
+				</VerticalLayout>
+
+				<!--index 8 USB_STATE_HDB_AUTH USB连接状态页面 HDB授权-->
+				<VerticalLayout>
+					<HorizontalLayout height="315" inset="190,20,190,15">
+						<Container name="connect_wizard_bkimage_hdb_auth" width="280" height="280" bkimage="connect_wizard_auth_bkimage.png"/>
+					</HorizontalLayout>
+					
+					<VerticalLayout height="16">	
+						<Label text="请在设备上授权电脑管理手机" textid="IDS_CONNECTION_ALLOWAUTHTIP" font="1" textcolor="#ff7f7f7f" height="16" align="center"/>
+					</VerticalLayout>
+
+					<HorizontalLayout height="82" inset="0,20,0,30">
+						<Control />	
+						<Button name="connect_wizard_restart_auth_btn" text="手机上没这个提示" textid="IDS_HOME_NO_PROMPT_ON_PHONE" tooltipid="IDS_HOME_NO_PROMPT_ON_PHONE" endellipsis="true" width="150" height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+						<Control width="25" />
+						<Button name="connect_wizard_auth_continue_btn" text="已在手机上确认" textid="IDS_HOME_CONFIRM_ON_PHONE" tooltipid="IDS_HOME_CONFIRM_ON_PHONE" endellipsis="true" width="150" height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+						<Control />				
+					</HorizontalLayout>
+				</VerticalLayout>
+				
+				<!--index 9 USB_STATE_ADB_AUTH USB连接状态页面 ADB授权-->
+				<VerticalLayout>
+					<HorizontalLayout height="315" inset="190,20,190,15">
+						<Container name="connect_wizard_bkimage_adb_auth" width="280" height="280" bkimage="connect_wizard_auth_bkimage.png"/>
+					</HorizontalLayout>
+					
+					<VerticalLayout height="16">	
+						<Label text="请在设备上授权电脑管理手机" textid="IDS_CONNECTION_ALLOWAUTHTIP" font="1" textcolor="#ff7f7f7f" height="16" align="center"/>
+					</VerticalLayout>
+
+					<HorizontalLayout height="82" inset="0,20,0,30">
+						<Control />	
+						<Button name="connect_wizard_restart_auth_btn" text="手机上没这个提示" textid="IDS_HOME_NO_PROMPT_ON_PHONE" tooltipid="IDS_HOME_NO_PROMPT_ON_PHONE" endellipsis="true" width="150" height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+						<Control width="25" />
+						<Button name="connect_wizard_auth_continue_btn" text="已在手机上确认" textid="IDS_HOME_CONFIRM_ON_PHONE" tooltipid="IDS_HOME_CONFIRM_ON_PHONE" endellipsis="true" width="150" height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+						<Control />				
+					</HorizontalLayout>
+				</VerticalLayout>
+				
+				<!--index 10 USB_STATE_CONNECTING USB连接状态页面 连接中-->
+				<VerticalLayout>
+					<HorizontalLayout height="268" inset="204,80,204,20">
+						<Control name="connecting_pic_ctrl" width="251" height="167" bkimage="file='Connecting_1.png'"/>
+					</HorizontalLayout>
+					
+					<VerticalLayout height="6" inset="105,0,105,0">	
+						<Progress name="usb_connecting_progress" height="6"  width="450" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='3,3,3,3'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='3,3,3,3'" bordersize="0"  value="0"  hor="true"/>
+					</VerticalLayout>
+
+					<HorizontalLayout height="137" inset="0,12,0,100">
+						<Label  text="正在连接手机..." textid="IDS_CONNECTION_CONNECTINGTHEPHONE" height="26"  align="center" textcolor="#ff666666" font="3"/>
+					</HorizontalLayout>
+				</VerticalLayout>
+				
+				<!--index 11 USB_STATE_CONNECT_FAILED USB连接状态页面 连接失败-->
+				<VerticalLayout>
+					<HorizontalLayout height="94" inset="0,54,0,20">
+						<Label name="" text="无法连接设备，请尝试以下方式" textid="IDS_CONNECTION_CONNECTFAILEDTIPS" align="center" textcolor="#ff333333" font="9"/>
+					</HorizontalLayout>
+					
+					<HorizontalLayout height="229" inset="54,0,54,0" >	
+						<VerticalLayout />
+						<VerticalLayout width="164" >
+							<Control width="90" height="150" padding="37,0,37,0" bkimage="file='usbline.png'"/>
+							<Control height="12" />
+							<Text text="重新拔插USB线" textid="IDS_COMMON_REPULLUSB" align="center" textcolor="#ff666666" font="1"/>
+              <!--重新安装USB驱动程序 完善FAQ-->
+              <Button name="connect_wizard_retry_install_usbdriver_btn"  text="{f 1}{c #666666}或点击重新{/c}{/f}{f 1}{a}{c #007DFF}安装USB驱动{/c}{/a}{/f}"  showhtml="true" visible="true"  align="center" pushedtextcolor="#ff0070E5" font="1"/>
+            </VerticalLayout>
+						<VerticalLayout width="224" inset="30,0,30,0" >
+							<Control width="90" height="150" padding="37,0,37,0" bkimage="file='rebootdevice.png'"/>
+							<Control height="12" />
+							<Text text="重启设备" textid="IDS_COMMON_REBOOTDEVICES" align="center" textcolor="#ff666666" font="1"/>
+						</VerticalLayout>
+						<VerticalLayout />
+					</HorizontalLayout>
+
+					<HorizontalLayout height="52" inset="0,0,0,20" >
+						<Control />	
+            <Button name="connect_wizard_known_btn"  text="知道了" textid="IDS_COMMON_UNDERSTOOD" width="135" height="32" align="center" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+            <Control />	
+					</HorizontalLayout>
+					<HorizontalLayout height="36" inset="50,0,50,20">
+						<Control />
+						<Button name="connect_wizard_faq_btn" text="常见连接问题FAQ" textid="IDS_COMMON_CONNECT_FAQ" visible="false" autoadaptwidth="true" textcolor="#ff007DFF" font="1"/>
+						<Control width="20" />
+						<Button name="connect_wizard_feedback_btn" text="仍无法连接，点此反馈" textid="IDS_COMMON_FEEDBACK_UNCONECT" autoadaptwidth="true"  textcolor="#FF007DFF" font="1"/>
+					</HorizontalLayout>
+				</VerticalLayout>
+
+        <!--index 12 WIFI_STEP01 WIFI连接向导页面 第1步 windows.size+20px -->
+        <VerticalLayout>
+          <HorizontalLayout height="420" >
+            <VerticalLayout width="398" height="330" inset="32,64,0,0">
+              <HorizontalLayout width="365" height="38" padding="0,0,0,32">
+                <Label width="18" height="18" bkimage="connect_wizard_step_1_sel.png" padding="0,2,0,0"/>
+                <Control width="8" />
+                <Text name="" text="确保手机已接入WLAN网络，并且和电脑连接同一网络。"  textid="IDS_CONNECTION_IN_SAME_WLAN" width="335" textcolor="#ff333333" font="3"/>
+              </HorizontalLayout>
+              <HorizontalLayout width="365" height="38" padding="0,0,0,32">
+                <Label width="18" height="18" bkimage="connect_wizard_step_2_sel.png" padding="0,2,0,0"/>
+                <Control width="8" />
+                <Text name="" text="在手机上打开“手机助手”查看连接验证码，然后再下方输入框中输入，即可连接。"  textid="IDS_CONNECTION_INPUT_WLAN_CODE" width="335" textcolor="#ff333333" font="3"/>
+              </HorizontalLayout>
+              <Text name="" text="若未安装手机助手，请通过USB连接电脑即可提示安装。"  textid="IDS_CONNECTION_INSTALL_HISUITE_APP_THROUGH_USB" width="335"  height="38" padding="26,0,0,32" textcolor="#ff666666" font="3"/>
+              <HorizontalLayout height="60" inset="26,0,0,28">
+                <RichEdit name="edit_wifi_verification_code" width="246" height="28" inset="9,4,9,0" password="true" rich="false" wanttab="true" autohscroll="true" wantreturn="false" multiline="false" caretcolor="#ff007dff" textcolor="#ff000000" defaultTextcolor="#ffa9a9a9" font="3" bkimage="file='edit.png' corner='5,5,5,5'"/>
+                <Control width="10" />
+                <Button name="start_connect_wifi_btn" text="立即连接" textid="IDS_CONNECTION_CONNECT_NOW" width="72" height="28" enabled="false" align="center" font="1" textcolor="0xffffffff" disabledtextcolor="0xccffffff" hottextcolor="0xffffffff" normalimage="file='common_btn_blue_normal.png' corner='10,10,10,10'" hotimage="file='common_btn_blue_hover.png'  corner='10,10,10,10'" pushedimage="file='common_btn_blue_press.png' corner='10,10,10,10'" disabledimage="file='common_btn_blue_desable.png' corner='10,10,10,10'"/>
+              </HorizontalLayout>
+            </VerticalLayout>
+            <VerticalLayout width="262" height="420" inset="0,42,0,0" >
+              <Container name="connect_wizard_bkimage_wifi01" width="248" height="294" bkimage="file='connect_wizard_screen_bkimage.png' source='46,0,294,294'" />
+              <Control width="136" height="250" bkimage="connect_wizard_wifi_connect_step.png" pos="56,64,192,322" float="true" />
+              <HorizontalLayout />
+            </VerticalLayout>
+          </HorizontalLayout>
+        </VerticalLayout>
+
+        <!--index 13 WIFI_STATE_CONNECTING WIFI连接状态页面 连接中 windows.size+20px -->
+				<VerticalLayout>
+					<HorizontalLayout height="278" inset="204,90,204,20">
+						<Control name="connecting_pic_ctrl_wifi" width="251" height="167" bkimage="file='Connecting_1.png'"/>
+					</HorizontalLayout>
+					
+					<VerticalLayout height="6" inset="105,0,105,0">	
+						<Progress name="wifi_connecting_progress" height="6"  width="450" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='3,3,3,3'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='3,3,3,3'" bordersize="0"  value="0"  hor="true"/>
+					</VerticalLayout>
+
+					<HorizontalLayout height="137" inset="0,12,0,100">
+						<Label  text="正在连接手机..."  textid="IDS_CONNECTION_CONNECTINGTHEPHONE" height="26"  align="center" textcolor="#ff666666" font="3"/>
+					</HorizontalLayout>
+				</VerticalLayout>
+				
+				<!--index 14 WIFI_STATE_CONNECT_FAILED WIFI连接状态页面 连接失败 windows.size+20px -->
+				<VerticalLayout>
+					<HorizontalLayout height="278" inset="204,90,204,20">
+						<Control name="" width="251" height="167" bkimage="file='wifi_connect_failed.png'"/>
+					</HorizontalLayout>
+
+					<VerticalLayout height="153"  inset="30,0,30,0">
+						<Control width="18" />
+						<Text name="" text="连接失败，请确保移动设备已接入WIFI网络，并且和电脑处于同一局域网" textid="IDS_CONNECTION_CONNECT_FAILED" height="80" width="600" align="center" textcolor="#ff666666" font="3" />
+						<Control width="55" />
+					</VerticalLayout>
+				</VerticalLayout>
+
+        <!--index 15 USB_VERIFY USB连接验证码输入界面 -->
+        <VerticalLayout>
+          <HorizontalLayout height="420" >
+            <VerticalLayout width="398" height="330" inset="32,64,0,0">
+              <HorizontalLayout width="365" height="38" padding="0,0,0,32">
+                <Label width="18" height="18" bkimage="connect_wizard_step_1_sel.png" padding="0,2,0,0"/>
+                <Control width="8" />
+                <Text name="" text="在手机上打开“手机助手”查看连接验证码，然后再下方输入框中输入，即可连接。"  textid="IDS_CONNECTION_INPUT_WLAN_CODE" width="335" textcolor="#ff333333" font="3"/>
+              </HorizontalLayout>
+
+              <HorizontalLayout height="35" inset="26,0,0,5">
+                  <RichEdit name="connect_code_edit" width="246" height="28" inset="9,4,9,0" password="true" rich="false" wanttab="true" autohscroll="true" wantreturn="false" multiline="false" caretcolor="#ff007dff" textcolor="#ff000000" defaultTextcolor="#ffa9a9a9" font="3" bkimage="file='edit.png' corner='5,5,5,5'"/>
+                <Control width="10" />
+                <Button name="verify_connect_btn" text="立即连接" textid="IDS_CONNECTION_CONNECT_NOW" width="72" height="28" enabled="false" align="center" font="1" textcolor="0xffffffff" disabledtextcolor="0xccffffff" hottextcolor="0xffffffff" normalimage="file='common_btn_blue_normal.png' corner='10,10,10,10'" hotimage="file='common_btn_blue_hover.png'  corner='10,10,10,10'" pushedimage="file='common_btn_blue_press.png' corner='10,10,10,10'" disabledimage="file='common_btn_blue_desable.png' corner='10,10,10,10'"/>
+              </HorizontalLayout>
+              <Text name="usbverify_tip" text="验证码错误，请重新输入" textid="IDS_CONNECTION_VERIFY_CODE_ERROR" textpadding="0,0,50,0" autoadaptwidth="true" font="3" textcolor="#fff0460e" padding="26,2,0,0"/>
+            </VerticalLayout>
+            <VerticalLayout width="262" height="420" inset="0,42,0,0" >
+              <Container name="connect_wizard_bkimage_wifi01" width="248" height="294" bkimage="file='connect_wizard_screen_bkimage.png' source='46,0,294,294'" />
+              <Control width="136" height="250" bkimage="connect_wizard_wifi_connect_step.png" pos="56,64,192,322" float="true" />
+              <HorizontalLayout />
+            </VerticalLayout>
+          </HorizontalLayout>
+        </VerticalLayout>
+      </TabLayout>
+		</VerticalLayout>
+	</VerticalLayout>
+</Window>

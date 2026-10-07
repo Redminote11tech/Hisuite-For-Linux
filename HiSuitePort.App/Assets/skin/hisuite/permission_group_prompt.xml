@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+    <VerticalLayout bkcolor="0xffffffff">
+        <VerticalLayout />
+        <HorizontalLayout height="70">
+            <HorizontalLayout />
+            <Control name="permission_tip_icon" width="70" bkimage="permission_tip.png" />
+            <HorizontalLayout />
+        </HorizontalLayout>
+        <VerticalLayout height="20" />
+        <Text name="permission_group_prompt_text" font="4" text="请您根据手机端指引，打开此功能相关权限后再继续操作。" textid="IDS_AUTHORIZATION_INSTALLING_GUIDE_TIP" textcolor="0xff666666" />
+        <VerticalLayout height="20" />
+        <HorizontalLayout>
+            <HorizontalLayout />
+            <Button name="permission_group_prompt_refresh_btn" width="135" height="32" align="center" text="刷新" textid="IDS_COMMON_REFRESH" visible="true" font="23" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'" pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'" />
+            <HorizontalLayout />
+        </HorizontalLayout>
+        <VerticalLayout />
+    </VerticalLayout>
+</Window>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+  <ListContainerElement width = "100" height = "100">
+ <VerticalLayout >
+	<HorizontalLayout>
+	  <VerticalLayout name="logo_container" width="200">
+		<Button name="logo" width="100" height="150" />
+	  </VerticalLayout>
+	  <VerticalLayout >
+		<HorizontalLayout>
+		  <Label name="nickname" bordersize="0" width="50" textcolor="#FF000000" disabledtextcolor="#FF808080" />
+		  <Label name="description" bordersize="0" textcolor="#FF808080" />
+		</HorizontalLayout>
+	  </VerticalLayout>
+	</HorizontalLayout>
+	</VerticalLayout>
+	</ListContainerElement>
+</Window>

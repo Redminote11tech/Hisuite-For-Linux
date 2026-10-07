@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window size="1000,700" sizebox="4,4,6,6"  roundcorner="0,0" caption="0,0,0,80" mininfo="1000,700" showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33">
+	<Include source="font.xml" />
+	<Default name="HScrollBar" value="showbutton1=&quot;false&quot; showbutton2=&quot;false&quot; mouse=&quot;true&quot; height=&quot;7&quot; minwidth=&quot;75&quot; thumbnormalimage=&quot;file='scrollh.png' source='1,1,19,8' corner='5,1,5,1'&quot;" />
+
+	<Default name="VScrollBar" value="showbutton1=&quot;false&quot; showbutton2=&quot;false&quot; mouse=&quot;true&quot; width=&quot;7&quot; minheight=&quot;75&quot; thumbnormalimage=&quot;file='scroll.png' source='1,1,8,19' corner='1,5,1,5'&quot;" />
+
+	<VerticalLayout >
+		<HorizontalLayout height="80">
+			<dotversion_toptitle />
+		</HorizontalLayout>
+		<HorizontalLayout bkcolor="#FFFFFFFF">
+			<TabLayout name="switchtab">
+				<HorizontalLayout bkcolor="#FFFFFFFF">
+					<dotversion_home />
+				</HorizontalLayout>
+				<HorizontalLayout>
+					<dotversion_backup />
+				</HorizontalLayout>
+				<HorizontalLayout>
+					<dotversion_restore />
+				</HorizontalLayout>
+				<HorizontalLayout  visible="false">
+					<myphone />
+				</HorizontalLayout>
+
+			</TabLayout>
+		</HorizontalLayout>
+		<HorizontalLayout height="32" float="false" bkcolor="#FFF2F2F2">
+			<dotversion_statusbar />
+		</HorizontalLayout>
+	</VerticalLayout>
+
+</Window>

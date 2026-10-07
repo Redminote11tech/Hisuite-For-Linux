@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window size="700,560" >
+	<Include source="font.xml" />
+
+	<VerticalLayout bkcolor="#FFFFFFFF" >
+		<VerticalLayout name="restore_backrecord_layout" visible="false">
+		</VerticalLayout>	
+		<TabLayout name="retore_ui_switch" height="502">
+		
+			<!-- 恢复项选择 -->
+			<VerticalLayout name="restore_home_layout"  visible="true" inset="0,0,0,0" bkcolor="#FFFFFFFF" >
+				<Control />
+				<HorizontalLayout >
+					<Control />
+					<ButtonGif name="restore_loading_label" visible="true" width="72" height="72" gifImage="loading.gif" />
+					<Control />
+				</HorizontalLayout>
+				<VerticalLayout visible="false" >
+					<HorizontalLayout  visible="true">
+						<HorizontalLayout width="37"/>
+						<ExpandableList name="restore_backup_record_list"  vscrollbar="true" hscrollbar="false"  minwidth="200" minheight="200" float="false" childpadding="46" itemsize="46,86"/>
+						<HorizontalLayout width="25" />
+					</HorizontalLayout>
+				</VerticalLayout>
+				<HorizontalLayout >
+					<Control />
+					<Label name="restore_loading_name" text="正在解析数据，请稍等..." height="24" font="5" textcolor="#ff000000" autoadaptwidth="true" />
+					<Control />
+				</HorizontalLayout>
+				<Control height="19" />
+			</VerticalLayout>
+		 
+		 
+			<!-- 没有联系人居中-->
+			<VerticalLayout name="restore_no_layout"  visible="false" inset="0,0,0,0" bkcolor="#FFFFFFFF" >
+                		
+				<HorizontalLayout   >
+					<VerticalLayout>
+						<HorizontalLayout />
+						<HorizontalLayout height="86">
+							<VerticalLayout />
+							<VerticalLayout width="300">
+								<Button text="没有备份记录" textid="IDS_RESTORE_NORECORD" float="true" pos="0,0,0,0"  textpadding="0,66,0,0" width="300" height="86"  font="2"  textcolor="0xff808080" align="bottom" mouse="false" normalimage="file='restore_nothing.png' dest='124,0,176,52' " />
+							</VerticalLayout>
+							<VerticalLayout />
+						</HorizontalLayout>
+						<HorizontalLayout />
+					</VerticalLayout>
+				</HorizontalLayout>
+
+				<HorizontalLayout inset="50,0,30,0" height="1" >
+					<Control height="1" bkcolor="0xffeaeaea"/>
+				</HorizontalLayout>
+				<Control height="19" />
+			</VerticalLayout>
+		
+			
+			<!-- 恢复过程及结果 -->
+			<VerticalLayout name="restore_progress_layout" visible="false">
+				<VerticalLayout name="restore_progress_top_layout" height="150" bkcolor="#fff7f7f7" >
+					<Control />
+                    <VerticalLayout height="100" name="restore_process_layout" visible="false">
+						<!-- 恢复过程进度展示 -->
+						<HorizontalLayout height="24">
+							<Control width="108"/>
+							<Label name="restore_module_name" text="正在恢复:" align="left" font="3" textcolor="#ff000000" width="480" endellipsis="true"/>
+							<Control width="108"/>
+						</HorizontalLayout>
+					
+						<Control height="2" />
+						
+						<HorizontalLayout height="30">
+							<Control width="108"/>
+							<Label name="restore_progress_speed" textcolor="#ff007DFF" text="速率:0.0M/S" font="3" autoadaptwidth="true" align="left"/>
+							<Control />
+							<Label name="restore_progress_percent" textcolor="#ff007DFF" text="0%" font="13" autoadaptwidth="true" align="right"/>
+							<Control width="108"/>
+						</HorizontalLayout>
+
+						<Control height="5" />
+
+						<HorizontalLayout height="6">
+							<Control width="108"/>
+							<Progress name="restore_progressbar" visible="true" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='3,3,3,3'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='3,3,3,3'" height="6" min="0" max="100" value="0" />
+							<Control width="108"/>
+						</HorizontalLayout>
+
+                        <Control height="9" />
+
+						<HorizontalLayout height="24">
+							<Control />
+                            <Label name="restore_tip_label" width="500" text="正在恢复，请勿熄灭移动设备屏幕或断开连接..." textid="IDS_RESTORING_TIP" height="24" font="3" textcolor="#ff808080" autoadaptwidth="true" />
+							<Control />
+						</HorizontalLayout>
+
+					</VerticalLayout>
+
+					<!-- 备份结果展示 -->
+					<VerticalLayout height="100" name="restore_result_layout" visible="false" >
+
+						<HorizontalLayout height="52">
+							<Control />
+							<Label name="restore_done_icon" bkimage="file='rom_send_finish.png'" height="52" width="52"/>
+							<Control />
+						</HorizontalLayout>
+
+						<Control height="8" />
+
+						<VerticalLayout name="restore_result_label_big" height="40">
+		                    <Control />
+		                    <Text name="restore_resulttip_label" text="已完成" align="center" textid="IDS_COMMON_COMPLETED" font="5" textcolor="#ff000000" />
+		                    <Control />
+		                </VerticalLayout>
+
+						<VerticalLayout name="restore_service_stop_tip" height="70" visible="false" >
+							<Control height="8" />
+							<HorizontalLayout height="40">
+								<Control />
+                                <Text  text="恢复失败，在恢复过程中，请勿清理后台应用或熄灭移动设备的屏幕" align="center" textid="IDS_RESTORE_FAILED_TIP" font="3" textcolor="#ff808080" textpadding="50,0,50,0" />
+								<Control />
+							</HorizontalLayout>
+						</VerticalLayout>
+
+					</VerticalLayout>
+
+					<Control />
+					<Control height="1" bkcolor="0xffeaeaea"/>
+				</VerticalLayout>
+
+				<VerticalLayout height="279">
+					<HorizontalLayout >
+						<Control width="98"/>
+						<List name="restore_state_list" height="278" bkcolor="#FFFFFFFF" itemhotbkcolor="#FFFFFFFF" itemselectedbkcolor="#FFFFFFFF" vscrollbar="true" hscrollbar="false" header="hidden" itemalign="left"/>
+						<Control width="108"/>
+					</HorizontalLayout>
+				</VerticalLayout>
+
+			</VerticalLayout>
+		
+		
+		</TabLayout>
+		
+		<Control height="30" />
+		<!-- 按钮区域 -->
+        <HorizontalLayout height="32" inset="50,0,50,0">
+		    <Control />
+            <Button name="restore_cancelBtn" width="135" height="32" visible="false" text="取消"  textid="IDS_COMMON_CANCEL" textcolor="#ff000000" font="23" hottextcolor="#ff2e94ff" pushedtextcolor="#ff0070e5" disabledtextcolor="#ff999999" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'" />
+            <Button name="restore_completeBtn" width="135" height="32" visible="false" text="完成"  textid="" textcolor="#ff000000" font="23" hottextcolor="#ff2e94ff" pushedtextcolor="#ff0070e5" disabledtextcolor="#ff999999" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'" />
+			<Control />	  			
+	   	</HorizontalLayout>
+        <Control height="30" />
+
+	</VerticalLayout>
+</Window>

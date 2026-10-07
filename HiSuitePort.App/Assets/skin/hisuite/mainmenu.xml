@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window bktrans="false" size="230,456" showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33" >
+   <Include source="font.xml" />
+   
+     <VerticalLayout   bkcolor="0xffffffff"  >   
+	  <List name="group_menu_list"   vscrollstep="200" header="hidden"  vscrollbar="true" hscrollbar="false"  bkcolor="0xffffffff" itembkcolor="0xffffffff" childpadding="0"  itemhotbkcolor="0xffedf6ff" itemselectedbkcolor="0xffcce5ff"/>  
+     </VerticalLayout>
+</Window>

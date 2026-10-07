@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+ 
+  <HorizontalLayout name="bottom_status_bar" height="33"  >
+    <HorizontalLayout width="14"/>
+
+    <Button name="sotfware_version" text="华为手机助手" textid="IDS_ABOUT_HUAWEIMOBILEASSISTANT" align="left"  padding="0,8,0,0"  autoadaptwidth="true" textcolor="0xff808080"  hottextcolor="0xff2E94FF" pushedtextcolor="0xff2E94FF"  font="1" />
+	<Label name="sb_CheckUpdateNewVersionPoint" visible="true" padding="2,14,0,0" height="6" width="6" bkimage="menu_update_new_version.png" />
+    <HorizontalLayout />
+  </HorizontalLayout>
+</Window>

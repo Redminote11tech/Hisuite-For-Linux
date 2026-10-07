@@ -1,0 +1,80 @@
+# Maintainer: jade <jade@local>
+# Hisuite-For-Linux — native Linux port of Huawei HiSuite (C# / Avalonia)
+# Built from the local source tree at ../ (HiSuitePort solution).
+
+pkgname=hisuite-port
+pkgver=0.8.1
+pkgrel=1
+pkgdesc="Native Linux port of Huawei HiSuite — device manager GUI (C#/Avalonia), no Wine"
+arch=(x86_64)
+license=('LicenseRef-HiSuitePort' 'LicenseRef-HuaweiAssets')
+depends=(android-tools fontconfig freetype2 libx11 libice libsm libxcb libxext libxrender libxi)
+makedepends=(dotnet-sdk)
+optdepends=('android-tools: adb/HDB forwarding to the device agent')
+install=
+changelog=
+source=()
+b2sums=()
+options=(!strip)
+
+prepare() {
+  cd "$srcdir"
+  rm -rf "$pkgname"
+  mkdir -p "$pkgname"
+  # copy the solution from the repo (parent of the packaging/ dir)
+  (cd "$startdir/.." && tar --exclude='./.git' --exclude='./packaging' \
+      --exclude='**/bin' --exclude='**/obj' --exclude='./publish' --exclude='./audit' --exclude='./AUDIT.md' --exclude='*.pkg.tar.*' \
+      -cf - .) | tar -xf - -C "$srcdir/$pkgname"
+}
+
+build() {
+  cd "$srcdir/$pkgname"
+  export DOTNET_CLI_TELEMETRY_OPTOUT=1
+  dotnet publish HiSuitePort.App -c Release -r linux-x64 --self-contained true \
+    -p:PublishSingleFile=false -o "$srcdir/out-app"
+  dotnet publish HiSuitePort.Cli -c Release -r linux-x64 --self-contained true \
+    -p:PublishSingleFile=false -o "$srcdir/out-cli"
+}
+
+package() {
+  # application files — GUI and CLI share the self-contained runtime set
+  install -d "$pkgdir/opt/$pkgname"
+  cp -a "$srcdir/out-app/." "$pkgdir/opt/$pkgname/"
+  # the CLI apphost resolves HiSuitePort.Cli.dll next to itself — install the
+  # whole publish output, name unchanged
+  cp -a "$srcdir/out-cli/." "$pkgdir/opt/$pkgname/"
+
+  # launcher
+  install -d "$pkgdir/usr/bin"
+  cat > "$pkgdir/usr/bin/hisuite-port" <<LAUNCH
+#!/bin/sh
+exec /opt/$pkgname/HiSuitePort.App "\$@"
+LAUNCH
+  chmod 755 "$pkgdir/usr/bin/hisuite-port"
+  ln -sf hisuite-port "$pkgdir/usr/bin/hisuite-for-linux"
+  ln -sf /opt/$pkgname/HiSuitePort.Cli "$pkgdir/usr/bin/hisuite-port-cli"
+  # aliases — the CLI's own usage banner says "huiteport"
+  ln -sf /opt/$pkgname/HiSuitePort.Cli "$pkgdir/usr/bin/huiteport-cli"
+  ln -sf /opt/$pkgname/HiSuitePort.Cli "$pkgdir/usr/bin/huiteport"
+
+  # icon
+  install -Dm644 "$startdir/hisuite-port.png" \
+      "$pkgdir/usr/share/icons/hicolor/256x256/apps/$pkgname.png"
+
+  # desktop entry
+  install -Dm644 /dev/null "$pkgdir/usr/share/applications/$pkgname.desktop"
+  cat > "$pkgdir/usr/share/applications/$pkgname.desktop" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=Hisuite-For-Linux
+Comment=Huawei device manager for Linux (HiSuite port)
+Exec=hisuite-for-linux
+Terminal=false
+Categories=Utility;System;
+StartupWMClass=Hisuite-For-Linux
+Icon=hisuite-port
+DESKTOP
+
+  # license
+  install -Dm644 "$srcdir/$pkgname/README.md" "$pkgdir/usr/share/licenses/$pkgname/README.md"
+}

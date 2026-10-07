@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window size="660,540" sizebox="4,4,6,6" caption="0,0,0,37" mininfo="660,520" maxinfo="660,540" showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33">
+	<Include source="font.xml" />
+	<VerticalLayout bkcolor="#FFFFFFFF" bordersize="1" bordercolor="#FFbebebe" inset="1,1,1,1">
+
+		<HorizontalLayout height="36" bkcolor="#0xFFECECEC" >
+			<HorizontalLayout width="11" />
+			<Label text="联系人去重" textid="IDS_CONTACTMERGE_CONTACTDEDUPLICATION" width="619" textcolor="#FF666666" font="3" />
+
+			<HorizontalLayout width="30" height="36" bkcolor="#0xFFECECEC" inset="0,8,10,0">
+				<Button  width="20" height="20" name="merge_closebtn" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" foreimage="file='rom_close_normal.png' " hotimage="file='rom_close_hover.png'" pushedimage="file='rom_close_hover.png'" selectedimage="file='rom_close_hover.png'"/>
+			</HorizontalLayout>
+		</HorizontalLayout> 
+
+		<Container height="1" bkcolor="#FFD7D7D7" />
+
+		<VerticalLayout name="alike_contact_info_layout" visible="true" >
+			<VerticalLayout  height="411" inset="0,0,0,0" >
+
+				<HorizontalLayout height="60" inset="50,0,0,0" bkcolor="#fff7f7f7">
+					<VerticalLayout height="60" inset="0,14,0,0" bkcolor="#fff7f7f7">
+						<HorizontalLayout height="32"  bkcolor="#fff7f7f7" >
+							<Label text="选择帐户" textid="IDS_CONTACTMERGE_SELECTCONTACTS" tooltipid="IDS_CONTACTMERGE_SELECTCONTACTS" height="32" width="80" endellipsis="true" textpadding="0,6,0,3" textcolor="#FF666666" font="3" />
+							<Control width="8"/>
+							<HorizontalLayout width="145">
+								<Combo name="contact_merge_group_account_combo" itemtextpadding="30,0,0,0" textpadding="-23,0,29,0" width="145" height="32" font="3" normalimage="file='edit.png' corner='5,5,5,5'" pushedimage="file='combo.png' source='1,1,31,31' corner='14,11,14,11'" itemhotbkcolor="#FFedf6ff" itemselectedbkcolor="#FFcce5ff" />
+								<Button pos="128,13,0,0" float="true" width="8" height="8" foreimage="file='combo_arrow_down.png'" hotimage="file='combo_arrow_down_hover.png'" mouse="false"/>
+							</HorizontalLayout>
+							<HorizontalLayout width="360">
+								<Text padding="10,5,0,0" name="alike_contact_info_text" text="正在获取重复联系人..." textid="IDS_CONTACTMERGE_GETTINGDUPLICATECONTACTS"  endellipsis="true" height="20" textcolor="#FF7f7f7f" font="3" showhtml="true" />
+							</HorizontalLayout>
+						</HorizontalLayout>
+					</VerticalLayout>
+				</HorizontalLayout>
+
+				<Control height="1" bkcolor="#ffE5E5E5" />
+
+				<HorizontalLayout height="30" inset="50,0,0,0"  bkcolor="#fff7f7f7" >
+					<Label text="重复联系人" textid="IDS_CONTACTMERGE_DUPLICATECONTACTS" height="30" textcolor="#FF666666" width="375" font="3"/>
+					<HorizontalLayout width ="136" >
+						<CheckBox name="contact_merge_selectall_cb"  float="true" pos="0,7,0,0" selected="true" width="16" height="16" align="left" normalimage="file='mul_uncheck.png'" selectedimage="file='mul_check.png'"/>
+						<Button name="contact_merge_selectall_btn"  float="true" pos="25,5,0,0" width="200" height="50"   textcolor="0xff7c7c7c" text="全选合并" textid="IDS_CONTACTMERGE_SELECTMERGE" textpadding="0,0,0,0"   align="left" font="2"   pushedtextcolor="0xff7c7c7c"  endellipsis="true"/>
+					</HorizontalLayout>
+				</HorizontalLayout>
+
+				<Control height="1" bkcolor="#ffE5E5E5" />
+
+				<HorizontalLayout  height="341"  bkcolor="#FFFFFFFF" inset="50,0,25,0" >
+
+					<List name="mergelist" height="341" bordersize="0" itemtextcolor="#FF333333" bkcolor="#FFFFFFFF"  vscrollbar="true" hscrollbar="false" itemalign="left" itembkcolor="#FFE2DDDF" >
+						<ListHeader height="1" bkcolor="#FFf7f7f7" bordersize="0" bordercolor="#FFD7D7D7">
+						</ListHeader>
+					</List>
+
+				</HorizontalLayout>
+
+			</VerticalLayout>
+			<Control padding="50,0,50,0" height="1" bkcolor="#ffE5E5E5" />
+			<HorizontalLayout height="90" inset="0,28,0,30" bkcolor="#FFffffff" >
+				<HorizontalLayout />
+				<Button  name="merge_contact_btn"  font="23" width="133" height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" text="合并"  textid="IDS_CONTACTMERGE_MERGER" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+				<Control width="25" />
+				<Button  name="merge_cancel_btn" width="133" height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" text="取消" textid="IDS_COMMON_CANCEL" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+				<HorizontalLayout />
+			</HorizontalLayout>
+		</VerticalLayout>
+	</VerticalLayout>
+</Window>

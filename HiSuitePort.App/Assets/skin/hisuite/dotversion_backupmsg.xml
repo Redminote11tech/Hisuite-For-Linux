@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window size="430,230" caption="0,0,0,37" mininfo="400,250" showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33">
+	<Include source="font.xml" />
+	<VerticalLayout padding="0,0,0,0" bkcolor="#FFFFFFFF" bordersize="1" bordercolor="#FFbebebe" inset="1,1,1,1">
+		<HorizontalLayout height="36" bkcolor="#0xFFECECEC" >
+			<HorizontalLayout>
+				<Label name="msgcaption" float="true"  pos="10, 0, 300, 36" text="提示" textid="IDS_COMMON_PROMPT" width="290" textcolor="#ff808080" font="3"/>
+			</HorizontalLayout>
+
+			<HorizontalLayout width="30" height="36" inset="0,8,10,0" childpadding="8">
+				<Button name="msg_minbtn" visible="false" width="20" height="20" tooltip = "最小化" tooltipid="IDS_COMMON_MINIMIZE" foreimage="file='rom_min_normal.png' " hotimage="file='rom_min_hover.png'" pushedimage="file='rom_min_hover.png'" selectedimage="file='rom_min_hover.png'"/>
+				<Button name="msg_btnClose" width="20" height="20" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" foreimage="file='rom_close_normal.png' " hotimage="file='rom_close_hover.png'" pushedimage="file='rom_close_hover.png'" selectedimage="file='rom_close_hover.png'"/>
+			</HorizontalLayout>
+		</HorizontalLayout>
+
+		<Container height="1" bkcolor="#FFD7D7D7" />
+		<VerticalLayout padding="0,0,0,0" bkcolor="#FFFFFFFF" >
+			<!-- 消息弹框 -->
+			<HorizontalLayout name="msg_layout" padding="0,0,0,0" visible="true"  width="430" inset="30,30,30,10">
+				<HorizontalLayout />
+				<Text visible="true" autoadaptwidth="false" name="message" font="3" align="left" text="该账号已有备份记录，若需重新备份，请输入密码后开始备份，备份记录会被新的备份覆盖；若需要新建一份备份，请输入一个新的账号。"   textcolor="#ff000000"/>
+				<HorizontalLayout />
+			</HorizontalLayout>
+
+			<!-- 正常按钮区域 -->
+			<HorizontalLayout name="common_btn_layout" visible="true" height="32" inset="0,0,0,0">
+			    <Control />
+				<Button name="msg_CancelBtn" width="135" height="32" text="取消"  textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="3" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+				<Control name="BtnSpace" width="25" visible="true"/>
+				<Button name="msg_OkBtn"  width="135" height="32" text="继续"  textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="3" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'" />
+				<Control />
+			</HorizontalLayout>
+			<Control name="bottom_padding" height="30" />
+			
+		</VerticalLayout>
+	</VerticalLayout>
+</Window>

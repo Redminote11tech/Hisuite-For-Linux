@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window size="400,300" caption="0,0,0,37" mininfo="400,250" showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33">
+	<Include source="font.xml" />
+	<VerticalLayout padding="0,0,0,0" bkcolor="#FFFFFFFF" bordersize="1" bordercolor="#FFbebebe" inset="1,1,1,1">
+		<HorizontalLayout height="36" bkcolor="#0xFFECECEC" >
+			<HorizontalLayout>
+				<Label name="msgcaption" float="true"  pos="10, 0, 300, 36" text="通过账号密码安全恢复数据" textid="IDS_DOTVERSINO_RESTORE_TIPTITLE" width="290" textcolor="#ff808080" font="3"/>
+			</HorizontalLayout>
+
+			<HorizontalLayout width="30" height="36" inset="0,8,10,0" childpadding="8">
+				<Button name="msg_minbtn" visible="false" width="20" height="20" tooltip = "最小化" tooltipid="IDS_COMMON_MINIMIZE" foreimage="file='rom_min_normal.png' " hotimage="file='rom_min_hover.png'" pushedimage="file='rom_min_hover.png'" selectedimage="file='rom_min_hover.png'"/>
+				<Button name="msg_btnClose" width="20" height="20" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" foreimage="file='rom_close_normal.png' " hotimage="file='rom_close_hover.png'" pushedimage="file='rom_close_hover.png'" selectedimage="file='rom_close_hover.png'"/>
+			</HorizontalLayout>
+		</HorizontalLayout>
+
+		<Container height="1" bkcolor="#FFD7D7D7" />
+		<VerticalLayout padding="0,0,0,0" bkcolor="#FFFFFFFF" >
+			<!-- 消息弹框 -->
+			 <VerticalLayout name="msg_layout" padding="0,0,0,0" visible="true"  width="430" inset="27,30,30,0">
+				<Text visible="true" autoadaptwidth="false" name="message" font="3" align="left" text="输入账号与密码用于恢复数据"  textid="IDS_DOTVERSINO_RESTORE_TIP" textcolor="#ff000000"/>
+				<Control height="20"/>
+				<RichEdit caretcolor="#ff007dff" name="backup_pwdtip_edit" text="请输入账号" rich="false" wanttab="true" autohscroll="true" wantreturn="false" multiline="false" height="32" width="330" font="1" defaultTextId="IDS_DOTVERSINO_USERTIP" defaultTextcolor ="#ff808080" textcolor="#ff000000" inset="12,6,12,4" bkimage="file='edit.png' corner='5,5,5,5'"/>
+				<Control height="20"/>
+				<HorizontalLayout height="32">
+					<RichEdit caretcolor="#ff007dff" name="restore_pwd_edit" text="请输入密码" rich="false" wanttab="true" autohscroll="true" wantreturn="false" password="true" multiline="false" height="32" width="330" font="1" defaultTextId="IDS_DOTVERSINO_PWD" defaultTextcolor ="#ff808080" textcolor="#ff000000" inset="12,4,12,4" bkimage="file='edit.png' corner='5,5,5,5'"/>
+					<Control height="10"/>
+					<VerticalLayout padding="0,0,20,0">
+						<HorizontalLayout />
+						<Button name="restore_show_pwd_btn" width="18" height="18"  normalimage="file='eye_hidden.png' source='0,0,18,18' "  />
+						<HorizontalLayout />
+					</VerticalLayout>
+				</HorizontalLayout>
+				<Text name="restore_tip" text="" textpadding="0,0,50,0" autoadaptwidth="true" font="3" textcolor="#fff0460e"/>		
+			 </VerticalLayout>
+
+			 <!-- 正常按钮区域 -->
+			 <HorizontalLayout name="common_btn_layout" visible="true" height="32" inset="0,0,0,0">
+			    <Control />
+				<Button name="msg_OkBtn"  width="150" height="32" text="开始恢复" textid="IDS_DOTVERSINO_RESTORE_BTN" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="3" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'" />
+				<Control />
+			 </HorizontalLayout>
+			 <Control name="bottom_padding" height="20" />
+		</VerticalLayout>
+	</VerticalLayout>
+</Window>

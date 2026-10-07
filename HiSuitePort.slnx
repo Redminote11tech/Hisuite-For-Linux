@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="HiSuitePort.App/HiSuitePort.App.csproj" />
+  <Project Path="HiSuitePort.Cli/HiSuitePort.Cli.csproj" />
+  <Project Path="HiSuitePort.Core.Tests/HiSuitePort.Core.Tests.csproj" />
+  <Project Path="HiSuitePort.Core/HiSuitePort.Core.csproj" />
+</Solution>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<Window> 
+	<Include source="font.xml" /> 
+	<ListContainerElement> 
+		<VerticalLayout name="backup_progress_layout" visible="true" width="625" height="60" inset="0,0,25,0"> 
+			<HorizontalLayout height="59" inset="10,0,16,0"> 
+				<VerticalLayout width="20"> 
+					<Control height="20"/> 
+					<Label name="module_icon_label" width="20" height="20"/> 
+					<Control height="20"/> 
+				</VerticalLayout> 
+				<Control width="20" /> 
+				<VerticalLayout width="500" height="59" > 
+					<Control height="10" /> 
+					<Label name="module_name_label" textcolor="#ff000000" height="20" font="3" align="left" width="500" endellipsis="true" /> 
+					<Control height="4" /> 
+					<HorizontalLayout >
+						<Label name="module_state_label" autoadaptwidth="true" endellipsis="true" text="正在等待..." textid="IDS_BACKUP_WAITINGFOR" textcolor="#ff808080" height="20" font="1" align="left"/> 
+						<Control width="10" />
+						<HorizontalLayout name="detail_btn_layout" visible="false">
+							<Button name="expand_fail_detail_btn" autoadaptwidth="true" textcolor="#FF007DFF" font="1"/>
+							<CheckBox name="expand_fail_detail_arrow_btn" width="19" check="false" normalimage="file='Picture\downnormal.png' dest='4,2,19,17'" hotimage="file='Picture\downhot.png' dest='4,2,19,17'"  selectedimage="file='Picture\upnormal.png' dest='4,2,19,17'" selectedhotimage="file='Picture\uphot.png' dest='4,2,19,17'" />
+						</HorizontalLayout>
+					</HorizontalLayout>
+					<Control height="5" /> 
+				</VerticalLayout> 
+				<Control /> 
+				<VerticalLayout width="18"> 
+					<Control height="21" /> 
+					<Label name="backup_state_icon" bkimage="backup_waiting_icon.png" width="18" height="18"/>
+					<ButtonGif name="backup_state_gif" visible="false" mouse="false" width="18" height="18" gifImage="backup_process_gif.gif" />					
+					<Control height="20" /> 
+				</VerticalLayout> 
+			</HorizontalLayout> 
+			<Control height="1" padding="48,0,0,0" bkcolor="0xffeaeaea"/> 
+		</VerticalLayout> 
+
+        <VerticalLayout name="backup_fail_detail_layout" visible="false" width="625" inset="32,0,25,0">
+            <HorizontalLayout inset="18,0,16,0">
+<!-- 				<VerticalLayout width="36"> 
+					<Control height="13"/> 
+					<Label name="fail_icon_label" width="32" height="32"/> 
+					<Control height="13"/> 
+				</VerticalLayout> 
+				<Control width="12" />  -->
+                <VerticalLayout width="472">
+					<Control height="10" /> 
+					<Label name="fail_name_label" textcolor="#ff808080" height="20" font="3" align="left" width="472" endellipsis="true" /> 
+					<Control height="4" /> 
+					<Label name="fail_file_info" width="472" endellipsis="true" text="8.25MB"  textcolor="#ff808080" height="20" font="1" align="left"/> 
+                    <Label name="long_path_info" visible="false" width="472" endellipsis="true" textcolor="#ff808080" height="24" font="1" align="left"/>
+					<Control height="5" /> 
+				</VerticalLayout> 
+				<Control /> 
+				<VerticalLayout width="18"> 
+                    <Control />
+					<Label name="fail_state_icon" bkimage="backup_failed_icon.png" width="18" height="18"/>
+                    <Control />
+				</VerticalLayout> 
+			</HorizontalLayout> 
+			<Control height="1" padding="18,0,0,0" bkcolor="0xffeaeaea"/> 
+		</VerticalLayout> 
+
+	</ListContainerElement> 
+</Window> 

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<Window> 
+	<Include source="font.xml" /> 
+	<ListContainerElement> 
+		<VerticalLayout float="true" pos="0" width="625" height="60" inset="0,0,15,0"> 
+			<HorizontalLayout height="59" inset="10,0,0,0"> 
+				<VerticalLayout width="36"> 
+					<Control height="12" /> 
+					<AppButton name="app_icon_label" width="36" height="36"  /> 
+					<Control height="12" /> 
+				</VerticalLayout> 
+				<Control width="10" /> 
+				<VerticalLayout width="220"> 
+					<Control height="10" /> 
+					<Label name="app_name_label" textcolor="#ff000000" height="19" endellipsis="true" width="220" font="3" align="left"/> 
+					<Control height="5"/>
+					<Label name="app_version_label" textcolor="#ff808080" height="16" width="220" font="1" endellipsis="true" align="left"/> 
+					<Control height="10" /> 
+				</VerticalLayout> 
+				<Control /> 
+				<VerticalLayout width="124"> 
+					<Control height="22" /> 
+					<CheckBox name="app_checkbox" textpadding="22,0,0,0" font="1" textcolor="#ff808080" align="left" width="124" height="16" endellipsis="true" normalimage="file='mul_uncheck.png' dest='0,0,16,16'" selectedimage="file='mul_check.png' dest='0,0,16,16'"  /> 
+					<Control height="21" /> 
+				</VerticalLayout> 
+
+				<Control name="app_checkbox_item_padding" width="76" /> 
+
+                <VerticalLayout name="appdata_checkbox_layout" width="84" visible="false" >
+					<Control height="22" /> 
+                    <CheckBox name="appdata_checkbox" textpadding="22,0,0,0" font="1" textcolor="#ff808080" align="left" width="84" height="16" endellipsis="true" normalimage="file='mul_uncheck.png' dest='0,0,16,16'" selectedimage="file='mul_check.png' dest='0,0,16,16'" />
+					<Control height="21" /> 
+				</VerticalLayout>
+				<Control width="8" /> 
+			</HorizontalLayout> 
+			<Control height="1" padding="56,0,0,0" bkcolor="0xffeaeaea"/> 
+		</VerticalLayout> 
+	</ListContainerElement> 
+</Window>

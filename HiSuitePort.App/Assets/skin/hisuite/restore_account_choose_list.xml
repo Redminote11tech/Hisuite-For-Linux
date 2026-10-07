@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<Window> 
+	<Include source="font.xml" /> 
+	<ListContainerElement> 
+		<VerticalLayout  width="625" height="60" inset="0,0,25,0"> 
+			
+			<HorizontalLayout height="59" inset="10,0,0,0"> 
+			
+				<VerticalLayout width="36"> 
+					<Control height="12" /> 
+					<Label name="account_icon_label" width="36" height="36"  /> 
+					<Control height="12" /> 
+				</VerticalLayout> 
+				
+				<Control width="10" />
+				
+				<VerticalLayout width="220"> 
+					<Control height="8" /> 
+					<Label name="account_name_label" textcolor="#ff000000" height="21" font="3" text="google"/> 
+					<Control height="4" />
+					<Label name="account_info_label" textcolor="#ff808080" height="15" font="1" text=""/> 
+					<Control height="11" /> 
+				</VerticalLayout> 
+				
+				<Control /> 
+				
+				<VerticalLayout width="16"> 
+					<Control height="22" /> 
+					<CheckBox name="account_checkbox" width="16" height="16" font="1" textcolor="0xff808080" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,0,16,16'" selectedimage="file='mul_check.png' dest='0,0,16,16'"/> 
+					<Control height="21" /> 
+				</VerticalLayout> 
+				
+			</HorizontalLayout> 
+			
+			<Control height="1" padding="56,0,0,0" bkcolor="0xffeaeaea"/> 
+			
+		</VerticalLayout> 
+	</ListContainerElement> 
+</Window>

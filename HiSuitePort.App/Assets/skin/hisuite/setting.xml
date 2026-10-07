@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<Window size="700,500" minsize="700,500" caption="0,0,0,40" showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33">
+	<Include source="font.xml" />
+        <VerticalLayout bkcolor="0xFFFFFFFF">
+            <HorizontalLayout height="38" bkcolor="0xFFECECEC" bordersize="1" bordercolor="0xFFd7d7d7" >
+				<HorizontalLayout>
+					<Text text="设置" textid="IDS_COMMON_SETTING" pos="12, 8, 200, 34" float="true" textcolor="0xFF666666" font="3" />
+				</HorizontalLayout>
+				<HorizontalLayout width="30" inset="0,8,10,0">
+					<Button  name="closebtn" pos ="0,0,20,20"  tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" foreimage="file='rom_close_normal.png' " hotimage="file='rom_close_hover.png'" pushedimage="file='rom_close_hover.png'" selectedimage="file='rom_close_hover.png'"/>
+				</HorizontalLayout>
+			</HorizontalLayout>
+			
+            <HorizontalLayout bkcolor="0xFFFFFFFF">
+                <VerticalLayout width="140" bkcolor="0xfff2f2f2"  >
+				
+                        <Option name="regular_setting" text="常规设置" textid="IDS_SETTING_NORMALSETTING" width="140" height="38" hotbkcolor="0xFFE5E5E5" selectedimage="file='tree_Item_sel_bk.png' source='0,1,140,38'" textcolor="0xFF666666" hottextcolor="0xFF333333" selectedtextcolor="0xFF007DFF" font="3" align="left" group="setting" selected="true" textpadding="20,9,0,0" />
+													
+						<Option name="backup_setting" text="备份设置" textid="IDS_SETTING_BACKUPSETTING" width="140" height="38" hotbkcolor="0xFFE5E5E5"  selectedimage="file='tree_Item_sel_bk.png' source='0,0,140,38'"  textcolor="0xFF666666" hottextcolor="0xFF333333"  selectedtextcolor="0xFF007DFF"  font="3" align="left" group="setting" selected="false"  textpadding="20,9,0,0" />
+						<Option name="screenshot_setting" text="截屏设置" textid="IDS_SETTING_SCREENSETTING" width="140" height="38" hotbkcolor="0xFFE5E5E5"  selectedimage="file='tree_Item_sel_bk.png' source='0,0,140,38'"  textcolor="0xFF666666" hottextcolor="0xFF333333"  selectedtextcolor="0xFF007DFF" font="3" align="left" group="setting" selected="false" textpadding="20,9,0,0"  />
+												
+						<Option name="upgrade_firmware_setting" text="刷机设置" textid="IDS_SETTING_ROMSETTING" width="140" height="38" hotbkcolor="0xFFE5E5E5"  selectedimage="file='tree_Item_sel_bk.png' source='0,0,140,38'"  textcolor="0xFF666666" hottextcolor="0xFF333333"  selectedtextcolor="0xFF007DFF" font="3" align="left" group="setting" selected="false"  textpadding="20,9,0,0" visible="false" />
+											
+                </VerticalLayout>
+				<VerticalLayout width="1" >
+					<Label name="top_line"  width="1" height="39" bkcolor="0xFFE1E1E1" visible="false"  />
+					<Label name="current_line"  width="1" height="38" bkcolor="0xFFFFFFFF" visible="true"  />
+					<Label name="bottom_line"  width="1" height="460" bkcolor="0xFFE1E1E1" visible="true"  />					
+				</VerticalLayout>
+				
+                <VerticalLayout>
+					<HorizontalLayout>
+						<TabLayout name="tabs" bkcolor="0xFFFFFFFF">
+							<HorizontalLayout>
+								<HorizontalLayout bkcolor="0xFFFFFFFF">
+                                    <VerticalLayout bkcolor="0xFFFFFFFF" inset="30,0,0,0" vscrollbar="true">
+										<Control height="30" />
+                    <!--重新安装USB驱动程序 完善FAQ-->
+                    <HorizontalLayout height="20">
+                     <Text name="connect_wizard_otherways_btn" text="{f 3}{c 0x666666}无法连接设备，点击尝试{/c}{/f}{f 3}{a}{c #007DFF}其它方式{/c}{/a}{/f}"  showhtml="true"   height="20" visible="true" disabledtextcolor="#ff999999" pushedtextcolor="#ff0070E5"  textcolor="0xFF666666" font="3" align="left" />
+                    </HorizontalLayout>
+                    <Text name="connect_faq_btn" autoadaptwidth="true" textid="IDS_CONNECTION_FAQ"  text="{f 3}{c #007DFF}{u}华为手机助手常见问题{/u}{/c}{/f}" showhtml="true" visible="true"  align="left" pushedtextcolor="#ff0070E5"/>
+                    <Control height="18" />
+                    <Label text="启动设置" textid="IDS_SETTINGREGULAR_STARTUPSETTINGS" height="25" textcolor="0xFF333333" font="3" align="left" />
+										<Control height="6"/>
+										<HorizontalLayout height="20">
+											<CheckBox name="autolaunch" selected="true" width="16" height="16" align="center" padding="30,2,0,2"  normalimage="file='mul_uncheck.png'" selectedimage="file='mul_check.png'" />
+											<Button name="autolaunchBtn" autoadaptwidth="true" text="设备连接时自动启动" textid="IDS_SETTINGREGULAR_THEDEVICEAUTOMATICALLYSTARTSWHENYOUCONNECT"  textpadding="10,0,0,0" textcolor="0xFF666666" font="3" align="center" />
+										</HorizontalLayout>
+										<Control name="showFastPicHeigth" height="6"  visible="false"/>
+										<HorizontalLayout  name="showFastPicLayout" height="20" visible="false">
+											<CheckBox name="showFastPic" selected="true" width="16" height="16" align="center" padding="30,2,0,2"  normalimage="file='mul_uncheck.png'" selectedimage="file='mul_check.png'" />
+											<Button name="showFastPicBtn" autoadaptwidth="true" text="在“我的电脑”里显示手机助手图标" textid="IDS_SETTINGREGULAR_FAST_PIC"  textpadding="10,0,0,0" textcolor="0xFF666666" font="3" align="center" />
+										</HorizontalLayout>
+										
+										
+										<Control height="18" />
+										<Label text="点击关闭按钮" textid="IDS_SETTINGREGULAR_CLICKTHECLOSEBUTTON"    height="20"  textcolor="0xFF333333" font="3" align="left" />
+										<Control height="6"/>
+										<HorizontalLayout height="20">
+											<Option name="mintotray"  padding="30,2,0,2"  align="center"   normalimage="file='single_unchecked.png'" selectedimage="file='single_checked.png'" width="16" height="16" group="closebtn" selected="true" />
+											<Button name="mintotrayBtn"  text="最小化到托盘" textid="IDS_SETTINGREGULAR_MINIMIZETOTRAY"  textpadding="10,0,0,0" autoadaptwidth="true" textcolor="0xFF666666" font="3" align="center" />
+										</HorizontalLayout>
+										<Control height="6"/>
+										<HorizontalLayout height="20">
+											<Option name="exit"  padding="30,2,0,2"  align="center"  normalimage="file='single_unchecked.png'" selectedimage="file='single_checked.png'" width="16" height="16" group="closebtn" selected="false" />
+											<Button name="exitBtn" text="退出手机助手" textid="IDS_SETTINGREGULAR_EXIT"  textpadding="10,0,0,0" autoadaptwidth="true" textcolor="0xFF666666" font="3" align="center" />
+										</HorizontalLayout>
+										<Control height="18"/>
+										<Label text="连接提示音"  textid="IDS_SETTINGREGULAR_CONNECTINGTONE"   height="20" textcolor="0xFF333333" font="3" align="left" />
+										<Control height="6"/>
+										<HorizontalLayout height="20">
+											<CheckBox name="playsound"  padding="30,2,0,2"  selected="true" width="16" height="16" align="center" normalimage="file='mul_uncheck.png'" selectedimage="file='mul_check.png'"/>
+											<Button name="playsoundBtn" text="连接成功后播放提示音" textid="IDS_SETTINGREGULAR_PLAYSOUNDAFTERSUCCESSFULCONNECTION"  textpadding="10,0,0,0" autoadaptwidth="true" textcolor="0xFF666666" font="3" align="center" />
+										</HorizontalLayout>
+										<Control name="UsrImpPlan_1" height="18" visible="false" />
+										<Label name="UsrImpPlan_2" text="用户体验改进计划" textid="IDS_PACKAGE_USER"    height="20" textcolor="0xFF333333" font="3" align="left" visible="false"  />
+										<Control  name="UsrImpPlan_3" height="6" visible="false" />
+										<HorizontalLayout  name="UsrImpPlan_4" height="20" visible="false" >
+											<CheckBox name="ImprovementPlan"  padding="30,2,0,2"  selected="true" width="16" height="16" align="center" normalimage="file='mul_uncheck.png'" selectedimage="file='mul_check.png'"/>
+											<Button name="ImprovementPlanBtn" text="加入用户体验改进计划" textid="IDS_PACKAGE_USER"  textpadding="10,0,0,0" autoadaptwidth="true" textcolor="0xFF666666" font="3" align="center" />
+										</HorizontalLayout>
+										<Control height="40" />
+									</VerticalLayout>
+								</HorizontalLayout>
+							</HorizontalLayout>
+							<HorizontalLayout>
+								<HorizontalLayout bkcolor="0xFFFFFFFF">
+									<VerticalLayout bkcolor="0xFFFFFFFF" inset="30,0,30,0">
+										<Control height="30" />
+										<Label text="备份目录" textid="IDS_SETTINGBACKUP_BACKUPDIRECTORY"  height="25" textcolor="0xFF333333" font="3" align="left" />
+										<Control height="10"/>
+										<HorizontalLayout height="30">
+											<Edit name="backDirEdit" caretcolor="#ff007DFF" width="400" height="30" padding="0,0,0,0" textpadding="10,0,10,0" valign="center"  readonly="true"  text="" userdata="" font ="3" textcolor ="0xFF333333" bkimage="file='edit.png' corner='5,5,5,5'"/>
+											<Button  name="backDirOpenBtn" padding="15,7,0,0" height="18" width="18" tooltip = "打开"  tooltipid="IDS_COMMON_OPEN"   normalimage="file='setting_open.png' source='0,0,18,18'" hotimage="file='setting_open_pushed.png' source='0,0,18,18'" pushedimage="file='setting_open_pushed.png' source='0,0,18,18'" />
+											<Button  name="backDirEditBtn" padding="10,7,0,0" height="18" width="18" tooltip = "编辑"  tooltipid="IDS_COMMON_EDITOR"   normalimage="file='setting_modify.png' source='0,0,18,18'" hotimage="file='setting_modify_selected.png' source='0,0,18,18'" pushedimage="file='setting_modify_selected.png' source='0,0,18,18'" />
+										</HorizontalLayout>
+                    <Control height="10"/>
+                    <HorizontalLayout height="20">
+                      <CheckBox name="SwitchCustomerService" visible ="false" selected="false" width="16" height="16" align="left" padding="0,2,0,2"  normalimage="file='mul_uncheck.png'" selectedimage="file='mul_check.png'" />
+                      <Button name="SwitchCustomerServiceBtn" visible ="false" autoadaptwidth="true" text="开启公用电脑备份包管理功能" textid="IDS_STATUSBAR_OVERTIMEBACKBOX_SWITCH"  textpadding="10,0,0,0" textcolor="0xFF333333" font="3" align="center" />
+                    </HorizontalLayout>
+										<Control />
+									</VerticalLayout>
+								</HorizontalLayout>
+							</HorizontalLayout>
+							<HorizontalLayout>
+								<HorizontalLayout bkcolor="0xFFFFFFFF">
+									<VerticalLayout bkcolor="0xFFFFFFFF" inset="30,0,30,0">
+										<Control height="30" />
+										<Label text="截屏目录" textid="IDS_SETTINGSCREENSHOT_SCREENSHOTSDIRECTORY"  height="25" textcolor="0xFF333333" font="3" align="left" />
+										<Control height="10"/>
+										<HorizontalLayout height="30">
+											<Edit name="shotDir" caretcolor="#ff007DFF" width="400"  padding="0,0,0,0" textpadding="10,0,10,0" valign="center"  readonly="true"   text="" userdata="" font ="3" textcolor ="0xFF333333" bkimage="file='edit.png' corner='5,5,5,5'"/>
+											<Button  name="shotDirOpenBtn" padding="15,7,0,0" height="18" width="18" tooltip = "打开"  tooltipid="IDS_COMMON_OPEN"   normalimage="file='setting_open.png' source='0,0,18,18'" hotimage="file='setting_open_pushed.png' source='0,0,18,18'" pushedimage="file='setting_open_pushed.png' source='0,0,18,18'" />
+											<Button  name="shotDirEditBtn" padding="10,7,0,0" height="18" width="18" tooltip = "编辑"  tooltipid="IDS_COMMON_EDITOR"   normalimage="file='setting_modify.png' source='0,0,18,18" hotimage="file='setting_modify_selected.png' source='0,0,18,18'" pushedimage="file='setting_modify_selected.png' source='0,0,18,18'" />
+										</HorizontalLayout>
+										<Control />
+									</VerticalLayout>
+								</HorizontalLayout>
+							</HorizontalLayout>
+							<HorizontalLayout  name="updateTab" visible="false" >
+								<HorizontalLayout name="bg" bkcolor="0xFFFFFFFF">
+									<VerticalLayout bkcolor="0xFFFFFFFF" inset="30,0,30,0">
+										<Control height="30" />
+										<Label text="ROM下载目录" textid="IDS_SETTINGUPGRADE_ROMDIRECTORY"  height="25" textcolor="0xFF333333" font="3" align="left" />
+										<Control height="10"/>
+										<HorizontalLayout height="30">
+											<Edit name="updateDir" caretcolor="#ff007DFF" width="400" padding="0,0,0,0" textpadding="10,0,10,0" valign="center"  readonly="true"  text="" userdata="" font ="3" textcolor ="0xFF333333" bkimage="file='edit.png' corner='5,5,5,5'"/>
+											<Button  name="updateDirOpenBtn" padding="15,7,0,0" height="18" width="18" tooltip = "打开"  tooltipid="IDS_COMMON_OPEN"   normalimage="file='setting_open.png' source='0,0,18,18'" hotimage="file='setting_open_pushed.png' source='0,0,18,18'" pushedimage="file='setting_open_pushed.png' source='0,0,18,18'" />
+											<Button  name="updateDirEditBtn" padding="10,7,0,0" height="18" width="18" tooltip = "编辑" tooltipid="IDS_COMMON_EDITOR"   normalimage="file='setting_modify.png' source='0,0,18,18'" hotimage="file='setting_modify_selected.png' source='0,0,18,18'" pushedimage="file='setting_modify_selected.png' source='0,0,18,18'" />
+										</HorizontalLayout>
+										<Control />
+									</VerticalLayout>
+								</HorizontalLayout>
+							</HorizontalLayout>
+						</TabLayout>
+					</HorizontalLayout>
+					
+				</VerticalLayout>
+            </HorizontalLayout>
+			
+			<VerticalLayout height="50" bordersize="1" bordercolor="0xFFd7d7d7"  bkcolor="0xfff2f2f2">
+					<Control height="9" />
+					<HorizontalLayout height="32" >
+						<Control />
+						<Button name="OK" text="确定" textid="IDS_COMMON_CONFIRM" width="135" height="32" font="23" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+						<Control width="25"/>
+						<Button name="cancel" text="取消" textid="IDS_COMMON_CANCEL" width="135" height="32" font="23" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+						<Control />	
+					</HorizontalLayout>
+					<Control height="9" />
+			</VerticalLayout>
+			
+        </VerticalLayout>
+</Window>

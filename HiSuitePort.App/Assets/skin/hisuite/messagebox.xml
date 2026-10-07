@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window size="400,250" caption="0,0,0,37" mininfo="400,250" showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33">
+    <Include source="font.xml" />
+
+    <VerticalLayout padding="0,0,0,0" bkcolor="#FFFFFFFF" bordersize="1" bordercolor="#FFbebebe" inset="1,1,1,1">
+        <HorizontalLayout height="36" bkcolor="#0xFFECECEC" >
+            <HorizontalLayout>
+                <Label name="msgcaption" float="true"  pos="10, 0, 300, 36" text="提示" textid="IDS_COMMON_PROMPT" width="290" textcolor="#ff808080" font="3"/>
+            </HorizontalLayout>
+
+            <HorizontalLayout width="30" height="36" inset="0,8,10,0" childpadding="8">
+                <Button name="minbtn" visible="false" width="20" height="20" tooltip = "最小化" tooltipid="IDS_COMMON_MINIMIZE" foreimage="file='rom_min_normal.png' " hotimage="file='rom_min_hover.png'" pushedimage="file='rom_min_hover.png'" selectedimage="file='rom_min_hover.png'"/>
+                <Button name="closebtn" width="20" height="20" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" foreimage="file='rom_close_normal.png' " hotimage="file='rom_close_hover.png'" pushedimage="file='rom_close_hover.png'" selectedimage="file='rom_close_hover.png'"/>
+            </HorizontalLayout>
+        </HorizontalLayout>
+
+        <Container height="1" bkcolor="#FFD7D7D7" />
+        <VerticalLayout padding="0,0,0,0" bkcolor="#FFFFFFFF" >
+
+            <!-- 消息弹框 -->
+            <HorizontalLayout name="msg_layout" padding="0,0,0,0" visible="true"  width="400" inset="50,10,50,10">
+                <HorizontalLayout />
+                <Text visible="true" autoadaptwidth="false" name="message" font="3" align="left" text="消息内容"  textid="IDS_MESSAGEBOX_CONTENT" textcolor="#ff000000"/>
+                <HorizontalLayout />
+            </HorizontalLayout>
+
+            <!-- 微信/QQ备份能力下线提醒-->
+            <VerticalLayout name="wechat_qq_offline_layout" padding="0,0,0,0" visible="false" width="400" inset="24,16,24,24">
+                <Text autoadaptwidth="false" name="wechat_qq_offline_title" font="37" height="32" visible="true" align="center" text="请使用微信、QQ官方工具备份" textid="IDS_BACKUP_USE_OFFICIAL_TOOLS_TITLE" textcolor="#ffe84026"/>
+                <Control height="16"/>
+                <Text autoadaptwidth="false" name="wechat_qq_offline_description"  font="3" visible="true" align="left"  textcolor="0xff191919" text="受微信、QQ微信功能限制，使用华为手机助手备份微信、QQ数据时，可能出现数据丢失且无法找回或无法恢复等情况。为确保数据安全，建议您使用微信、QQ官方工具备份数据。" textid="IDS_BACKUP_NOT_SUPPORTED_POP_TEXT"/>
+            </VerticalLayout>
+
+            <!-- 安装融合版本apk提示框 -->
+            <VerticalLayout name="install_backup_apk_layout" padding="0,0,0,0" visible="false"  inset="30,0,30,0">
+                <HorizontalLayout />
+                <HorizontalLayout name="install_height" height="60">
+                    <Label  width="32" height="32" bkimage="file='fusion_backup_icon.png' dest='0,0,32,32' " />
+                    <Control width="10" />
+                    <VerticalLayout>
+                        <Text visible="true" width="292" name="install" font="3" align="left" text="是否安装新版备份？"  textid="IDS_RESTORE_INSTALL_NEW_BACKUPAPP_TIP" textcolor="#ff000000"/>
+                        <Text visible="true" width="292" name="install" font="1" align="left" text="注:升级完成后，设备中会有新旧两个版本的备份应用。"  textid="IDS_RESTORE_INSTALL_BOTH_TIP" textcolor="0xff808080"/>
+                    </VerticalLayout>
+                </HorizontalLayout>
+                <HorizontalLayout />
+            </VerticalLayout>
+
+            <!-- 备份恢复 android6.0版本 授权提示框 -->
+            <HorizontalLayout name="backup_auth_layout" padding="0,0,0,0" visible="false"  width="660" inset="50,10,50,10">
+                <VerticalLayout >
+                    <HorizontalLayout  height="25"/>
+                    <HorizontalLayout  height="60" >
+                        <Control />
+                        <Label width="60" height="60" bkimage="file='fusion_backup_icon.png'"/>
+                        <Control />
+                    </HorizontalLayout>
+                    <HorizontalLayout  />
+                    <Text autoadaptwidth="false" name="backup_auth_msg" font="3" align="left" text=""  showhtml="true"/>
+                    <HorizontalLayout  />
+                </VerticalLayout>
+            </HorizontalLayout>
+
+            <!--android6.0版本 授权提示框 -->
+            <HorizontalLayout name="Permission_auth_layout" padding="0,0,0,0" visible="false"  width="660" inset="39,10,39,10">
+                <VerticalLayout >
+                    <HorizontalLayout />
+                    <Text autoadaptwidth="false" name="Permission_auth_msg" font="3" align="left" text="" showhtml="true"/>
+                    <HorizontalLayout  />
+                </VerticalLayout>
+            </HorizontalLayout>
+
+            <!--备份恢复权限设置引导说明 -->
+            <HorizontalLayout name="backup_restore_guide_layout" padding="0,0,0,0" visible="false"  width="660" inset="50,38,50,0">
+                <Text autoadaptwidth="false" name="guide_info" font="3"  height="280" align="center" text="" showhtml="true"/>
+            </HorizontalLayout>
+
+            <!-- 消息弹框支持富文本 -->
+            <HorizontalLayout name="msg_layout_html" padding="0,0,0,0" visible="false"  width="400" height="172" inset="50,38,50,10">
+                <HorizontalLayout />
+                <Text visible="true" name="html_message" font="3"  text=""  showhtml="true"/>
+                <HorizontalLayout />
+            </HorizontalLayout>
+
+
+            <!-- 编辑框弹框 -->
+            <VerticalLayout name="edit_layout" visible="false" width="400" inset="50,62,50,0" valign="center">
+                <HorizontalLayout height="32">
+                    <VerticalLayout width="60" >
+                        <Control />
+                        <Label width="60" name="edit_title" font="3" align="left" text="编辑标题"  textid="IDS_MESSAGEBOX_EDITTITLE" endellipsis="true" textcolor="#ff000000"/>
+                        <Control />
+                    </VerticalLayout>
+                    <Control width="10"/>
+
+                    <RichEdit caretcolor="#ff007dff" name="edit_content" rich="false" autohscroll="true" wantreturn="false" multiline="false" height="32"  font="3" textcolor="#ff000000" inset="12,6,12,4" bkimage="file='edit.png' corner='5,5,5,5'"/>
+                </HorizontalLayout>
+                <control height="4" />
+                <Text width="300" name="edit_tips" textpadding="70,0,0,0" font="1" align="left" text=""  textcolor="#FFf0460e"/>
+            </VerticalLayout>
+
+            <!-- 进度弹框 -->
+            <VerticalLayout name="progress_layout" visible="false" width="400" inset="50,38,50,0" valign="center">
+
+                <HorizontalLayout name="disconnect_layout" height="22" visible="false">
+                    <HorizontalLayout />
+                    <Container width="21" height="21" bkimage="file='warning.png' source='0,0,22,22' dest='0,0,22,22' " />
+                    <Text name="disconnect_tips_txt" text="设备断开连接,联系人导出失败" textid="IDS_MESSAGEBOX_DEVICEISDISCONNECTEDEXPORTCONTACTSFAIL" autoadaptwidth="true" textcolor="#FF000000" font="3" />
+                    <HorizontalLayout />
+                </HorizontalLayout>
+
+                <HorizontalLayout name="progress_num_layout" height="17" visible="true">
+                    <HorizontalLayout />
+                    <Text  name="cur_progress_num" visible="true" autoadaptwidth="true" text="" showhtml="true"/>
+                </HorizontalLayout>
+
+                <HorizontalLayout name="progress_percent_layout" height="17" visible="false">
+                    <HorizontalLayout />
+                    <Text  name="cur_progress_percent" visible="true" autoadaptwidth="true" text="" showhtml="true"/>
+                    <HorizontalLayout />
+                </HorizontalLayout>
+
+
+                <Control height="5" />
+
+                <HorizontalLayout name="processbar_layout" height="6" visible="true" >
+                    <Progress name="pop_progressbar" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='3,3,3,3'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='3,3,3,3'" height="6" width="300" min="0" max="100" value="0" />
+                </HorizontalLayout >
+
+                <Control height="10" />
+
+                <VerticalLayout height="60" name="success_tip_layout" visible="true">
+                    <Text autoadaptwidth="true" name="success_tip" font="3" height="60" align="center" endellipsis="true" textcolor="#ff808080"/>
+                </VerticalLayout>
+
+                <VerticalLayout height="60" name="cover_skip_tip_layout" visible="false">
+                    <HorizontalLayout height="20">
+                    <Label name="cover_skip_tip_same_file" text="已存在同名文件" textid="IDS_FILEMANAGE_EXPORT_EXCPTION_SAME_FILE" font="3" align="center" endellipsis="true" textcolor="#ff808080"/>
+                    </HorizontalLayout>
+                    <HorizontalLayout height="20">
+                    <Label name="cover_skip_tip" autoadaptwidth="true" visible="true" font="3" align="center" endellipsis="true" tooltip="true" textcolor="#ff808080"/>
+                    </HorizontalLayout >
+                    <HorizontalLayout height="20"/>
+                </VerticalLayout>
+
+            </VerticalLayout>
+
+            <!-- 同名目录提示 合并，跳过，取消 -->
+            <HorizontalLayout name="same_dir_name_layout" visible="false" width="400" inset="50,38,50,0" valign="center">
+                <VerticalLayout  />
+                    <Text visible="true" name="same_dir_name_contents" font="3" align="center" text="消息内容"  textid="IDS_FILEMANAGE_SAME_DIR_TIP" textcolor="#ff000000"/>
+                <VerticalLayout  />
+            </HorizontalLayout>
+
+            <!-- 删除文件 -->
+            <VerticalLayout name="progress_loading_layout" visible="false"  width="400" inset="30,18,30,0"  >
+                <HorizontalLayout />
+                <HorizontalLayout height="50" >
+                    <VerticalLayout  />
+                    <ButtonGif name="progress_loading_gif" mouse="false" height="35" width="35" gifImage="loading.gif" />
+                    <Text  name="progress_loading_tip" padding="10,5,0,0" text="正在删除..."  align="left"  font="3" textcolor="#ff000000" textid="IDS_FILEMANAGE_DELETING" />
+                    <VerticalLayout />
+                </HorizontalLayout>
+                <HorizontalLayout />
+            </VerticalLayout>
+
+            <!-- 结果提示框 -->
+            <HorizontalLayout name="result_tip_layout" padding="0,0,0,0" visible="false"  width="400" inset="50,10,50,10">
+                <VerticalLayout >
+                    <VerticalLayout />
+                    <HorizontalLayout >
+                        <HorizontalLayout height="40"/>
+                        <VerticalLayout width="22">
+                            <Control  height="9"/>
+                            <Container width="22" height="22" name="result_tip_icon" />
+                            <Control  height="9"/>
+                        </VerticalLayout>
+                        <Control width="10" />
+                        <Text visible="true" autoadaptwidth="true" name="result_tip_label" font="3" align="center" textcolor="#ff000000"/>
+                        <HorizontalLayout />
+                    </HorizontalLayout>
+                    <VerticalLayout />
+                </VerticalLayout>
+            </HorizontalLayout>
+
+            <!-- 图片视频结果提示框 -->
+            <HorizontalLayout name="media_result_tip_layout" padding="0,0,0,0" visible="false"  width="400" inset="50,10,50,10">
+                <VerticalLayout >
+                    <VerticalLayout />
+                    <HorizontalLayout >
+                        <VerticalLayout />
+                        <VerticalLayout width="22">
+                            <Control  height="5"/>
+                            <Container width="22" height="22" name="media_result_tip_icon" />
+                            <Control  height="13"/>
+                        </VerticalLayout>
+                        <Control width="10" />
+                        <Text visible="true" autoadaptwidth="true" name="media_result_tip_label" font="3" align="center" textcolor="#ff000000"/>
+                        <HorizontalLayout />
+                    </HorizontalLayout>
+
+                    <HorizontalLayout >
+                    <HorizontalLayout />
+                    <Text visible="true" autoadaptwidth="true" name="media_result_failed_reason" font="3" align="center" textcolor="#ff808080"/>
+                    <HorizontalLayout />
+                    </HorizontalLayout>
+                    <VerticalLayout />
+                </VerticalLayout>
+            </HorizontalLayout>
+
+            <!-- 应用管理结果提示框 -->
+            <VerticalLayout name="app_result_tip_layout"  padding="0,0,0,0" visible="false"   width="400" inset="30,35,30,10">
+                <HorizontalLayout  height="22" >
+                    <HorizontalLayout />
+                    <Container width="22" height="22" name="app_result_tip_icon" />
+                    <HorizontalLayout width="5"/>
+                    <Text  name="app_result_tip_label"  height="20" font="1" align="top" textcolor="#ff000000"  />
+                    <HorizontalLayout />
+                </HorizontalLayout>
+                <HorizontalLayout height="8" />
+                <RichEdit caretcolor="#ff007dff" name="app_fail_result_tip" text="" vscrollbar="true"  autoadaptheight="true"  width="340" multiline="true" readonly="true" enabled="false"  font="1" align="left" textcolor="#ff000000"/>
+            </VerticalLayout>
+
+            <!-- 组合下拉框弹框 -->
+            <VerticalLayout name="combobox_layout" visible="false" width="400" height="150" inset="50,40,50,0" valign="center">
+                <Label name="combobox_function" text="请选择要合并联系人的账户" textid="IDS_MESSAGEBOX_SELECTMERGECONTACTACCOUNT" font="3" textcolor="#ff000000" />
+                <HorizontalLayout inset="0,20,0,0" >
+                    <Text name="comobox_title" text="账户" textid="IDS_CONTACT_ACCOUNTS" textcolor="#ff000000" font="3" />
+                    <Control width="12"/>
+                    <Combo name="popup_combobox" textpadding="8,0,29,0" width="255" height="32" normalimage="file='edit.png' corner='5,5,5,5'" pushedimage="file='combo.png' source='1,1,31,31' corner='14,11,14,11'" itemhotbkcolor="#FFedf6ff" itemselectedbkcolor="#FFcce5ff">
+                    </Combo>
+                </HorizontalLayout>
+            </VerticalLayout>
+
+            <!-- 备份文件重命名 -->
+            <VerticalLayout name="backup_fileRename_layout" visible="false" width="400" height="300" inset="50,30,0,0" valign="center">
+                <HorizontalLayout height="32" >
+                    <RichEdit caretcolor="#ff007dff" name="backup_fileRename_edit" autohscroll="true"  height="32" width="300" font="1" defaultTextId="IDS_MESSAGEBOX_BACKUPFILENAME" defaultTextcolor ="#ff808080" textcolor="#ff000000" inset="12,6,12,4" bkimage="file='edit.png' corner='5,5,5,5'"/>
+                </HorizontalLayout>
+                <Control height="10"/>
+                <Text visible="true" autoadaptwidth="false" name="backup_fileRename_edit_tip" height="40" font="3" align="left" textcolor="#FFf0460e"/>
+                <Control height="10"/>
+                <HorizontalLayout height="32" valign="center">
+                    <Button name="CancelBtn" width="135" height="32" text="跳过" textid="IDS_MESSAGEBOX_JUMPOVER" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="3" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+                    <Control width="30"/>
+                    <Button name="OKBtn"  width="135" height="32" text="确定" textid="IDS_COMMON_OK" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="3" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'" />
+                </HorizontalLayout>
+            </VerticalLayout>
+
+            <!-- 设置备份密码 -->
+            <VerticalLayout name="backup_pwd_layout" visible="false" width="400" height="300" inset="50,30,0,0" valign="center">
+
+                <Text name="backup_pwd_notice" textpadding="0,0,50,0" autoadaptwidth="true" font="3" textcolor="#ff333333"/>
+                <Text name="backup_pwd_notice2" textpadding="0,0,50,0" autoadaptwidth="true" font="3" textcolor="#fff0460e"/>
+                <Control height="8"/>
+                <Text name="backup_pwd_tip" height="44" textpadding="0,0,50,0" autoadaptwidth="true" font="3" textcolor="#fff0460e"/>
+                <Control height="8"/>
+
+                <HorizontalLayout height="32" >
+                    <RichEdit caretcolor="#ff007dff" name="backup_pwd_edit" rich="false" wanttab="true" autohscroll="true" wantreturn="false" password="true" multiline="false" height="32" width="300" font="1" defaultTextId="IDS_MESSAGEBOX_SETPASSWORD" defaultTextcolor ="#ff808080" textcolor="#ff000000" inset="12,6,12,4" bkimage="file='edit.png' corner='5,5,5,5'"/>
+                    <Control width="8"/>
+                    <VerticalLayout  >
+                        <HorizontalLayout />
+                        <Button name="show_pwd_btn" width="18" height="18"  normalimage="file='eye_hidden.png' source='0,0,18,18'  " />
+                        <HorizontalLayout />
+                    </VerticalLayout>
+                </HorizontalLayout>
+
+                <Control height="10"/>
+
+                <HorizontalLayout height="32" >
+                    <RichEdit caretcolor="#ff007dff" name="backup_confirmpwd_edit" rich="false" wanttab="true" autohscroll="true" wantreturn="false" password="true" multiline="false" height="32" width="300" font="1" defaultTextId="IDS_MESSAGEBOX_CONFIRMPASSWORD" defaultTextcolor ="#ff808080" textcolor="#ff000000" inset="12,6,12,4" bkimage="file='edit.png' corner='5,5,5,5'"/>
+
+                    <Control width="8"/>
+                    <VerticalLayout  >
+                        <HorizontalLayout />
+                        <Button name="show_confirmpwd_btn" width="18" height="18"  normalimage="file='eye_hidden.png' source='0,0,18,18'  " />
+                        <HorizontalLayout />
+                    </VerticalLayout>
+                </HorizontalLayout>
+
+                <Control height="10"/>
+
+                <HorizontalLayout height="32" >
+                    <RichEdit caretcolor="#ff007dff" name="backup_pwdtip_edit" rich="false" wanttab="true" autohscroll="true" wantreturn="false" multiline="false" height="32" width="300" font="1" defaultTextId="IDS_MESSAGEBOX_PASSWORDHINT" defaultTextcolor ="#ff808080" textcolor="#ff000000" inset="12,6,12,4" bkimage="file='edit.png' corner='5,5,5,5'"/>
+                </HorizontalLayout>
+            </VerticalLayout>
+
+            <!-- 输入恢复密码 -->
+            <VerticalLayout name="restore_pwd_layout" visible="false" width="400" height="150" inset="50,0,0,0" valign="center">
+
+                <HorizontalLayout />
+
+                <Control height="10"/>
+                <Label name="restore_pwd_tip" autoadaptwidth="true" font="3" textcolor="#FFf0460e" height="20" align="left"/>
+                <Control height="10"/>
+
+                <HorizontalLayout height="32">
+
+                    <RichEdit name="restore_pwd_edit" width="280" height="32" inset="8,6,8,0" password="true" rich="false" wanttab="true" autohscroll="true" wantreturn="false" multiline="false" caretcolor="#ff007dff" textcolor="#ff000000" defaultTextcolor="#ffa9a9a9" font="1" defaultText="输入密码" defaultTextId="IDS_DOTVERSINO_PWD" bkimage="file='edit.png' corner='5,5,5,5'"/>
+                    <Control width="8"/>
+                    <VerticalLayout >
+                        <HorizontalLayout />
+                        <Button name="restore_show_pwd_btn" width="18" height="18"  normalimage="file='eye_hidden.png' source='0,0,18,18' "  />
+                        <HorizontalLayout />
+                    </VerticalLayout>
+                </HorizontalLayout>
+
+                <Control height="15"/>
+
+                <HorizontalLayout inset="0,0,65,0" >
+                    <Label  name="restore_pwd_tip_tx" text="密码提示" textcolor="#ff000000" font="3" height="20" endellipsis="true" />
+                </HorizontalLayout>
+
+                <HorizontalLayout />
+            </VerticalLayout>
+
+
+            <!-- 带单选款的消息弹框 -->
+            <HorizontalLayout name="msg_radio_layout" padding="0,0,0,0" visible="false"  width="400" inset="50,20,50,15">
+                <VerticalLayout >
+                    <HorizontalLayout height="22" >
+                        <Label name="show_image_label" width="22" height="22" bkimage="meassagebox_finish_succ_image.png"  />
+                        <Text visible="true" autoadaptwidth="true" name="redio_message"  align="bottom" text="{f 5}{c #007DFF} 0 {/c}{/f}{f 3}{c #7f7f7f}张照片导出完成{/c}{/f}" showhtml="true"/>
+                    </HorizontalLayout >
+                    <Control height="15" />
+                    <HorizontalLayout height="20"   inset="30,0,0,0">
+                        <Option name="donotdeleteimage_option" normalimage="file='single_unchecked.png'" selectedimage="file='single_checked.png'" width="16" height="16" group="formatbtn" selected="true" />
+                        <Button name="donotdeleteimage_btn" text="保留设备上所有照片" textpadding="10,0,0,0" autoadaptwidth="true" textcolor="#ff000000" font="3" align="left" />
+                    </HorizontalLayout>
+                    <Control height="7" />
+                    <HorizontalLayout height="20" inset="30,0,0,0">
+                        <Option name="deleteimageexceptlast100_option" normalimage="file='single_unchecked.png'" selectedimage="file='single_checked.png'" width="16" height="16" group="formatbtn" selected="false" />
+                        <Button name="deleteimageexceptlast100_btn" text="保留设备上最近100张照片" textpadding="10,0,0,0" autoadaptwidth="true" textcolor="#ff000000" font="3" align="left" />
+                    </HorizontalLayout>
+                    <Control height="7" />
+                    <HorizontalLayout height="20" inset="30,0,0,0">
+                        <Option name="deleteallimage_option" normalimage="file='single_unchecked.png'" selectedimage="file='single_checked.png'" width="16" height="16" group="formatbtn" selected="false" />
+                        <Button name="deleteallimage_btn" text="删除设备上已导出全部照片" textpadding="10,0,0,0" autoadaptwidth="true" textcolor="#ff000000" font="3" align="left" />
+                    </HorizontalLayout>
+                </VerticalLayout>
+            </HorizontalLayout>
+
+            <!-- 带checkbox的消息弹框 -->
+            <HorizontalLayout name="msg_checkbox_layout" padding="0,0,0,0" visible="false"  inset="50,38,50,0">
+                <VerticalLayout >
+                    <HorizontalLayout height="22" >
+                        <Label name="show_image_label" width="22" height="22" bkimage="meassagebox_finish_succ_image.png"  />
+                        <Control width="10"/>
+                        <Text visible="true" name="checkbox_message" align="bottom" multiline="true" text="{f 5}{c #007DFF} 0 {/c}{/f}{f 3}{c #7f7f7f}张照片导出完成{/c}{/f}" showhtml="true"/>
+                    </HorizontalLayout >
+                    <Control height="18"/>
+                    <HorizontalLayout inset="30,0,0,0">
+
+                        <CheckBox name="KeepAllimage_checkbox" align="left" width="22" height="22" normalimage="file='mul_uncheck.png' dest='0,3,16,19'" selectedimage="file='mul_check.png' dest='0,3,16,19'"/>
+                        <Control width="5"/>
+                        <Text visible="true" name="KeepAllimage_checkbox_text"   font="3" textcolor="#ff000000" text="删除设备上已导出的全部照片" textid="IDS_MESSAGEBOX_DELETEALLEXPORTPICTURES"/>
+                    </HorizontalLayout>
+                </VerticalLayout>
+            </HorizontalLayout>
+
+            <!-- 带checkbox的消息弹框 安装Hisuite APK弹框-->
+            <HorizontalLayout name="msg_update_hisuite_checkbox_layout" padding="0,0,0,0" visible="false"  inset="30,0,30,0">
+                <VerticalLayout >
+                    <HorizontalLayout />
+                    <Text visible="true" name="installupdate_apk_checkbox_message" multiline="true" font="3" textcolor="#ff000000" text="为提供设备管理服务，需要在您的移动设备上安装华为手机助手"/>
+                    <Control height="10"/>
+                    <CheckBox name="keeplatest_checkbox" align="left" height="22" font="3" textcolor="#ff808080" textpadding="26,0,0,0" normalimage="file='mul_uncheck.png' dest='0,3,16,19'" selectedimage="file='mul_check.png' dest='0,3,16,19'"/>
+                    <HorizontalLayout />
+                </VerticalLayout>
+            </HorizontalLayout>
+
+            <!-- 应用双击弹框带checkbox的消息弹框 -->
+            <HorizontalLayout name="install_app_msg_checkbox_layout" padding="0,0,0,0" visible="false"  width="400" inset="50,38,50,0">
+                <VerticalLayout >
+                    <Text visible="true" name="install_app_checkbox_message" valign="left" multiline="true" text="{f 5}{c #007DFF} 0 {/c}{/f}{f 3}{c #7f7f7f}张照片导出完成{/c}{/f}" showhtml="true"/>
+                    <Control height="15" />
+                    <HorizontalLayout height="22"  inset="8,0,0,0">
+                        <Option name="install_app_checkbox" text="删除设备上已导出的全部照片" textpadding="26,0,0,0" align="left" textcolor="#ff000000" font="3" normalimage="file='mul_uncheck.png' dest='0,3,16,19'" selectedimage="file='mul_check.png' dest='0,3,16,19'" height="22" />
+                    </HorizontalLayout>
+                    <Control />
+                </VerticalLayout>
+            </HorizontalLayout>
+
+            <!-- 正常按钮区域 -->
+            <HorizontalLayout name="common_btn_layout" visible="true" height="32" inset="0,0,0,0">
+                <Control />
+                <Button name="OKBtn"  width="135" height="32" text="确定" textid="IDS_COMMON_OK" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'" />
+                <Control name="BtnSpace" width="25" visible="true"/>
+                <Button name="CancelBtn" width="135" height="32" text="取消" textid="IDS_COMMON_CANCEL" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+                <Control />
+            </HorizontalLayout>
+
+            <HorizontalLayout name="mulsel_btn_layout" visible="false" height="64" inset="50,0,50,0" childpadding="23">
+                <VerticalLayout >
+                <CheckBox name="always_checkbox" align="left" height="22" text="不再提示,后续所有项执行相同操作" textid="IDS_FILEMANAGE_EXPORT_EXCPTION_CHECKBOX_TEXT" font="1" textcolor="#ff808080" textpadding="26,3,0,0" normalimage="file='mul_uncheck.png' dest='0,3,16,19'" selectedimage="file='mul_check.png' dest='0,3,16,19'"/>
+                <Control height="10" />
+                <HorizontalLayout height="32" childpadding="23">
+                   <Button name="CoverBtn"  width="82" height="32" text="覆盖" textid="IDS_MESSAGEBOX_COVER" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+                   <Button name="SkipBtn"  width="82" height="32" text="跳过" textid="IDS_MESSAGEBOX_JUMPOVER" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"  />
+                   <Button name="AbortBtn" width="82" height="32" text="取消" textid="IDS_COMMON_CANCEL" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"  />
+                </HorizontalLayout>
+                </VerticalLayout >
+            </HorizontalLayout>
+
+            <HorizontalLayout name="same_dir_name_mulsel_btn_layout" visible="false" height="64" inset="50,0,50,0" childpadding="23">
+                <VerticalLayout >
+                <CheckBox name="same_dir_name_always_checkbox" align="left" height="22" text="不再提示,后续所有项执行相同操作" textid="IDS_FILEMANAGE_EXPORT_EXCPTION_CHECKBOX_TEXT" font="1" textcolor="#ff808080" textpadding="26,3,0,0" normalimage="file='mul_uncheck.png' dest='0,3,16,19'" selectedimage="file='mul_check.png' dest='0,3,16,19'"/>
+                <Control height="10" />
+                <HorizontalLayout height="32" childpadding="23">
+                   <Button name="same_dir_name_CoverBtn"  width="82" height="32" text="合并" textid="IDS_CONTACTMERGE_MERGER" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"  />
+                   <Button name="same_dir_name_SkipBtn"  width="82" height="32" text="跳过" textid="IDS_MESSAGEBOX_JUMPOVER" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'" />
+                   <Button name="same_dir_name_AbortBtn" width="82" height="32" text="取消" textid="IDS_COMMON_CANCEL" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"  />
+                </HorizontalLayout>
+                </VerticalLayout >
+            </HorizontalLayout>
+
+            <Control name="bottom_padding" height="30" />
+
+            <HorizontalLayout name="bottom_backup_restore_feedback" visible="false" height="54" inset="50,7,50,8" >
+                <Button  name="feedback_btn" autoadaptwidth="true" textcolor="#FF007DFF" font="1" text="按照上面的方法操作后，仍然无法获取数据?" textid="IDS_CLICK_TO_RESPONSE" tooltipid="IDS_CLICK_TO_RESPONSE" endellipsis="true" />
+            </HorizontalLayout>
+
+        </VerticalLayout>
+    </VerticalLayout>
+</Window>

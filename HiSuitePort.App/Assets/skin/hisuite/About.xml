@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<Window size="660,520" mininfo="660,520" caption="0,0,0,23" roundcorner="3,3" showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33" linkhoverfontcolor="#FF0070E6" linkfontcolor="#FF007DFF">
+    <Include source="font.xml" />
+    <HorizontalLayout >
+        <!-- 关于 -->
+        <VerticalLayout name="aboutfirstpage" bkcolor="#FFFEFFFF" visible="true" bordersize="1" bordercolor="#FFbebebe">
+            <VerticalLayout bkimage="aboutbkimage.png" width="660" height="340" >
+                <HorizontalLayout height="38" >
+                    <HorizontalLayout>
+                    <Text text="关于" textid="IDS_ABOUT_ABOUT" pos="11, 7, 200, 34" float="true" textcolor="#FFffffff" font="3" />
+                    </HorizontalLayout>
+                    <HorizontalLayout width="30" inset="0,8,10,0">
+                    <Button  pos ="0,0,22,21" name="closebtn" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" foreimage="file='close_normal.png' " hotimage="file='close_press.png' source='0,0,22,21'" pushedimage="file='close_press.png' source='0,0,22,21'" selectedimage="file='close_press.png' source='0,0,22,21'" />
+                    </HorizontalLayout>
+                </HorizontalLayout>
+
+                <HorizontalLayout height="52" />
+                <HorizontalLayout width="660" height="72" >
+                    <HorizontalLayout />
+                    <Label bkimage="about-hisuite.png" height="72" width="72" />
+                    <HorizontalLayout />
+                </HorizontalLayout>
+
+                <HorizontalLayout height="8" />
+                <HorizontalLayout width="660" height="45" >
+                    <Label text="华为手机助手" textid="IDS_ABOUT_HUAWEIMOBILEASSISTANT" font="21" textcolor="#ffffffff" align="center" />
+                </HorizontalLayout>
+
+                <HorizontalLayout width="660" height="20"  >
+                    <Label name="HiSuiteShownVersion" text="4.1.27" font="3" textcolor="#ffffffff" align="center" />
+                </HorizontalLayout>
+                <HorizontalLayout  />
+            </VerticalLayout>
+
+            <VerticalLayout height="26" />
+            <HorizontalLayout name="mainland" height="24" >
+                <Control />
+                <Button name="OfficialWebSite_About" text="官方网站" textid="IDS_ABOUT_OFFICIALWEBSITE" textpadding="25,-1,0,0" font="5" textcolor="#ff666666" pushedtextcolor="#ff007DFF" hottextcolor="#ff007DFF"  normalimage="file='WebSiteAbout_normal.png' dest='0,0,20,20'" hotimage="file='WebSiteAbout_hot.png' dest='0,0,20,20'" pushedimage="file='WebSiteAbout_hot.png' dest='0,0,20,20'"  autoadaptwidth="true" />
+                <Control width="50" />
+                <Label  width="1" height="20" enabled="false"  bkcolor="#ffb2b2b2" />
+                <Control width="50" />
+                <Button name="OfficialWebSiteBBS_About" text="官方论坛" textid="IDS_ABOUT_OFFICIALFORUMS" textpadding="25,-1,0,0" font="5" textcolor="#ff666666" pushedtextcolor="#ff007DFF" hottextcolor="#ff007DFF" normalimage="file='WebSiteBBSAbout_normal.png' dest='0,1,20,20'" hotimage="file='WebSiteBBSAbout_hot.png' dest='0,1,20,20'" pushedimage="file='WebSiteBBSAbout_hot.png' dest='0,1,20,20'"  autoadaptwidth="true" />
+                <Control />
+            </HorizontalLayout>
+
+            <HorizontalLayout name="aboard" height="24" visible="false" >
+                <HorizontalLayout width="50" />
+                <HorizontalLayout  >
+                    <Control />
+                    <Button name="OfficialWebSite_About" text="官方网站" textid="IDS_ABOUT_OFFICIALWEBSITE" textpadding="25,-1,0,0" font="5" textcolor="#ff666666" pushedtextcolor="#ff007DFF" hottextcolor="#ff007DFF"  normalimage="file='WebSiteAbout_normal.png' dest='0,0,20,20'" hotimage="file='WebSiteAbout_hot.png' dest='0,0,20,20'" pushedimage="file='WebSiteAbout_hot.png' dest='0,0,20,20'"  autoadaptwidth="true" />
+                    <Control />
+                </HorizontalLayout >
+                <HorizontalLayout width="50" />
+            </HorizontalLayout>
+
+            <VerticalLayout height="16" name="ProtoLayout"/>
+
+            <HorizontalLayout height="16" padding="0,0,0,5">
+                <HorizontalLayout />
+                <Text name="open_source_license" text="开放源代码许可" textid="IDS_OPEN_SOURCE_LICENSE" showhtml="true" />
+                <HorizontalLayout />
+            </HorizontalLayout>
+
+            <HorizontalLayout height="16">
+                <HorizontalLayout  />
+                <Text name="User_About" text="最终用户许可协议"  textid="IDS_ABOUT_ENDUSERLICENSEAGREEMENT" showhtml="true"   />
+                <HorizontalLayout />
+            </HorizontalLayout >
+
+            <VerticalLayout height="16" />
+            <HorizontalLayout height="16">
+                <Label name="Copyright_About_Label" text="华为手机助手 软件版权所有 © %1" textid="IDS_ABOUT_COPYRIGHT" font="1" textcolor="#ff7f7f7f" align="center" />
+            </HorizontalLayout>
+
+            <VerticalLayout height="30" />
+        </VerticalLayout>
+  
+        <!-- 华为隐私政策-->
+        <VerticalLayout name="privacyprotocolpage" bkcolor="#FFFEFFFF" visible="false" width="660" height="520" bordersize="1" bordercolor="#FFbebebe">
+            <HorizontalLayout height="37" bkcolor="#FFF0F0F0" bordercolor="#FFCFCFCF" bordersize="1">
+                <HorizontalLayout >
+                <Text name=""  text="华为手机助手" textid="IDS_ABOUT_HUAWEIMOBILEASSISTANT" pos="11, 7, 200, 34" float="true" textcolor="#FF666666" font="3" />
+                </HorizontalLayout>
+                <HorizontalLayout width="40" inset="0,8,10,10">
+                <Button name="minbtn" tooltip = "最小化" visible="false" tooltipid="IDS_COMMON_MINIMIZE" pos ="0,0,20,20" padding="0,0,0,0" foreimage="file='rom_min_normal.png' "  hotimage="file='rom_min_hover.png'" pushedimage="file='rom_min_hover.png'" selectedimage="file='rom_min_hover.png'"/>
+                <Button name="lastpage" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" pos ="0,0,20,20"  padding="8,0,0,0" foreimage="file='rom_close_normal.png' " hotimage="file='rom_close_hover.png'" pushedimage="file='rom_close_hover.png'" selectedimage="file='rom_close_hover.png'"/>
+                </HorizontalLayout>
+            </HorizontalLayout>
+
+            <VerticalLayout height="12" />
+
+            <HorizontalLayout name="protocollogo" height="50" >
+                <Control />
+                <Control bkimage="protocol_logo.png" height="40" width="40" padding="10,10,0,0" />
+                <Control />
+            </HorizontalLayout>
+
+            <VerticalLayout height="12" />
+
+            <HorizontalLayout name="protocoltitleabout" height="25">
+                <Control />
+                <Label name="protocol_title_about" text="" font="8" endellipsis="true" textcolor="#FF007DFF" align="vcenter" width="600"/>
+                <Control />
+            </HorizontalLayout>
+
+            <HorizontalLayout name="protocolupdatetime" height="35" >
+                <Control height="10" />
+                <Label name="protocol_update_time" text="" font="3" textcolor="#FF007DFF" align="vcenter" height="20" width="600"/>
+                <Control />
+            </HorizontalLayout>
+
+            <HorizontalLayout name="protocolcontentabout" height="275">
+                <Control width="50"/>
+                <RichEdit name="protocol_content_about" text="" textcolor="#FF666666" font="3" padding="0,0,50,0" vscrollbar="true" autovscroll="true" enabled="true"/>
+            </HorizontalLayout>
+
+            <HorizontalLayout name="protocolhight" height="15">
+            </HorizontalLayout>
+
+            <HorizontalLayout name="" height="66" >
+                <Control />
+                <Button name="common_stop_service" text="停止服务" endellipsis="true" textid="IDS_COMMON_STOPSERVICE" textpadding="5,0,5,0" width="135" height="32" font="23" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'" />
+                <Control name="space" width="40" />
+                <Button name="iknow_aboutme" text="知道了" textid="IDS_COMMON_UNDERSTOOD" width="135" height="32" font="23" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+                <Control />
+            </HorizontalLayout>
+        </VerticalLayout >
+    </HorizontalLayout >
+</Window>

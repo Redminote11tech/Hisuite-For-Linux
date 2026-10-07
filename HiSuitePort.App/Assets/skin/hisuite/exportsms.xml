@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<Window size="400,295" sizebox="4,4,6,6" caption="0,0,0,40" showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33">
+    <Include source="font.xml" />
+    <VerticalLayout bkcolor="#FFFFFFFF" bordersize="1" bordercolor="#FFBEBEBE" inset="1,1,1,1">
+
+        <HorizontalLayout height="36" bkcolor="#FFECECEE" inset="10,0,0,0">
+            <Text text="导出" textid="IDS_COMMON_EXPORT" textpadding="0,8,0,0" textcolor="#FF666666"  font="3" align="left" />
+            <VerticalLayout />
+            <VerticalLayout width="30" inset="5,5,5,5">
+                <Button  pos ="0,0,20,20" name="closebtn" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" foreimage="file='rom_close_normal.png' " hotimage="file='rom_close_hover.png'" pushedimage="file='rom_close_hover.png'" selectedimage="file='rom_close_hover.png'"/>
+            </VerticalLayout>
+        </HorizontalLayout>
+        <Container height="1" bkcolor="#FFD7D7D7" />
+
+        <VerticalLayout inset="46,30,50,0">
+            <Label text="请选择要导出的短信" textid="IDS_EXPORTSMS_SELECTMESSAGESYOUWANTTOEXPORT" height="22" textcolor="#FF7f7f7f" font="3" />
+            <Control height="8"/>
+            <HorizontalLayout height="22" inset="20,0,0,0">
+                <Option name="export_cursel_option" text="当前选中的会话(2)" textpadding="22,0,0,0" autoadaptwidth="true" textcolor="#FF333333" font="3" align="left" normalimage="file='single_unchecked.png' dest='0,2,16,18'" selectedimage="file='single_checked.png' dest='0,2,16,18'" group="contactbtn" selected="true" />
+            </HorizontalLayout>
+            <Control height="5"/>
+            <HorizontalLayout height="22" inset="20,0,0,0">
+                <Option name="export_allcontact_option" text="所有短信(234)" textpadding="22,0,0,0" autoadaptwidth="true" textcolor="#FF333333" font="3" align="left" normalimage="file='single_unchecked.png' dest='0,2,16,18'" selectedimage="file='single_checked.png' dest='0,2,16,18'" group="contactbtn" selected="false" />
+            </HorizontalLayout>
+
+            <Control height="13" />
+
+            <Label text="导出文件位置" textid="IDS_COMMON_EXPORTFILELOCATION" height="22" textcolor="#FF7f7f7f" font="3" />
+            <Control height="10" />
+            <HorizontalLayout height="26" inset="0,0,10,0">
+                <Edit name="export_contact_dir" font="3" height="26" textcolor="#FF333333" textpadding="6,2,6,2" readonly="true"  normalimage="file='edit.png' corner='5,5,5,5'"/>
+                <Control width="10" />
+                <Button  name="export_dirmodify_btn" width="18"  normalimage="file='setting_open.png' dest='0,5,16,19'  source='1,2,17,16' " hotimage="file='setting_open_pushed.png' dest='0,5,16,19'  source='1,2,17,16' " pushedimage="file='setting_open_pushed.png' dest='0,5,16,19' source='1,2,17,16'" />
+            </HorizontalLayout>
+
+            <HorizontalLayout height="30" >
+            <Label text="请妥善保存好所导出的数据。" textid="IDS_COMMON_EXPORTTIP" height="15" textcolor="#FF808080" font="0" endellipsis="true" />
+            </HorizontalLayout>
+            
+            <HorizontalLayout height="32" inset="10,0,0,0">
+                <Button  width="127" height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" name="export_btn" text="导出" textid="IDS_COMMON_EXPORT" tooltip="导出" tooltipid="IDS_COMMON_EXPORT" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+                <Control width="25"/>
+                <Button   width="127" height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" name="export_cancel" text="取消" textid="IDS_COMMON_CANCEL" tooltip="取消" tooltipid="IDS_COMMON_CANCEL" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+            </HorizontalLayout>
+            <Control height="30" />
+        </VerticalLayout>
+    </VerticalLayout>
+</Window>

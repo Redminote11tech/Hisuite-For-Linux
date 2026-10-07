@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+  <Include source="font.xml" />
+  <!-- 联系人编辑 手机-->
+  <HorizontalLayout height="39">
+    <VerticalLayout height="39" inset="40,0,0,0"  >
+      <HorizontalLayout height="38" >
+        <Button name="contact_edit_phonetype_btn" text="手机" textid="IDS_CONTACTEDIT_PHONE" endellipsis="true" float="true" pos="8,9,0,0" width="80" height="20"  textpadding="0,0,10,0" font="3"  textcolor="0xff000000"  align="left" normalimage="file='contact_down_normal.png' dest='70,8,80,18' " />
+        <RichEdit caretcolor="#ff007dff" name="contact_edit_phone_edt" autohscroll="true" wantreturn="false" multiline="false" rich="false" float="true" pos="100,5,0,0" width="285" height="30" font ="3" inset="5,3,5,3"  align="left" textcolor ="#ff000000" />
+      </HorizontalLayout>
+      <Control height="1" bordersize="1"  bordercolor="0xffeaeaea"/>
+    </VerticalLayout>
+    <VerticalLayout width="79">
+      <Button name="contact_edit_phone_delete_btn"  width="79" height="39"  textcolor="0xff333333"  align="right" normalimage="file='delete_press.png' dest='9,9,29,29' " hotimage="file='delete_normal.png' dest='9,9,29,29'"  pushedimage="file='delete_normal.png' dest='9,9,29,29'" />
+      <Button name="contact_edit_phone_add_btn"  visible="false" width="79" height="39"  textcolor="0xff333333"  align="right" normalimage="file='add_normal.png' dest='9,9,29,29'" hotimage="file='add_press.png' dest='9,9,29,29'"  pushedimage="file='add_press.png' dest='9,9,29,29'" />
+    </VerticalLayout>
+  </HorizontalLayout>
+</Window>

@@ -1,0 +1,24 @@
+# Documentation remains local by the project owner's request.
+*.md
+*.rst
+*.txt
+!LICENSE
+!THIRD_PARTY_NOTICES
+/docs/
+# Local evidence, reverse engineering, credentials and generated outputs.
+/audit/
+/publish/
+/packaging/src/
+/packaging/pkg/
+/packaging/*.log
+**/bin/
+**/obj/
+*.pkg.tar.*
+*.capture
+*.log
+*.part
+*.zip
+*.img
+*.pdb
+.vs/
+.idea/

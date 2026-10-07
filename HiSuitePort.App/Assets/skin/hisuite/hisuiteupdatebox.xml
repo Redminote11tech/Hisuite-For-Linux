@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window size="660,455" sizebox="4,4,6,6" caption="0,0,0,30" mininfo="660,455" maxinfo="660,455" showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33" linkhoverfontcolor="#FF0070E6" linkfontcolor="#FF007DFF">
+	<Include source="font.xml" />
+	<VerticalLayout>
+		<VerticalLayout name="hiup_Others" visible="true" >
+			<!-- 公用关闭标题-->
+			<HorizontalLayout  height="37" bkcolor="0xFFECECEC">
+				<HorizontalLayout >
+					<Text name="sysupdate_tittle_name"  text="手机助手更新" textid="IDS_UPDATE_MOBILEASSISTANTUPDATE" pos="12, 12, 400, 34" float="true" textcolor="0xFF666666" font="1" />
+				</HorizontalLayout>
+				<HorizontalLayout width="58" inset="0,8,10,10">
+					<Button name="hiup_MinBtn" tooltip = "最小化" tooltipid="IDS_COMMON_MINIMIZE" pos="0,0,20,20"  padding="0,0,0,0"  foreimage="file='rom_min_normal.png'" hotimage="file='rom_min_hover.png' source='0,0,20,20'" pushedimage="file='rom_min_hover.png' source='0,0,20,20'" selectedimage="file='rom_min_hover.png' source='0,0,20,20'"/>
+					<Button name="hiup_CloseBtn" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" pos="0,0,20,20"  padding="8,0,0,0"  foreimage="file='rom_close_normal.png'" hotimage="file='rom_close_hover.png' source='0,0,20,20'" pushedimage="file='rom_close_hover.png' source='0,0,20,20'" selectedimage="file='rom_close_hover.png' source='0,0,20,20'"/>
+				</HorizontalLayout>
+			</HorizontalLayout>
+			<Control height="1" bkcolor="0xFFCFCFCF"/>
+
+			<TabLayout name="hiup_OthersTab" >
+				<!-- 网络异常-->
+				<HorizontalLayout name="hiup_NetworkError" bkcolor="0xFFFFFFFF" >
+					<VerticalLayout >
+						<!--显示符号_叹号 -->
+						<Control height="112" />
+						<HorizontalLayout  height="52">
+							<HorizontalLayout />
+							<Label bkimage="hisuite_update_warning.png" width="52" />
+							<HorizontalLayout />
+						</HorizontalLayout>
+						<Control height="8" />
+						<HorizontalLayout height="80" padding="50,0,50,0">
+							<Control />
+							<Text  text="无法连接网络，请检查网络设置" textid="IDS_UPDATE_UNABLETOCONNECTNETWORKCHECKSETTING" textcolor="0xFF333333" align="center" font="9" mouse="false"/>
+							<Control />
+						</HorizontalLayout>
+						<Control />
+						<HorizontalLayout height="32">
+							<HorizontalLayout />
+							<Button  name="hiup_RetryBtn" width="135" height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" text="重试" textid="IDS_COMMON_RETRY" tooltip = "重试"  tooltipid="IDS_COMMON_RETRY" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+							<HorizontalLayout />
+						</HorizontalLayout>
+						<HorizontalLayout height="30" />
+					</VerticalLayout>
+				</HorizontalLayout>
+
+				<!-- 暂时无法更新，请稍后重试-->
+				<HorizontalLayout name="hiup_UpdateError" bkcolor="0xFFFFFFFF" >
+					<VerticalLayout >
+						<!--显示符号_叹号 -->
+						<Control height="112" />
+						<HorizontalLayout  height="52">
+							<HorizontalLayout />
+							<Label  bkimage="hisuite_update_warning.png" width="52" />
+							<HorizontalLayout />
+						</HorizontalLayout>
+						<Control height="8" />
+						<HorizontalLayout height="80" padding="50,0,50,0">
+							<Control />
+							<Text  text="暂时无法更新，请稍后重试" textid="IDS_UPDATE_UNABLETOUPDATETRYAGAINLATER" textcolor="0xFF333333" align="center" font="9" mouse="false" />
+							<Control />
+						</HorizontalLayout>
+						<Control />
+						<HorizontalLayout height="32">
+							<HorizontalLayout />
+							<Button  name="hiup_KnownBtn" width="135"  height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" text="知道了" textid="IDS_COMMON_UNDERSTOOD" tooltip = "知道了" tooltipid="IDS_COMMON_UNDERSTOOD" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+							<HorizontalLayout />
+						</HorizontalLayout>
+						<HorizontalLayout height="30" />
+					</VerticalLayout>
+				</HorizontalLayout>
+
+				<!-- 正在检测最新版本-->
+				<HorizontalLayout name="hiup_Check" bkcolor="0xFFFFFFFF" >
+					<VerticalLayout >
+						<!--显示符号_等待 -->
+						<Control height="95" />
+						<HorizontalLayout  height="72">
+							<HorizontalLayout />
+							<ButtonGif  width="72" visible="true"  gifImage="loading.gif" />
+							<HorizontalLayout />
+						</HorizontalLayout>
+						<Control height="8" />
+						<HorizontalLayout height="80" padding="50,0,50,0">
+							<Control />
+							<Text  text="正在检测最新版本..." textid="IDS_UPDATE_TESTINGTHELATESTVERSION" textcolor="0xFF333333" align="center" font="9" mouse="false"/>
+							<Control />
+						</HorizontalLayout>
+						<Control />
+						<HorizontalLayout height="32">
+							<HorizontalLayout />
+							<Button  name="hiup_CancelCheckBtn" width="135" height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" text="取消" textid="IDS_COMMON_CANCEL" tooltip = "取消" tooltipid="IDS_COMMON_CANCEL" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+							<HorizontalLayout />
+						</HorizontalLayout>
+						<HorizontalLayout height="30" />
+					</VerticalLayout>
+				</HorizontalLayout>
+
+				<!-- 已经是最新版本-->
+				<HorizontalLayout name="hiup_LatestVersion"  bkcolor="0xFFFFFFFF" >
+					<VerticalLayout >
+						<!--显示符号_升级 -->
+						<Control height="124" />
+						<HorizontalLayout  height="52">
+							<HorizontalLayout />
+							<Label  bkimage="hisuite_update_update.png" width="52" />
+							<HorizontalLayout />
+						</HorizontalLayout>
+						<Control height="6" />
+						<HorizontalLayout height="26">
+							<Label  text="已是最新版本" textid="IDS_UPDATE_ISTHELATESTVERSION" align="center" textcolor="0xFF333333" font="9"/>
+						</HorizontalLayout>
+						<Control height="3" />
+						<HorizontalLayout height="20">
+							<Label name="hiup_LatestVersionNum" align="center"  text="" textcolor="0xFF666666" font="3"/>
+						</HorizontalLayout>
+						<Control />
+                    <HorizontalLayout height="50" inset="50,0,50,0">
+                        <Control />
+                            <Text name="old_version_tip_in_latest_ui" text="下载旧版本" textid="IDS_DOWNLOAD_OLD_VERSION_TIP" showhtml="true"/>
+                        <Control />
+                    </HorizontalLayout>
+						<HorizontalLayout height="32">
+							<HorizontalLayout />
+							<Button  name="hiup_KnownBtn" width="135" height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" text="知道了" textid="IDS_COMMON_UNDERSTOOD" tooltip = "知道了" tooltipid="IDS_COMMON_UNDERSTOOD" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+							<HorizontalLayout />
+						</HorizontalLayout>
+						<HorizontalLayout height="30" />
+					</VerticalLayout>
+				</HorizontalLayout>
+
+				<!-- 正在下载-->
+				<HorizontalLayout name="hiup_Download"  bkcolor="0xFFFFFFFF" >
+					<VerticalLayout >
+						<!--显示百分比 -->
+						<Control />
+						<HorizontalLayout  height="25">
+							<HorizontalLayout />
+							<Label  name="hiup_Percent" text="0%" textcolor="0xFF007DFF"  align="center"   font="13" />
+							<HorizontalLayout />
+						</HorizontalLayout>
+						<Control height="5" />
+						<!--显示进度条 -->
+						<HorizontalLayout height="6">
+							<HorizontalLayout />
+							<Progress name="hiup_DownloadProgress" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='3,3,3,3'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='3,3,3,3'" width="480" height="6"  min="0" max="100" value="0" />
+							<HorizontalLayout />
+						</HorizontalLayout>
+						<!--显示下载 -->
+						<Control height="8" />
+						<HorizontalLayout height="20">
+							<HorizontalLayout />
+							<Label  text="下载" textid="IDS_COMMON_DOWNLOAD" textcolor="0xFF007DFF"  align="vcenter"   font="3" />
+							<HorizontalLayout />
+						</HorizontalLayout>
+						<!--显示手机助手新版本 -->
+						<Control />
+						<HorizontalLayout height="22">
+							<Label name="hiup_DownloadVersion" align="center"  text="" textcolor="0xFF666666"  autoadaptwidth="true"  font="3" />
+						</HorizontalLayout>
+						<!--显示取消 -->
+						<Control height="18"/>
+						<HorizontalLayout height="32">
+							<HorizontalLayout />
+							<Button  name="hiup_CancelDownloadBtn" width="135" height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" text="取消" textid="IDS_COMMON_CANCEL" tooltip = "取消" tooltipid="IDS_COMMON_CANCEL" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+							<HorizontalLayout />
+						</HorizontalLayout>
+						<HorizontalLayout height="30" />
+					</VerticalLayout>
+				</HorizontalLayout>
+
+				<!-- 下载完成，5秒后自动安装-->
+				<HorizontalLayout name="hiup_Install" bkcolor="0xFFFFFFFF" >
+					<VerticalLayout >
+						<!--显示符号_完成 -->
+						<Control height="112" />
+						<HorizontalLayout  height="52">
+							<HorizontalLayout />
+							<Label  bkimage="rom_send_finish.png" width="52" />
+							<HorizontalLayout />
+						</HorizontalLayout>
+						<Control height="8" />
+						<HorizontalLayout height="80" padding="50,0,50,0">
+							<Control />
+							<Text name="hiup_DownloadCompleteText"  text="下载完成，5秒后自动安装" textid="IDS_UPDATE_DOWNLOADISCOMPLETEDAUTOMATICINSTALLATIONAFTER5SECONDS" textcolor="0xFF333333" align="center" font="9" mouse="false"/>
+							<Control />
+						</HorizontalLayout>
+						<Control />
+						<HorizontalLayout height="32">
+							<HorizontalLayout />
+							<Button  name="hiup_InstallBtn" width="135" height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" text="立即安装" textid="IDS_UPDATE_INSTALLNOW" tooltip = "立即安装"  tooltipid="IDS_UPDATE_INSTALLNOW" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+							<HorizontalLayout />
+						</HorizontalLayout>
+						<HorizontalLayout height="30" />
+					</VerticalLayout>
+				</HorizontalLayout>
+
+				<!-- 下载失败-->
+				<HorizontalLayout name="hiup_DiskError" bkcolor="0xFFFFFFFF" >
+					<VerticalLayout >
+						<!--显示符号_叹号 -->
+						<Control height="112" />
+						<HorizontalLayout  height="52">
+							<HorizontalLayout />
+							<Label bkimage="hisuite_update_warning.png" width="52" />
+							<HorizontalLayout />
+						</HorizontalLayout>
+						<Control height="8" />
+						<HorizontalLayout  height="80" padding="50,0,50,0">
+							<Control />
+							<Text  text="电脑空间不足，请释放一些存储空间并重试" textid="IDS_COMMON_PCNOTENOUGHDISK" textcolor="0xFF333333" align="center" font="9" mouse="false"/>
+							<Control />
+						</HorizontalLayout>
+						<Control />
+						<HorizontalLayout height="32">
+							<HorizontalLayout />
+							<Button  name="hiup_KnownBtn" width="135" height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" text="知道了" textid="IDS_COMMON_UNDERSTOOD" tooltip = "知道了"  tooltipid="IDS_COMMON_UNDERSTOOD" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+							<HorizontalLayout />
+						</HorizontalLayout>
+						<HorizontalLayout height="30" />
+					</VerticalLayout>
+				</HorizontalLayout>
+			</TabLayout>
+		</VerticalLayout>
+
+		<VerticalLayout name="hiup_FindNewVersion" visible="false"  >
+			<!-- 设置背景图片-->
+			<HorizontalLayout name="hisuite_update_background" height="180" bkimage="hisuite_update_background.png">
+				<VerticalLayout >
+					<!-- 设置最小化、关闭-->
+					<HorizontalLayout height="37">
+						<Control height="37"/>
+						<HorizontalLayout width="62" inset="0,8,10,10">
+							<Button name="hiup_MinBtn" tooltip = "最小化" tooltipid="IDS_COMMON_MINIMIZE" pos ="0,0,22,21" padding="0,0,0,0" foreimage="file='min_normal.png'  source='0,0,22,21'" hotimage="file='min_press.png' source='0,0,22,21'" pushedimage="file='min_press.png' source='0,0,22,21'" selectedimage="file='min_press.png' source='0,0,22,21'"/>
+							<Button name="hiup_NewVersionCloseBtn" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" pos ="0,0,22,21" padding="8,0,0,0" foreimage="file='close_normal.png' source='0,0,22,21'" hotimage="file='close_press.png' source='0,0,22,21'" pushedimage="file='close_press.png' source='0,0,22,21'" selectedimage="file='close_press.png' source='0,0,22,21'"/>
+						</HorizontalLayout>
+					</HorizontalLayout>
+					<!-- 设置软件图标-->
+					<Control height="18" />
+					<HorizontalLayout height="72" visible="true" >
+						<Control width="90" />
+						<Label bkimage="hisuite_update_icon.png" width="72" />
+						<Control width="10" />
+						<VerticalLayout >
+							<Label  text="发现新版本" textid="IDS_UPDATE_DISCOVERINGNEWVERSION" textcolor="0xFFFFFFFF" autoadaptwidth="true" font="13"/>
+							<Label name="hiup_NewVersionNum"   text="" textcolor="0xFFFFFFFF" autoadaptwidth="true" font="3"/>
+						</VerticalLayout>
+					</HorizontalLayout>
+
+				</VerticalLayout>
+			</HorizontalLayout>
+			<!-- 无背景图部分-->
+			<HorizontalLayout bkcolor="0xFFFFFFFF">
+				<VerticalLayout >
+					<!-- 更新日志-->
+					<Control height="15" />
+					<HorizontalLayout height="20">
+						<Control width="30" />
+						<Label  text="更新日志" textid="IDS_UPDATE_UPDATELOG" textcolor="0xFF666666" autoadaptwidth="true" font="3"/>
+					</HorizontalLayout>
+					<!--特性-->
+                    <Control height="20" />
+                    <VerticalLayout maxheight="148" vscrollbar="true">
+                        <Text name="hiup_NewVersionIntro"  font="1" textcolor="0xFF666666" padding="50,0,50,0" text="" vscrollbar="true"/>
+                        <Text textid="IDS_NEW_VERSION_TIP" font="1" textcolor="0xFFFA2A2D" padding="50,8,50,0" />
+                        <Text name="old_version_tip" padding="50,10,50,0" showhtml="true"/>
+                    </VerticalLayout>
+					<Control height="20" />					
+					<!-- 升级-->
+					<HorizontalLayout height="32">
+						<HorizontalLayout />
+						<Button  name="hiup_UpdateBtn" width="135" borderround="4,4" height="32" textcolor="0xFFFFFFFF" font="3" text="升级" textid="IDS_COMMON_UPGRADE" tooltip = "升级" tooltipid="IDS_COMMON_UPGRADE"  hotimage="file='common_btn_blue_hover.png' corner='14,14,14,14'"  normalimage="file='common_btn_blue_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_blue_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_blue_desable.png' corner='14,14,14,14'"/>
+						<HorizontalLayout />
+					</HorizontalLayout>
+					<Control height="30" />
+				</VerticalLayout>
+			</HorizontalLayout>			 
+		</VerticalLayout>	
+	</VerticalLayout>
+</Window>

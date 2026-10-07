@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window>
+	<Include source="font.xml" />
+	<HorizontalLayout >
+		<HorizontalLayout bkcolor="0xfffcfcfc" />
+		<HorizontalLayout name="myphoneLayout" width="1000" >
+			<VerticalLayout width="180" name="functionlistLayout" >
+				<FunctionList  name ="functionlist"  bkcolor="0xfff2f2f2" header="hidden"  itemfont="3" itemhotbkcolor = "0xFFE5E5E5" itemtextcolor="0xff666666"  itemhottextcolor = "0xff333333" itemselectedtextcolor = "0xff007DFF" vscrollbar="false" itemselectedbkcolor="0xffffffff" >
+					<!--itemselectedimage="file='tree_Item_sel_bk.png.png'"-->
+				</FunctionList>
+				<!--<HorizontalLayout height="44" inset="0,0,0,24">
+        <Control width="15"/>
+        <Button name ="filemanager" pos="0,1,19,20"  normalimage="file='folder_nor.png'" hotimage="file='folder_press.png'" pushedimage="file='folder_press.png'"/>
+        <Control width="8"/>
+        <Text text="文件管理" font="2"  hottextcolor = "#ff007DFF" selectedtextcolor = "0xff007DFF" valign="center"></Text>
+      </HorizontalLayout>-->
+			</VerticalLayout>
+			<Control width="1" bkcolor="0xffeaeaea"/>
+			<HorizontalLayout name="treeswitchLayout" bkcolor="0xffffffff">
+				<TabLayout name="treeswitch">
+					<!--item0-->
+					<HorizontalLayout>
+						<disconnectui />
+					</HorizontalLayout>
+					<!--item1-->
+					<HorizontalLayout>
+						<contact header="hidden" />
+					</HorizontalLayout>
+					<!--item2-->
+					<HorizontalLayout>
+						<!--<Text text="短信" pos="335, 180, 600, 300" relativepos="50,50,0,0"  float="true" font="4" />-->
+						<!--<HorizontalLayout />-->
+						<sms />
+						<!--<HorizontalLayout />-->
+					</HorizontalLayout>
+					<!--item3-->
+					<HorizontalLayout>
+						<picture minwidth="818"/>
+						<!--Label name ="pictureTextLabel" font = "5" text="正在获取缩略图,请稍候......"/-->
+					</HorizontalLayout>
+					<!--item4-->
+					<HorizontalLayout>
+						<video minwidth="818" />
+					</HorizontalLayout>
+					<!--item5-->
+					<HorizontalLayout>
+						<filemanager />
+					</HorizontalLayout>
+					<!--item6-->
+                    <HorizontalLayout>
+                        <permission_group_prompt />
+                    </HorizontalLayout>
+				</TabLayout>
+			</HorizontalLayout>
+		</HorizontalLayout>
+		<HorizontalLayout bkcolor="0xfffcfcfc" />
+	</HorizontalLayout>
+</Window>

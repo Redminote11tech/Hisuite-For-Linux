@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window  roundcorner="0,0" >
+  <Include source="font.xml" />
+  <VerticalLayout  >
+		<ImageControl name = "imagecontrol" />
+		<HorizontalLayout  pos="0,0,100,100" float="true">
+			<Button name="btn_exit_p" tooltip="退出" align="right" normalimage="file='full_close_nor.png'" hotimage="file='full_close_hover.png'" pushedimage="file='full_close_hover.png'" pos="0,0,60,60"  font="0" float="true"/>
+		</HorizontalLayout>
+		<HorizontalLayout  bkcolor="0xee000000"  float="true">
+			<Button name="btn_next_p" tooltip="下一张" align="right" normalimage="file='Picture\nextp.png'" hotimage="file='Picture\nextp2.png'" pushedimage="file='Picture\nextp3.png'" font="0" float="true"/>
+			<Button name="btn_last_p" tooltip="上一张" align="left" normalimage="file='Picture\lastp.png'" hotimage="file='Picture\lastp2.png'" pushedimage="file='Picture\lastp3.png'"  font="0" float="true"/>
+		</HorizontalLayout>
+	<HorizontalLayout  bkcolor="0xee000000" childpadding="60" float="true">
+	  <Button name="btn_expan_p" enabled="false" tooltip="放大" normalimage="file='Picture\zoomoutp.png'" hotimage="file='Picture\zoomoutp2.png'" pushedimage="file='Picture\zoomoutp3.png'"   font="0"/>
+      <Button name="btn_zoomin_p" enabled="false" tooltip="缩小" normalimage="file='Picture\zoominp.png'" hotimage="file='Picture\zoominp2.png'" pushedimage="file='Picture\zoominp3.png'"   font="0"/>
+      <Button name="btn_left_p" tooltip="右转" normalimage="file='Picture\rightp.png'" hotimage="file='Picture\rightp2.png'" pushedimage="file='Picture\rightp3.png'"   font="0" />
+      <Button name="btn_right_p" tooltip="左转" normalimage="file='Picture\leftp.png'" hotimage="file='Picture\leftp2.png'" pushedimage="file='Picture\leftp3.png'"  font="0" />
+	  <Button name="btn_autoplay_p" enabled="false" tooltip="自动播放" normalimage="file='Picture\playp.png'" hotimage="file='Picture\playp2.png'" pushedimage="file='Picture\playp3.png'"   font="0" />
+      <Button name="btn_export_p" tooltip="导出" normalimage="file='Picture\exportp.png'" hotimage="file='Picture\exportp2.png'" pushedimage="file='Picture\exportp3.png'"   font="0" />
+	  <Button name="btn_remove_p" enabled="false" tooltip="删除" normalimage="file='Picture\removep.png'" hotimage="file='Picture\removep2.png'" pushedimage="file='Picture\removep3.png'"  font="0"/>
+      <Button name="btn_setdesktop_p" enabled="false" tooltip="设为壁纸" normalimage="file='Picture\setdeskp.png'" hotimage="file='Picture\setdeskp.png'" pushedimage="file='Picture\setdeskp.png'"   font="0" />
+    </HorizontalLayout>
+	<Label name="toast_creenshot_txt"  align="center" text="55AA" />
+   </VerticalLayout>
+</Window>

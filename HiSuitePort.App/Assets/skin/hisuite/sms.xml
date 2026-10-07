@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window>
+  <Include source="font.xml" />
+  <VerticalLayout bkcolor="0xfffcfcfc">
+    
+	<HorizontalLayout bkcolor="0xffffffff">
+	  <!-- 短信界面左侧的列表 -->
+      <VerticalLayout bkcolor="0xffffffff">
+        <VerticalLayout height="38" inset="10,6,10,6" >
+		  <RichEdit caretcolor="#ff007dff" name="sms_search_edit" rich="false" height="26" inset="8,5,31,5" defaultTextcolor="#ff808080" align="top" autohscroll="true" wantreturn="false" multiline="false"   font ="1" textcolor ="#ff000000" bkimage="file='common_btn_press_pure.png'  corner='10,10,10,10'"/>
+          <Control name="searchbigImg" pos="284,12,298,26" width="16" height="16" float="true"  bkimage="file='filemanage_search_bigger.png' dest='0,0,14,14'"/>
+          <Button name="clear_btn" pos="285,11,300,26" float="true" visible="false" normalimage="file='contact_close_normal.png' "  hotimage="file='contact_close_press.png'" pushedimage="file='contact_close_press.png'"/>
+        </VerticalLayout>
+		
+        <Control height="1" bkcolor="0xffeaeaea"/>
+        <ShortCutList name="conversionList" vscrollstep="60" header="hidden" vscrollbar="true" hscrollbar="false" bkcolor="0xffffffff" itembkcolor="0xffffffff" childpadding="0"  itemhotbkcolor="0xffedf6ff" itemselectedbkcolor="0xffcce5ff" itemlinecolor="0xffeaeaea">
+        </ShortCutList>
+        <ButtonGif name="sms_loading_label" visible="true" float="true" width="72" height="72" pos="124,244,196,316" gifImage="loading.gif" />
+      </VerticalLayout>
+      
+	  <Control width="1" bkcolor="0xffffffff"/>
+	  
+      <!-- 短信界面右侧短信会话列表 -->
+	  <VerticalLayout width="499" bkcolor="0xfffcfcfc">
+		<Control height="14" />
+        <HorizontalLayout name="sms_list_header_layout" height="40" bkcolor="0xfffcfcfc" visible="true">
+		  <Control width="16" />
+          <Container name="sms_contact_header" width="40" bkimage="file='contact_head_sms.png'">
+          <Control float="true" pos="0,0,0,0" width="40" height="40" bkimage="file='contact_head_meng_sms.png'" />
+          </Container>
+          <VerticalLayout >
+            <Text name="sms_contact_name" textpadding="8,0,16,0" align="left" height="22" font="3" textcolor="0xff000000"/>
+            <Text name="sms_contact_number" text="" align="left" endellipsis="true" textpadding="8,0,16,0" height="18" font="1" textcolor="0xff808080"/>
+          </VerticalLayout>
+          <Button name="sms_look_contact_btn" tooltip=""  float="true" pos="0,0,199,40"/>
+        </HorizontalLayout>
+		<Control height="2" />
+        <HorizontalLayout visible="true">
+          <List name="smsList" vscrollstep="60" header="hidden" width="499" vscrollbar="true" hscrollbar="false" itemaltbk="false" itembkcolor="0x00fcfcfc" bkcolor="#00FCFCFC" itemselectedbkcolor="#00FCFCFC" itemhotbkcolor="#00FCFCFC">
+          </List>
+        </HorizontalLayout>
+        <VerticalLayout name="new_sms_layout" visible="false" float="true" pos="0,0,499,900" bkcolor="0xfffcfcfc">
+          <HorizontalLayout height="38" >
+            <Label name="newSmsTitle" text="新信息" textid="IDS_SMS_NEWSMS" font="3" align="center" textcolor="#ff000000"/>
+            <Button  pos ="469,11,484,26" name="newSmsclosebtn" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" float="true" normalimage="file='contact_close_normal.png' " hotimage="file='contact_close_press.png'" pushedimage="file='contact_close_press.png'"/>
+          </HorizontalLayout>
+          <Control height="1" bkcolor="0xffeaeaea"/>
+          <Control height="1" float="true" pos="0,98,499,99" bkcolor="0xffeaeaea"/>
+          <HorizontalLayout height="54" inset="10,6,10,0">
+            <TileLayout name="sms_receiver_tilelayout" vscrollbar="true" width="436" childpadding="3" text="输入收件人" textid="IDS_SMS_IMPUT_RECEIVER" bkimage="file='edit.png' corner='5,5,5,5'" inset="12,8,12,8" columns="1" itemsize="300,32">
+              <RichEdit caretcolor="#ff007dff" height="32" name="sms_receiver_edit" rich="false" inset="0,4,0,4" multiline="false" wantreturn="false" autovscroll="true" defaultTextcolor="#ff808080"  textcolor="0xff000000" font="3"/>
+            </TileLayout>
+            <HorizontalLayout />
+            <HorizontalLayout width="10"/>
+            <Button name="show_contact_btn" tooltip="联系人" tooltipid="IDS_BACKUP_CONTACTS" normalimage="file='sms_contact.png' dest='0,5,28,33'" hotimage="file='sms_contact_normal.png' dest='0,5,28,33'" pushimage="file='sms_contact_normal.png' dest='0,5,28,33'" width="28"/>
+            <HorizontalLayout width="15"/>
+          </HorizontalLayout>
+          <HorizontalLayout name="sms_contact_layout" mouse="false" visible="false" bkcolor="0x00000000" height="286" inset="0,0,30,0">
+            <HorizontalLayout width="1" mouse="false" bkcolor="0x00000000"/>
+            <List name="sms_contact_List" visible="true" bkimage="file='shadow.png' corner='23,13,23,33'" inset="23,13,23,33" width="266" header="hidden"  vscrollbar="true" hscrollbar="false" itemaltbk="false" bkcolor="0xffffffff" itembkcolor="0xffffffff" childpadding="0"  itemselectedbkcolor="0xffcce5ff" itemhotbkcolor="0xffedf6ff">
+            </List>
+            <HorizontalLayout mouse="false" bkcolor="0x00000000"/>
+          </HorizontalLayout>
+          <VerticalLayout />
+        </VerticalLayout>
+        <Control height="10" />
+        <HorizontalLayout  height="36" bkcolor="#0xfffcfcfc" inset="16,0,0,0">
+          <RichEdit caretcolor="#ff007dff" name="smsedit" inset="10,7,6,8" rich="false" defaultTextcolor="#ff808080" vscrollbar="true" autovscroll="true"  font="3" textcolor="0xff000000"   width="434"/>
+          <Control width="10"/>
+          <VerticalLayout width="36">
+            <VerticalLayout />
+            <Button name="card_send_btn"  tooltip="发送短信" tooltipid="IDS_SMS_SENDSMS" disabledimage="file='send_btn_disable.png'" normalimage="file='send_btn_normal.png'" hotimage="file='send_btn_hover.png'" pushimage="file='send_btn_push.png'" height="36"/>
+            <Button name="card1_send_btn" tooltip="卡一发送" tooltipid="IDS_SMS_CARD1SENDSMS" disabledimage="file='send_btn_sim1_disable.png'" normalimage="file='send_btn_sim1_normal.png'" hotimage="file='send_btn_sim1_hover.png'" pushimage="file='send_btn_sim1_push.png'" visible="false" height="36"/>
+            <Button name="card2_send_btn" tooltip="卡二发送" tooltipid="IDS_SMS_CARD2SENDSMS" disabledimage="file='send_btn_sim2_disable.png'" normalimage="file='send_btn_sim2_normal.png'" hotimage="file='send_btn_sim2_hover.png'" pushimage="file='send_btn_sim2_push.png'" visible="false" height="36"/>
+          </VerticalLayout>
+          <Button name="double_sim_send_option" width="20"  normalimage="file='contact_down_normal.png' dest='10,23,20,33'" hotimage="file='contact_down_hover.png' dest='10,23,20,33'" pushimage="file='contact_down_press.png' dest='10,23,20,33'" visible="false" height="56"/>
+          <HorizontalLayout />
+        </HorizontalLayout>
+		<Control height="1" bkcolor="0xffeaeaea" padding="24,0,5,0" />
+        
+		<HorizontalLayout name="sms_hover_btns_layout" visible="false" float="true" bkcolor="0xfffcfcfc" width="73" height="20" >
+          <Button tooltip="复制" tooltipid="IDS_SMS_COPY" name="sms_copy_btn" width="22"  normalimage="file='sms_copy.png' dest='0,2,15,17'" hotimage="file='sms_copy_hover.png' dest='0,2,15,17'" pushimage="file='sms_copy_hover.png' dest='0,2,15,17'"/>
+          <Button tooltip="转发" tooltipid="IDS_SMS_FORWARDING" name="sms_forward_btn" width="29" normalimage="file='sms_forword.png' dest='7,2,22,17'" hotimage="file='sms_forword_hover.png' dest='7,2,22,17'" pushimage="file='sms_forword_hover.png' dest='7,2,22,17'"/>
+          <Button tooltip="删除" tooltipid="IDS_COMMON_DELETE" name="sms_del_btn" width="22" normalimage="file='sms_del.png' dest='7,2,22,17'" hotimage="file='sms_del_hover.png' dest='7,2,22,17'" pushimage="file='sms_del_hover.png' dest='7,2,22,17'"/>
+        </HorizontalLayout>
+        <Control height="10" bkcolor="#0xfffcfcfc"/>
+        <VerticalLayout name="no_sms_layout" bkcolor="0xfffcfcfc" float="true" visible="false" width="499"  pos="0,0,499,600">
+          <VerticalLayout />
+          <HorizontalLayout height="70">
+            <HorizontalLayout />
+            <Control width="70" bkimage="file='nosms.png'"/>
+            <HorizontalLayout />
+          </HorizontalLayout>
+          <Control height="20"/>
+          <Label name="no_sms_text" text="没有信息" textid="IDS_SMS_NOSMS" height="18"  textcolor="#ff000000" font="3" align="center"/>
+          <VerticalLayout />
+        </VerticalLayout>
+      </VerticalLayout>
+    </HorizontalLayout>
+    
+	<!--<Control height="1" bkcolor="0xffeaeaea"/>-->
+    
+	<!-- 底部工具栏 -->
+	<HorizontalLayout height="50" inset="10,0,0,0" bkcolor="#ffffffff">
+      <CheckBox name="selectAllsms" width="22" selected="false" normalimage="file='mul_uncheck.png' dest='0,17,16,33'" selectedimage="file='mul_check.png' dest='0,17,16,33'"/>
+      <Text textpadding="0,17,8,17" text="全选" textid="IDS_COMMON_SELECTALL" font="1" textcolor="#ff000000"/>
+      <Control bordersize="1" width="1" padding="0,17,0,17" bordercolor="0xffaeaeae"/>
+      <Text name="sms_sel_left" textpadding="8,17,0,0" font="1" textcolor="0xff808080"/><!--text="已选中" textid="IDS_SMS_HAVESELECTED"-->
+      <Text name="sms_total_count"  textpadding="5,13,5,0" text="0" font="5" textcolor="0xff007DFF"/>
+      <Text name="sms_sel_right" textpadding="0,18,0,0" font="1" textcolor="0xff808080"/><!--text="个会话"  textid="IDS_SMS_CONTACTS"-->
+      <HorizontalLayout />
+      <Button name="createsms" width="65" text="新建" textid="IDS_COMMON_NEW" endellipsis="true" tooltipid="IDS_COMMON_NEW" textpadding="0,27,0,5" font="1" disabledtextcolor="0xff808080" textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" disabledimage="file='contact_new_disable.png' dest='21,8,41,28'" normalimage="file='contact_new_normal.png' dest='21,8,41,28'" hotimage="file='contact_new_hover.png' dest='21,8,41,28'" pushedimage="file='contact_new_hover.png' dest='21,8,41,28'" />
+      <Control width="5"/>
+      <Button name="deletesms" width="65" text="删除" textid="IDS_COMMON_DELETE" endellipsis="true" tooltipid="IDS_COMMON_DELETE" textpadding="0,27,0,5" font="1" disabledtextcolor="0xff808080" textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" disabledimage="file='contact_delete_disable.png' dest='21,8,41,28'" normalimage="file='contact_delete_normal.png' dest='21,8,41,28'" hotimage="file='contact_delete_hover.png' dest='21,8,41,28'" pushedimage="file='contact_delete_hover.png' dest='21,8,41,28'" />
+      <Control width="5"/>
+      <Button name="importsms" width="65" text="导入" textid="IDS_COMMON_IMPORT" endellipsis="true" tooltipid="IDS_COMMON_IMPORT" textpadding="0,27,0,5" font="1" disabledtextcolor="0xff808080" textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" disabledimage="file='contact_import_disable.png' dest='21,8,41,28'" normalimage="file='contact_import_normal.png' dest='21,8,41,28'" hotimage="file='contact_import_hover.png' dest='21,8,41,28'" pushedimage="file='contact_import_hover.png' dest='21,8,41,28'"/>
+      <Control width="5"/>
+      <Button name="exportsms" width="65" text="导出" textid="IDS_COMMON_EXPORT" endellipsis="true" tooltipid="IDS_COMMON_EXPORT" textpadding="0,27,0,5" font="1" disabledtextcolor="0xff808080" textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" disabledimage="file='contact_export_disable.png' dest='21,8,41,28'" normalimage="file='contact_export_normal.png' dest='21,8,41,28'" hotimage="file='contact_export_hover.png' dest='21,8,41,28'" pushedimage="file='contact_export_hover.png' dest='21,8,41,28'"/>
+      <Control width="5"/>
+      <Button name="refreshsms" width="65" text="刷新" textid="IDS_COMMON_REFRESH" endellipsis="true" tooltipid="IDS_COMMON_REFRESH" textpadding="0,27,0,5" font="1" disabledtextcolor="0xff808080" textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" disabledimage="file='contact_fresh_disable.png' dest='21,8,41,28'" normalimage="file='contact_fresh_normal.png' dest='21,8,41,28'" hotimage="file='contact_fresh_hover.png' dest='21,8,41,28'" pushedimage="file='contact_fresh_hover.png' dest='21,8,41,28'"/>
+      <HorizontalLayout width="30"/>
+    </HorizontalLayout>
+    
+	<!-- 导入导出 -->
+	<HorizontalLayout name="sms_doing_layout" visible="false" float="true" pos="0,0,850,640" bkcolor="0x00000000">
+      <HorizontalLayout bkcolor="0x00000000"/>
+      <VerticalLayout bkcolor="0x00000000" width="446">
+        <VerticalLayout bkcolor="0x00000000"/>
+        <HorizontalLayout bkimage="file='shadow.png' corner='23,13,23,33'" height="296" inset="23,13,23,33">
+          <VerticalLayout name="sms_progress_Layout" bkcolor="0xfffcfcfc" visible="false" height="250" >
+            <Label name="sms_dlg_Tittle" text="导入" textid="IDS_COMMON_IMPORT" textpadding="10,6,10,6" bkcolor="0xFFECECEC" height="38" textcolor="#ff000000" font="3"/>
+            <Button name="sms_import_close_btn" float="true" pos="370,9,390,29" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" foreimage="file='rom_close_normal.png' " hotimage="file='rom_close_hover.png'" pushedimage="file='rom_close_hover.png'" selectedimage="file='rom_close_hover.png'"/>
+            <VerticalLayout name="sms_import_progress_layout" visible="true" >
+              <VerticalLayout  height="38"/>
+              <HorizontalLayout name="progress_num_layout" height="17" visible="true">
+                <HorizontalLayout />
+                <Text  name="sms_ProgressText"  autoadaptwidth="true" text="" textpadding="50,0,50,0" showhtml="true"/>
+              </HorizontalLayout>
+              <Control height="5" />
+              <Progress name="SMS_Progress" padding="50,0,50,0" height="6"  width="300" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='5,2,5,2'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='5,2,5,2'" bordersize="0"  value="0"  hor="true"/>
+              <Control height="12" />
+              <Text name="sms_ProgressTittle" text="正在导入短信,重复短信已过滤" textid="IDS_SMS_SMSISBEINGIMPORTEDDUPLICATEMESSAGESFILTERED" align="center" textcolor="0xff000000" font="3" textpadding="50,0,50,0"  height="50" width="400" />
+              <VerticalLayout />
+            </VerticalLayout>
+            <VerticalLayout name="sms_importresult_content_layout" visible="false" inset="30,20,30,0">
+              <VerticalLayout />
+              <HorizontalLayout>
+                <HorizontalLayout />
+                <Control  name="sms_Progress_result_image" height="22" width="22" bkimage="file='meassagebox_finish_succ_image.png'"/>
+                <HorizontalLayout width="10"/>
+                <Text  name="sms_Progress_success" font="3" textcolor="#ff000000" />
+                <HorizontalLayout />
+              </HorizontalLayout>
+              <VerticalLayout />
+            </VerticalLayout>
+            <HorizontalLayout name="import_result_btn_layout" height="32" visible="true">
+              <HorizontalLayout />
+              <Button name="Import_btn_lookfile" visible="false"  width="137" height="32" text="查看" textid="IDS_COMMON_VIEW" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+              <Control name="BtnSpace" width="25" visible="false" />
+              <Button name="Import_btn_cancel" width="137" pos="131,0,131,32" height="32" text="取消" textid="IDS_COMMON_CANCEL" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+              <Button name="Import_btn_OK" visible="false"  width="137" height="32" text="确定" textid="IDS_COMMON_CONFIRM" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+              <HorizontalLayout />
+            </HorizontalLayout>
+            <VerticalLayout height="30"/>
+          </VerticalLayout>
+        </HorizontalLayout>
+        <VerticalLayout bkcolor="0x00000000"/>
+      </VerticalLayout>
+      <HorizontalLayout bkcolor="0x00000000"/>
+    </HorizontalLayout>
+  
+  </VerticalLayout>
+</Window>

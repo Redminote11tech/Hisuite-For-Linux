@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+	<Include source="font.xml" />
+
+	<VerticalLayout>
+
+		<!-- 上部 -->
+		<HorizontalLayout bkcolor="0xffffffff" > 
+
+			<!-- 联系人列表区域 -->
+			<HorizontalLayout  bkcolor="0xffffffff">
+
+				<VerticalLayout>
+					<!-- 联系人搜索edit -->
+					<HorizontalLayout height="37">
+						<Control width="10" />
+						<Button name="groupmenu_btn" text="全部联系人" textid="IDS_CONTACT_ALLCONTACT" textpadding="0,11,15,0" width="109" font="1"  textcolor="0xff808080" align="left" endellipsis="true" bkimage="file='contact_down_normal.png' dest='99,16,109,26'"/>
+						<Control width="10"/>						
+						<VerticalLayout >
+							<Control height="6"/>
+							<RichEdit caretcolor="#ff007dff" name="contact_search_edit" rich="false" autohscroll="true" wantreturn="false" multiline="false" height="26" inset="8,5,31,5" font ="1" defaultTextcolor ="#ff808080" textcolor="#ff000000" bkimage="file='common_btn_press_pure.png'  corner='10,10,10,10'"/>
+							<Control name="search_icon" pos="285,12,299,26" float="true" bkimage="file='filemanage_search_bigger.png' dest='0,0,14,14'"/>
+							<Button name="contact_clear_btn" pos="0,0,15,15" float="true" visible="false"  normalimage="file='contact_close_normal.png' dest='0,0,15,15'" hotimage="file='contact_close_press.png' dest='0,0,15,15'"/>
+							<Control height="5"/>
+						</VerticalLayout>
+						<Control width="10"/>
+					</HorizontalLayout>
+
+
+					<Control height="1" bkcolor="0xffeaeaea"/>
+					<!-- 联系人list -->
+					<HorizontalLayout bkcolor="0xffffffff" >
+						<ShortCutList name="contactList" vscrollstep="60"  header="hidden" vscrollbar="true" hscrollbar="false" bkcolor="0xffffffff" itembkcolor="0xffffffff" childpadding="0"  itemhotbkcolor="0xffedf6ff" itemselectedbkcolor="0xffcce5ff"/>
+					</HorizontalLayout>
+
+				</VerticalLayout>
+
+				<ButtonGif name="contact_loading_label" visible="false" mouse="false" float="true" pos="124,244,196,316" gifImage="loading.gif" />
+
+
+			</HorizontalLayout>
+
+			<Control width="1" bkcolor="0xffeaeaea"/>
+
+			<!-- 编辑联系人区域 -->
+			<HorizontalLayout width="499" bkcolor="0xffffffff">
+				<VerticalLayout childpadding="3" visible="true">
+
+					<TabLayout name="contact_switch">
+
+
+						<!-- 没有联系人居中-->
+						<HorizontalLayout name="contact_nothing_hlayout" visible="true">
+							<VerticalLayout>
+
+								<VerticalLayout />
+								<HorizontalLayout height="66">
+									<HorizontalLayout />
+									<Button width="66" height="66" bkimage="file='contact_nothing.png'" />
+									<HorizontalLayout />
+								</HorizontalLayout>
+								<HorizontalLayout height="5" />
+								<Label text="没有联系人" textid="IDS_CONTACT_NOCONTACT" textcolor="0xff808080" font="2" align="center" endellipsis="true" />
+								<VerticalLayout />
+
+							</VerticalLayout>
+						</HorizontalLayout>
+
+
+						<!-- 联系人信息-->
+						<VerticalLayout name="contact_detail_main_vlayout"  vscrollbar="true">
+							<HorizontalLayout height="115" inset="50,45,50,0">
+
+								<Button name="contact_face"  width="70" height="70" mouse="false" mousechild="true" bkimage="file='contact_head2.png' source='0,0,70,70' dest='0,0,70,70' " />
+								<Button float="true" pos="50,45,0,0" mouse="false" width="70" height="70" bkimage="file='contact_head_meng.png' source='0,0,70,70' dest='0,0,70,70' " />
+
+								<Label  name="contact_name" text="" float="true"  pos="140,63,0,0"  height="20" width="250" font="3" textcolor="#FF000000" endellipsis="true"  />
+								<Label  name="contact_company" text="" float="true"  pos="140,85,0,0" height="20" width="250" font="1"  textcolor="#FF808080" endellipsis="true" />
+								<HorizontalLayout />
+								<!--
+								<VerticalLayout width="60" height="115">
+									<Button name="contact_edit_btn" float="true" pos="42,0,0,0" width="18" height="115" tooltip="编辑"  tooltipid="IDS_COMMON_EDITOR" align="center"  normalimage="file='contact_edit_normal.png'  dest='0,25,18,43' " hotimage="file='contact_edit_press.png' dest='0,25,18,43' " pushedimage="file='contact_edit_press.png' dest='0,25,18,43' "  />
+								</VerticalLayout>
+								-->
+							</HorizontalLayout>
+
+							<HorizontalLayout height="30" />
+
+							<VerticalLayout name="contact_detail_vlayout" inset="0,0,0,0"  bkcolor="0xffffffff" vscrollbar="true" >
+							</VerticalLayout>
+						</VerticalLayout>
+
+
+						<!-- 联系人编辑-->
+						<VerticalLayout name="contact_edit_main_vlayout" visible="true" >
+
+							<!-- 联系人编辑 完成和取消按钮-->
+							<VerticalLayout height="39" >
+								<HorizontalLayout height="38" width="501">
+									<Button float="true" pos="20,12,0,0" width="15" height="15" textcolor="0xff000000"  font="3" name="contact_edit_ok" text="" normalimage="file='contact_ok_normal.png' " hotimage="file='contact_ok_press.png'" pushedimage="file='contact_ok_press.png'" disabledimage="file='contact_ok_press.png' " />
+									<Label name="contact_operation_tip" text="编辑" textid="IDS_COMMON_EDITOR" float="true" pos="230,9,0,0" height="20" width="100" font="3" textcolor="#ff000000" />
+									<Button float="true" pos="466,12,0,0" width="15" height="15" textcolor="0xff000000"  font="3" name="contact_eidt_cancel" text="" normalimage="file='contact_close_normal.png' " hotimage="file='contact_close_press.png'" pushedimage="file='contact_close_press.png' " disabledimage="file='contact_close_press.png'" />
+
+
+								</HorizontalLayout>
+								<Control height="1" bordersize="1"  bordercolor="0xffeaeaea"/>
+							</VerticalLayout>
+
+
+
+							<VerticalLayout height="153">
+								<!-- 联系人编辑 头像姓名的区域-->
+								<HorizontalLayout height="153" inset="50,45,79,0">
+
+									<VerticalLayout name="contact_edit_photo_layout" height="70" width="70">
+										<Button name="contact_edit_photo"  float="true" pos="0,0,0,0" width="70" height="70" mouse="false" mousechild="true" bkimage="file='contact_head2.png' source='0,0,70,70' dest='0,0,70,70' " />
+										<Button name="contact_edit_photo_meng" float="true" pos="0,0,0,0" mouse="false"  width="70" height="70" bkimage="file='contact_head_meng.png' source='0,0,70,70' dest='0,0,70,70' "  />
+										<Button name="contact_edit_photo_add_btn" font="1"    visible="false" textcolor="#ffffffff" align="right"  float="true" pos="14,26,0,0" width="43" height="16"  bkimage="file='contact_head_add.png' source='0,0,12,12' dest='15,3,27,15' " />
+										<Button name="contact_edit_photo_modify_btn"  font="1" visible="false" textcolor="#ffffffff" align="right" float="true" pos="14,16,0,0" width="43" height="16" bkimage="file='contact_head_modify.png'  source='0,0,12,12' dest='15,3,27,15' " />
+										<Button name="contact_edit_photo_delete_btn"  font="1" visible="false" textcolor="#ffffffff" align="right"   float="true" pos="14,38,0,0" width="43" height="16" bkimage="file='contact_head_delete.png' source='0,0,12,12' dest='15,3,27,15' " />
+									</VerticalLayout>
+
+									<VerticalLayout height="153" inset="24,0,29,0">
+										<!-- 联系人编辑 姓名-->
+										<HorizontalLayout height="29" insert="0,0,0,0">
+
+											<RichEdit caretcolor="#ff007dff"  rich="false" name="contact_edit_name_edt" enabled="true" autohscroll="true" wantreturn="false" multiline="false"  width="250"  inset="5,5,5,5"  align="center" font="3" textcolor="#ffc1c1c1"   />
+
+										</HorizontalLayout>
+
+										<Control   height="1" bordersize="1"  bordercolor="0xffeaeaea"/>
+										<!-- 联系人编辑 公司名-->
+
+										<HorizontalLayout height="9" />
+										<HorizontalLayout height="29">
+											<RichEdit caretcolor="#ff007dff"  name="contact_edit_company_edt" rich="false" enabled="true" autohscroll="true" wantreturn="false" multiline="false" float="true" pos="0,0,0,0" width="250" height="29" inset="5,5,20,4"  align="center" font="3" textcolor="#ffc1c1c1"   />
+											<CheckBox name="contact_edit_company_check"  float="true" pos="230,5,0,0" width="20" height="20" selected="false"  normalimage="file='arrowdown.png' dest='5,5,15,15' " hotimage="file='arrowdownover.png' dest='5,5,15,15' "   selectedhotimage="file='arrowupover.png' dest='5,5,15,15' " selectedimage="file='arrowup.png' dest='5,5,15,15' " />
+										</HorizontalLayout>
+
+										<Control   height="1" bordersize="1"  bordercolor="0xffeaeaea"/>
+
+										<!-- 联系人编辑 职位-->
+										<VerticalLayout name="contact_edit_position_vlayout" height="39" visible="false">
+											<HorizontalLayout height="9" />
+											<HorizontalLayout height="29" >
+												<RichEdit caretcolor="#ff007dff"  name="contact_edit_position_edt" rich="false" enabled="true" autohscroll="true" wantreturn="false" multiline="false"  inset="5,5,5,5"  align="center" font="3" textcolor="#ffc1c1c1"   />
+											</HorizontalLayout>
+											<Control   height="1" bordersize="1"  bordercolor="0xffeaeaea"/>
+										</VerticalLayout>
+									</VerticalLayout>
+								</HorizontalLayout>
+
+								<!-- 联系人编辑 账户-->
+								<VerticalLayout inset="50,0,79,0" height="0" visible="false">
+									<HorizontalLayout height="90" inset="0,30,0,10" >
+										<Button name="contact_edit_account" text="账户" textid="IDS_CONTACT_ACCOUNTS" maxchar="11" float="true" pos="8,60,0,0"  width="60" height="20"  font="3"  textcolor="0xff000000"  align="left" normalimage="file='contact_down_normal.png' dest='50,8,60,18' " />
+										<RichEdit caretcolor="#ff007dff" name="contact_edit_account_edt" rich="false" autohscroll="true" wantreturn="false" multiline="false" pos="100,55,290,86" text="手机联系人" textid="IDS_CONTACT_PHONECONTACTS" float="true" font ="3" textcolor ="#ff000000" />
+									</HorizontalLayout>
+									<Control height="1" bordersize="1"  bordercolor="0xffeaeaea"/>
+								</VerticalLayout>
+							</VerticalLayout>
+
+							<VerticalLayout name="contact_edit_vlayout" inset="0,0,0,0"  bkcolor="0xffffffff" vscrollbar="true" >
+							</VerticalLayout>
+
+							<VerticalLayout height="74" >
+								<HorizontalLayout height="54" inset="0,24,0,0">
+									<VerticalLayout />
+									<Button name="contact_edit_add_other_btn" text="添加其他项" textid="IDS_CONTACT_ADDOTHERITEMS" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" width="150" height="30" font="23"  align="center" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+									<VerticalLayout />
+								</HorizontalLayout>
+
+								<HorizontalLayout />
+								<Control height="1" bordersize="1"  bordercolor="0xffffffff"/>
+							</VerticalLayout>
+						</VerticalLayout>
+
+
+
+
+					</TabLayout>
+
+				</VerticalLayout>
+
+
+
+			</HorizontalLayout>
+
+		</HorizontalLayout>
+
+
+
+
+
+
+
+		<!-- 底部 -->
+		<HorizontalLayout  height="1" bkcolor="0xffeaeaea" />
+
+		<HorizontalLayout  name="contact_group_btn11"  height="50" inset="10,0,0,0" bkcolor="#fffcfcfc">
+			<HorizontalLayout width="320">
+				<CheckBox name="contact_selectall_cb" width="22" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,17,16,33'" selectedimage="file='mul_check.png' dest='0,17,16,33'"/>
+				<Label text="全选" textid="IDS_COMMON_SELECTALL" textpadding="0,17,0,17" textcolor="#ff000000" font="1"  autoadaptwidth="true"/>
+				<Control width="8" />
+				<Control bordersize="1" width="1" padding="0,17,0,17" bordercolor="0xffaeaeae"/>
+				<Control width="8" />
+				<VerticalLayout width ="200" inset="0,0,0,0">
+					<VerticalLayout height="11" />
+					<Label name="contact_selectcount" text="{f 1}{c #7f7f7f}已选中{/c}{/f}{f 5}{c #007DFF} 0 {/c}{/f}{f 1}{c #7f7f7f}位联系人{/c}{/f}" textid="IDS_CONTACT_SELECTEDCONTACTS" font="5" width="200" height="25" showhtml="true"/>
+					<VerticalLayout height="14" />
+				</VerticalLayout>
+				<HorizontalLayout />
+			</HorizontalLayout>
+
+			<HorizontalLayout />
+			<!--
+			<Button name ="contact_new_btn"  text="新建" textid="IDS_COMMON_NEW" endellipsis="true" tooltipid="IDS_COMMON_NEW" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff2E94FF" pushedtextcolor="0xff0070E5" font="1" width="65" height="50" foreimage="" normalimage="file='contact_new_normal.png' dest='21,8,41,28'" hotimage="file='contact_new_hover.png' dest='21,8,41,28'" pushedimage="file='contact_new_hover.png' dest='21,8,41,28'" disabledimage="file='contact_new_disable.png' dest='21,8,41,28'" />
+			-->
+			<HorizontalLayout width = "5" />
+			<Button name ="contact_delete_btn"  text="删除" textid="IDS_COMMON_DELETE" endellipsis="true" tooltipid="IDS_COMMON_DELETE" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff2E94FF" pushedtextcolor="0xff0070E5" font="1" width="65" height="50" foreimage="" normalimage="file='contact_delete_normal.png' dest='21,8,41,28'" hotimage="file='contact_delete_hover.png' dest='21,8,41,28'" pushedimage="file='contact_delete_hover.png' dest='21,8,41,28'" disabledimage="file='contact_delete_disable.png' dest='21,8,41,28'" />
+			<HorizontalLayout width = "5" />
+			<Button name ="contact_import_btn"  text="导入" textid="IDS_COMMON_IMPORT" endellipsis="true" tooltipid="IDS_COMMON_IMPORT" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff2E94FF" pushedtextcolor="0xff0070E5" font="1" width="65" height="50" foreimage="" normalimage="file='contact_import_normal.png' dest='21,8,41,28'" hotimage="file='contact_import_hover.png' dest='21,8,41,28'" pushedimage="file='contact_import_hover.png' dest='21,8,41,28'" disabledimage="file='contact_import_disable.png' dest='21,8,41,28'" />
+			<HorizontalLayout width = "5" />
+			<Button name ="contact_export_btn"  text="导出" textid="IDS_COMMON_EXPORT" endellipsis="true" tooltipid="IDS_COMMON_EXPORT" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff2E94FF" pushedtextcolor="0xff0070E5" font="1" width="65" height="50"  foreimage="" normalimage="file='contact_export_normal.png' dest='21,8,41,28'" hotimage="file='contact_export_hover.png' dest='21,8,41,28'" pushedimage="file='contact_export_hover.png' dest='21,8,41,28'" disabledimage="file='contact_export_disable.png' dest='21,8,41,28'"  />
+			<HorizontalLayout width = "5" />
+			<Button name ="contact_fresh_btn"  text="刷新" textid="IDS_COMMON_REFRESH" endellipsis="true" tooltipid="IDS_COMMON_REFRESH" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff2E94FF" pushedtextcolor="0xff0070E5" font="1" width="65" height="50" foreimage="" normalimage="file='contact_fresh_normal.png' dest='21,8,41,28'" hotimage="file='contact_fresh_hover.png' dest='21,8,41,28'" pushedimage="file='contact_fresh_hover.png' dest='21,8,41,28'" disabledimage="file='contact_fresh_disable.png' dest='21,8,41,28'" />
+
+			<Control width="30"/>
+
+		</HorizontalLayout>
+
+	</VerticalLayout>
+
+</Window>

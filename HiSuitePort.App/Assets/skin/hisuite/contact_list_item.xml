@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+	<Include source="font.xml" />
+	<ListContainerElement>
+		<VerticalLayout  width="319" height="61">
+			<HorizontalLayout name="contact_list_item_hlayout" height="60" inset="10,0,0,0">
+
+				<VerticalLayout width="16">
+					<Control height="22" />
+					<CheckBox name="contact_sel_checkbox" width="16" height="16" endellipsis="true"  align="left" selectedimage="file='mul_check.png'" normalimage="file='mul_uncheck.png'"  />
+					<Control height="22" />
+				</VerticalLayout>
+
+				<Control width="10" />
+
+				<VerticalLayout width="37">
+					<Control height="11" />
+					<Button name="contact_list_item_face" float="true" pos="0,11,0,0" width="37" height="37" mouse="false"  bkimage="file='contact_head.png'" />
+					<Button name="contact_list_head_mask" float="true" pos="0,11,0,0" width="37" height="37" mouse="false" bkimage="file='contact_head_meng2.png'" />
+					<Control height="11" />
+				</VerticalLayout>
+
+				<Control width="10" />
+
+				<VerticalLayout width="220">
+					<Control height="7" />
+					<Label name="contact_list_item_labelName" textcolor="#ff333333" height="20" font="3" text="" endellipsis="true" />
+					<Control height="5" />
+					<Label name="contact_list_item_labelNum"  textcolor="#ff7f7f7f" height="20" font="1" text="" endellipsis="true" />
+					<Control height="7" />
+				</VerticalLayout>
+
+			</HorizontalLayout>
+
+			<Control height="1" bkcolor="0xffeaeaea"/>
+
+		</VerticalLayout>
+	</ListContainerElement>
+</Window>

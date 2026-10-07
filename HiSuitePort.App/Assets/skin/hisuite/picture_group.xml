@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+	<HorizontalLayout name="picture_divide"  height="46"  minwidth ="790">
+		<HorizontalLayout width = "22" >
+			<CheckBox  name="bn_select" float="true" pos="6,15,22,31"  normalimage="file='mul_uncheck.png'"  selectedimage="file='mul_check.png'" />
+		</HorizontalLayout>
+
+		<HorizontalLayout height="46"  >
+			<VerticalLayout height="46" minwidth ="700" >
+				<VerticalLayout />
+				<HorizontalLayout height = "22" >
+					<Button name="group_file_name" keyboard="false" bordersize="0" autoadaptwidth="true" visible="false" text="xxxx"  height="22" textpadding="6,0,2,0" textcolor="#00000000" disabledtextcolor="#FFA7A6AA" font="3" />
+					<Button name="caption" keyboard="false" bordersize="0" endellipsis="true" autoadaptwidth="true" mouse="true"  text="2015年6月15日"  height="22" textpadding="0,0,2,0" textcolor="#00808080" disabledtextcolor="#FF999999" font="3" />
+					<Button name="counter" keyboard="false" bordersize="0" autoadaptwidth="true" mouse="true" text="(0)" height="22" textpadding="6,0,2,0" textcolor="#ff808080" disabledtextcolor="#FF999999" font="3" />
+				</HorizontalLayout>
+				<VerticalLayout />
+			</VerticalLayout>
+			<HorizontalLayout />
+		</HorizontalLayout>
+
+		<VerticalLayout width="15" height="46" align="right" >
+			<VerticalLayout />
+				<CheckBox name = "bn_scroll_p2"  valign="center"  width = "15" height="15" normalimage="file='Picture\upnormal.png'" hotimage="file='Picture\uphot.png'"  selectedimage="file='Picture\downnormal.png'" selectedhotimage="file='Picture\downhot.png'" visible="true" />
+			<VerticalLayout />
+		</VerticalLayout>
+		<Control width="23"/>
+	</HorizontalLayout>
+</Window>

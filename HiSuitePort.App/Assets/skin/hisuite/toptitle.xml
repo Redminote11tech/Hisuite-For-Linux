@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+	<HorizontalLayout name = "TOP_TAB_BAR" bkcolor="0xFF4AA3FF"  height="80">
+		<HorizontalLayout>
+			<!--<Container pos="0,0,75,80">-->
+			<Control pos="30,17,75,62" float="true" bkimage="file='LOGO.png' dest='0,0,42,42'"/>
+			<!--</Container>-->
+			<HorizontalLayout name="top_option_layout" pos="0,0,870,80" inset="0,24,0,0">
+				<Option name="top_connect_text" text="首页" textid="IDS_TOPTITLE_HOMEPAGE" autoadaptwidth="true" align="center" textpadding="85,8,4,31" textcolor="0x00ffffff" font="29" group="quickbar" foreimage="" normalimage="" hotimage="file='tab_flag_icon_hover.png' dest='114,33,122,41'" pushedimage="file='tab_flag_icon_select.png' dest='114,33,122,41'" selectedimage="file='tab_flag_icon_select.png' dest='114,33,122,41'" selected="true"/>
+				<Control width="1" bkimage="file='top_tab_ver_Line.png' dest='0,8,1,24'" padding="10,0,10,0" />
+				<Option name="myphone" text="我的设备" textid="IDS_TOPTITLE_MYEQUIPMENT" autoadaptwidth="true" align="center" textpadding="4,8,4,31" textcolor="0x00ffffff" font="29"  group="quickbar" foreimage="" normalimage="" hotimage="file='tab_flag_icon_hover.png' dest='56,33,64,41'" pushedimage="file='tab_flag_icon_select.png' dest='56,33,64,41'" selectedimage="file='tab_flag_icon_select.png' dest='56,33,64,41'" selected="false"/>
+				<Control width="1" name= "cloudserver_line" visible="false" bkimage="file='top_tab_ver_Line.png' dest='0,8,1,24'" padding="10,0,10,0" />
+				<Option name="cloudserver" text="更多服务"  textid="IDS_MORE_SERVICE" visible="false" autoadaptwidth="true" align="center" textpadding="4,8,4,31" textcolor="0x00ffffff" font="29" group="quickbar" foreimage="" normalimage="toolbar_normal.png" hotimage="file='tab_flag_icon_hover.png' dest='56,31,64,41'" pushedimage="file='tab_flag_icon_select.png' dest='56,31,64,41'" selectedimage="file='tab_flag_icon_select.png' dest='56,31,64,41'" selected="false"/>
+			</HorizontalLayout>
+
+		</HorizontalLayout>
+
+
+		<VerticalLayout width="127">
+			<HorizontalLayout  height="28" inset="0,8,0,0" >
+				<HorizontalLayout />
+				<HorizontalLayout  width ="112" childpadding="8">
+					<Button  pos ="0,0,22,21" name="menu" tooltip = "菜单" tooltipid="IDS_COMMON_MENU" foreimage="file='menu_normal.png' '" hotimage="file='menu_press.png' source='0,0,22,21'" pushedimage="file='menu_press.png' source='0,0,22,21'" selectedimage="file='menu_press.png' source='0,0,22,21'"/>
+					<Button  pos ="0,0,22,21" name="minbtn" tooltip = "最小化" tooltipid="IDS_COMMON_MINIMIZE" foucsenable="false" foreimage="file='min_normal.png' " hotimage="file='min_press.png' source='0,0,22,21'" pushedimage="file='min_press.png' source='0,0,22,21'" selectedimage="file='min_press.png' source='0,0,22,21'"/>
+					<Button  pos ="0,0,22,21" name="maxbtn" tooltip = "最大化" tooltipid="IDS_COMMON_MAXIMIZE" foucsenable="false" foreimage="file='max_normal.png' " hotimage="file='max_press.png' source='0,0,22,21'" pushedimage="file='max_press.png' source='0,0,22,21'" selectedimage="file='max_press.png' source='0,0,22,21'"/>
+					<Button  pos ="0,0,22,21" name="restorebtn" tooltip = "向下还原" tooltipid="IDS_TOPTITLE_RESTOREDOWN" foucsenable="false" visible="false" foreimage="file='store_normal.png'" hotimage="file='store_hover.png' source='0,0,22,21'" pushedimage="file='store_press.png' source='0,0,22,21'" selectedimage="file='store_press.png' source='0,0,22,21'"/>
+					<Button  pos ="0,0,22,21" name="closebtn" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" foreimage="file='close_normal.png' " hotimage="file='close_press.png' source='0,0,22,21'" pushedimage="file='close_press.png' source='0,0,22,21'" selectedimage="file='close_press.png' source='0,0,22,21'"/>
+				</HorizontalLayout>
+				<Control width = "10" />
+			</HorizontalLayout>
+		</VerticalLayout>
+	</HorizontalLayout>
+</Window>

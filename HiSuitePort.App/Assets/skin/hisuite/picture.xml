@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window >
+	<!--Include source="font.xml" /-->
+	<VerticalLayout vscrollbar="true" >
+		<VerticalLayout name="picturethumbnaillist" >
+			<HorizontalLayout height="14" bkcolor="0xffFCFCFC" />
+			<HorizontalLayout height="32" bkcolor="0xffFCFCFC" >
+
+				<HorizontalLayout name="picture_other_tab_back_layout" height="32" width="35" visible="false" >
+					<HorizontalLayout width="15"/>
+					<VerticalLayout>
+						<VerticalLayout height="6" />
+						<Button name ="pircture_other_tab_back_button" width="20" height="20"   normalimage="file='Picture/picture_back_normal.png'" pushedimage="file='Picture/picture_back_pressed.png'" hotimage="file='Picture/picture_back_pressed.png'"/>
+						<VerticalLayout height="6" />
+					</VerticalLayout>
+				</HorizontalLayout>
+				
+				<HorizontalLayout name="picture_other_tab_back_padding" height="32" width="35" visible="true" />
+
+				<HorizontalLayout />
+				
+				<HorizontalLayout  name="picture_tab_layout" align="center" height="32" width="623" >
+                    <Option name="camera_picture_tab" enabled="true" selected="true" visible="true" endellipsis="true" width="151" height="28" padding="2,2,2,2" text="照片" textid="IDS_PICTURE_CAMERAPHOTOTAB" hottextcolor="#FF2e94ff" selectedtextcolor="#FF000000" textcolor="#ff808080" font="23"    pushedimage="" selectedimage="file='common_btn_blue_normal.png' src='10,15,36,17' dest='5,26,146,28' " group="picture_list_tab" />
+
+                    <Option name="shotscreen_picture_tab" enabled="true" visible="true" endellipsis="true" width="151" height="28" padding="2,2,2,2" text="截图" textid="IDS_PICTURE_SCREENSHOTTAB" hottextcolor="#FF2e94ff"  selectedtextcolor="#FF000000" textcolor="#ff808080" font="23"    pushedimage="selected.png" selectedimage="file='common_btn_blue_normal.png' src='10,15,36,17' dest='5,26,146,28'" group="picture_list_tab"/>
+
+                    <Option name="wallpeper_picture_tab" enabled="true" visible="true" endellipsis="true" width="151" height="28" padding="2,2,2,2" text="壁纸" textid="IDS_PICTURE_WALLPAPERTAB" hottextcolor="#FF2e94ff" selectedtextcolor="#FF000000" textcolor="#ff808080" font="23"   pushedimage="selected.png" selectedimage="file='common_btn_blue_normal.png' src='10,15,36,17' dest='5,26,146,28'" group="picture_list_tab"/>
+
+					<Option name="other_picture_tab" enabled="true" visible="true" width="151" height="28" padding="2,2,2,2" text="其他相册"  textid="IDS_PICTURE_OTHERGALLERYTAB" hottextcolor="#FF2e94ff" selectedtextcolor="#FF000000" textcolor="#ff808080" font="23"   pushedimage="selected.png" selectedimage="file='common_btn_blue_normal.png' src='10,15,36,17' dest='5,26,146,28'" group="picture_list_tab"/>
+				</HorizontalLayout>
+				
+				<!--HorizontalLayout width="10" /-->
+				
+				<VerticalLayout name="picture_usb_mode_info_layout" visible="false" height="32" width="16" >
+					<VerticalLayout height="8" />
+					<Button  name="picture_usb_mode_info_Btn" width="16" height="16" normalimage="file='Picture/Usb_Info_btn.png'" hotimage="file='Picture/Usb_info_btn_hover.png'" pushedimage="file='Picture/Usb_info_btn_hover.png'"/>
+					<VerticalLayout height="8" />
+				</VerticalLayout>
+				
+				<HorizontalLayout />
+				
+				<VerticalLayout name="picture_AllGroupShrink_layout"  visible="true" height="32" width="18" >
+					<VerticalLayout height="7" />
+					<CheckBox name = "picture_checkbox_all_Shrink" enabled="false" valign="center"  width = "18" height="18" normalimage="file='Picture\shinkallupnormal.png'" hotimage="file='Picture\shinkalluphot.png'" disabledimage="file='Picture\shinkallupdisable.png'"   selectedimage="file='Picture\shinkalldownnormal.png'" selectedhotimage="file='Picture/shinkalldownhot.png'"  visible="true" />
+					<VerticalLayout height="7" />
+				</VerticalLayout>
+				
+				<VerticalLayout name="picture_AllGroupShrink_layout_padding" visible="false" height="32" width="18" />
+				
+				<HorizontalLayout width="30" />
+				
+			</HorizontalLayout>
+			
+			<HorizontalLayout height="14" bkcolor="0xffFCFCFC" />
+			<HorizontalLayout  height="1" bkcolor="0xffeaeaea" />
+			<VerticalLayout name="picturelistLayout" visible="false" bkcolor="0xffffffff" >
+				<HorizontalLayout  name="picturethumbnaillistlayout" visible="true">
+					<HorizontalLayout width="15"/>
+					<PictureList name="pictures" vscrollstep="50"  vscrollbar="true" hscrollbar="false" minwidth="200" minheight="200" float="false" childpadding="10" itemsize="118,118"/>
+					<!--Label  name="pircture_nopicture" visible="false" float="false" align="center"  width="70" height="70"  bkimage="Picture\NoPictures.png"/-->
+					<HorizontalLayout width="6" />
+				</HorizontalLayout>	
+			</VerticalLayout>
+
+			<VerticalLayout name="other_picture_dir_listLayout" visible="false" bkcolor="0xffffffff" >
+				<PictureOtherList name="other_picture_dir_list" vscrollstep="50" visible="true" vscrollbar="true" hscrollbar="false" minwidth="200" minheight="200" inset="15,15,6,6" float="false" childpadding="10" itemsize="118,118"/>
+			</VerticalLayout>
+
+			<HorizontalLayout visible="false" pos="0,0,819,550" minwidth="819"  minheight="475" name = "AddPictureMongolialayer" bkcolor="0x00000000" float="true">
+				<HorizontalLayout />
+				<VerticalLayout  width="120">
+					<VerticalLayout />
+					<ButtonGif name="PictureMongolialayer_loading_label" mouse="false"  width="120" height="120"  visible="true" gifImage="addpicture.gif" />
+					<VerticalLayout />
+				</VerticalLayout>
+				<HorizontalLayout />
+			</HorizontalLayout>
+
+			<HorizontalLayout name="pictureloadlayout" visible="false" bkcolor="0xffffffff"  >
+				<HorizontalLayout />
+				<VerticalLayout  width="72">
+					<VerticalLayout />
+					<ButtonGif name="picture_loading_label" mouse="false" width="72" height="72"  visible="true" gifImage="loading.gif" />
+					<VerticalLayout />
+				</VerticalLayout>
+				<HorizontalLayout />
+			</HorizontalLayout>
+
+
+			<HorizontalLayout name="picturenopicturelayout" visible="false" bkcolor="0xffffffff" >
+				<HorizontalLayout />
+				<VerticalLayout >
+					<VerticalLayout />
+					<HorizontalLayout align="center"  height="70">
+						<HorizontalLayout />
+						<Control  name="pircture_nopicture" width="70" height="70"  bkimage="Picture\NoPictures.png"/>
+						<HorizontalLayout />
+					</HorizontalLayout>
+					<VerticalLayout  height="10"/>
+					<HorizontalLayout height="25">
+						<HorizontalLayout />
+						<Label name="pircture_text_nopicture" text="没有图片" autoadaptwidth="true"  textid="IDS_PICTURE_NOPICTURE" align="center" height="22"  textcolor="#00808080" font="3" />
+						<HorizontalLayout />
+					</HorizontalLayout >
+					<VerticalLayout />
+				</VerticalLayout>
+				<HorizontalLayout />
+			</HorizontalLayout>
+		</VerticalLayout>
+
+		<HorizontalLayout visible="false" pos="0,486,818,550" minwidth="818"  height="50"  name = "autoexportimage_notice_layout" bkcolor="0xc0000000" float="true">
+			<HorizontalLayout width="32"/>
+			<Label name="autoexportimage_notice_lab" width = "300"  height = "25" padding="0,13,0,12"  text="{f 3}{c #ffffff}把{/c}{/f}{f 5}{c #007DFF} 0 {/c}{/f}{f 3}{c #ffffff}张照片导到电脑里安全保存起来{/c}{/f}" textid="IDS_PICTURE_AUTOEXPORTNOTICELAB" showhtml="true" />
+			<HorizontalLayout />
+			<Button name="autoexport_all_btn" width="135" text="马上行动" textid="IDS_PICTURE_AUTOEXPORTALLPICTURE" align="center" font="23" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" height="32" padding="0,9,0,9"  hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+			<HorizontalLayout width="80" />
+			<Button name="autoexport_close_btn" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" width="20"  height="20"  padding="0,15,0,15" textcolor="#FF007DFF" normalimage="file='close_normal.png' source='0,0,20,20'" hotimage="file='close_hover.png' source='0,0,20,20'" pushedimage="file='close_hover.png' source='0,0,20,20'" selectedimage="file='close_hover.png' source='0,0,20,20'"/>
+			<HorizontalLayout width="10" />
+		</HorizontalLayout>
+
+
+		<HorizontalLayout visible="false" pos="0,486,818,550" minwidth="818"  height="50"  name = "autoexportimage_notice_layoutProgress" bkcolor="0xc0000000" float="true">
+			<HorizontalLayout width="32"/>
+			<Label name="autoexportimage_notice_labProgress"  width = "300" height = "25" padding="0,13,0,12"  text="{f 3}{c #ffffff}正在导出照片{/c}{/f}{f 5}{c #007DFF} 0{/c}{/f}{f 5}{c #ffffff}/100{/c}{/f}" textid="IDS_PICTURE_AUTOEXPORTNOTICELABPROGRESS" showhtml="true" />
+			<HorizontalLayout />
+			<Button name="autoexport_cance_btn" width="135" text="取消" textid="IDS_COMMON_CANCEL" align="center" font="23" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" height="32" padding="0,9,0,9"  hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+			<HorizontalLayout width="80" />
+			<Button name="autoexport_labProgress_close_btn" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" width="20" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" height="20"  padding="0,15,0,15"  normalimage="file='close_normal.png' source='0,0,20,20'" hotimage="file='close_hover.png' source='0,0,20,20'" pushedimage="file='close_hover.png' source='0,0,20,20'" selectedimage="file='close_hover.png' source='0,0,20,20'"/>
+			<HorizontalLayout width="10" />
+		</HorizontalLayout>
+
+
+		<HorizontalLayout  height="1" bkcolor="0xffeaeaea" />
+		<HorizontalLayout height="50" inset="10,0,1,0" bkcolor="0xfffcfcfc" >
+
+			<HorizontalLayout  width="320">
+				<!--CheckBox name="pircture_selectall_cb" enabled="false" bkcolor="0xff007DFF" textpadding="22,17,8,17"  autoadaptwidth="true" text="全选" textid="IDS_COMMON_SELECTALL" textcolor="0xff000000" font="1" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,17,16,33'" selectedimage="file='mul_check.png' dest='0,17,16,33'"/-->
+				<CheckBox name="pircture_selectall_cb" width="22" enabled="false" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,17,16,33'" selectedimage="file='mul_check.png' dest='0,17,16,33'"/>
+				<Label text="全选" textpadding="0,17,0,17" textid="IDS_COMMON_SELECTALL" textcolor="#ff000000" font="1"  autoadaptwidth="true"/>
+				<Control width="8" />
+				<Control bordersize="1" width="1" padding="0,17,0,17" bordercolor="0xffaeaeae"/>
+				<Control width="8" />
+				<VerticalLayout  width ="200" inset="0,0,0,0">
+					<VerticalLayout height="11" />
+					<Label name="pircture_selectcount"  text="{f 1}{c #7f7f7f}已选中{/c}{/f}{f 5}{c #007DFF} 0 {/c}{/f}{f 1}{c #7f7f7f}张图片{/c}{/f}" textid="IDS_CONTACT_SELECTEDCONTACTS" padding="0,0,0,0" font="5" width="200" height="25" showhtml="true"/>
+					<VerticalLayout height="14" />
+				</VerticalLayout>
+				<HorizontalLayout />
+			</HorizontalLayout>
+
+			<!--CheckBox name="pircture_selectall_cb" enabled="false" bkcolor="0xff007DFF" textpadding="22,17,8,17"  autoadaptwidth="true" text="全选" textid="IDS_COMMON_SELECTALL" textcolor="0xff000000" font="1" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,17,16,33'" selectedimage="file='mul_check.png' dest='0,17,16,33'"/>
+			<Control bordersize="1" width="1" padding="0,17,0,17" bordercolor="0xffaeaeae"/>
+			<VerticalLayout width ="150" inset="8,0,0,0">
+				<VerticalLayout height="13" />
+				<Label  name="pircture_selectcount" text="{f 1}{c #7f7f7f}已选中{/c}{/f}{f 5}{c #007DFF} 0 {/c}{/f}{f 1}{c #7f7f7f}张图片{/c}{/f}" textid="IDS_PICTURE_SELECTNOTICE" align="left"  valign="center" width="130" height="20"  showhtml="true"/>
+				<VerticalLayout height="17" />
+			</VerticalLayout -->
+
+			<HorizontalLayout />
+
+			<Button name ="add_pircture"  text="导入" textid="IDS_COMMON_IMPORT" endellipsis="true" tooltipid="IDS_COMMON_IMPORT" align="center"  textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1"  width="65" height="50" group="quickbar" foreimage="" normalimage="file='contact_import_normal.png' dest='21,8,41,28'" hotimage="file='contact_import_hover.png' dest='21,8,41,28'" pushedimage="file='contact_import_hover.png' dest='21,8,41,28'" disabledimage="file='contact_import_disable.png' dest='21,8,41,28'" />
+			<HorizontalLayout width = "5" />
+			<Button name ="export_pircture"  text="导出" textid="IDS_COMMON_EXPORT" endellipsis="true" tooltipid="IDS_COMMON_EXPORT" align="center" enabled="false" textpadding="0,27,0,5" textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" group="quickbar" foreimage="" normalimage="file='contact_export_normal.png' dest='21,8,41,28'" hotimage="file='contact_export_hover.png' dest='21,8,41,28'" pushedimage="file='contact_export_hover.png' dest='21,8,41,28'" disabledimage="file='contact_export_disable.png' dest='21,8,41,28'" />
+			<HorizontalLayout width = "5" />
+			<Button name ="delete_pircture"  text="删除" textid="IDS_COMMON_DELETE" endellipsis="true" tooltipid="IDS_COMMON_DELETE" align="center" enabled="false" textpadding="0,27,0,5" textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" group="quickbar" foreimage="" normalimage="file='contact_delete_normal.png' dest='21,8,41,28'" hotimage="file='contact_delete_hover.png' dest='21,8,41,28'" pushedimage="file='contact_delete_hover.png' dest='21,8,41,28'" disabledimage="file='contact_delete_disable.png' dest='21,8,41,28'" />
+			<HorizontalLayout width = "5" />
+			<Button name ="refresh_pircture"  text="刷新" textid="IDS_COMMON_REFRESH" endellipsis="true" tooltipid="IDS_COMMON_REFRESH" align="center" textpadding="0,27,0,5" textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" group="quickbar" foreimage="" normalimage="file='contact_fresh_normal.png' dest='21,8,41,28'" hotimage="file='contact_fresh_hover.png' dest='21,8,41,28'" pushedimage="file='contact_fresh_hover.png' dest='21,8,41,28'" disabledimage="file='contact_fresh_disable.png' dest='21,8,41,28'" />
+			<HorizontalLayout width="29"/>
+		</HorizontalLayout>
+
+
+
+		<!--HorizontalLayout  name="pircture_bottom_group_btn"  height="50" bkcolor="0xffeFeFeF">
+	
+      <HorizontalLayout width ="77" >
+        <HorizontalLayout />
+        <CheckBox name="pircture_selectall_cb"  float="true" pos="10,17,0,0" selected="false" width="16" height="16" align="left" normalimage="file='mul_uncheck.png'" selectedimage="file='mul_check.png'"/>
+        <Button name="pircture_selectall_btn"  float="true" pos="32,15,0,0" width="30" height="50"   textcolor="0xff7c7c7c" text="全选" textpadding="0,0,0,0"   align="left" font="2"  hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF"  endellipsis="true"/>
+        <HorizontalLayout />
+      </HorizontalLayout>
+
+      <Control  bordersize="1" width="1" padding="0,13,0,13" bordercolor="0xffaeaeae"/>
+
+      <HorizontalLayout width ="150" inset="0,0,0,0">
+        <HorizontalLayout />
+		<Label  name="pircture_selectcount" text="{f 3}{c #7f7f7f}已选中{/c}{/f}{f 4}{c #000000}0{/c}{/f}{f 3}{c #7f7f7f}个图片{/c}{/f}" float="true" pos="5,15,0,0" width="130" height="20"  showhtml="true"/>
+        <HorizontalLayout />
+      </HorizontalLayout>
+
+      <HorizontalLayout />
+		<HorizontalLayout width ="271" height="50" inset="0,0,0,0">
+			<Button name ="add_pircture"  text="导入" align="center" textpadding="0,28,0,9"  textcolor="0xff7c7c7c" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="2" pos="0,0,64,50" group="quickbar" foreimage="" normalimage="file='contact_import_normal.png' dest='25,8,39,23'" hotimage="file='contact_import_hover.png' dest='25,8,39,23'" pushedimage="file='contact_import_hover.png' dest='25,8,39,23'" disabledimage="file='contact_import_normal.png' dest='25,8,39,23'" />
+			<Button name ="export_pircture"  text="导出" align="center" textpadding="0,28,0,9" textcolor="0xff7c7c7c" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="2" pos="69,0,133,50" group="quickbar" foreimage="" normalimage="file='contact_export_normal.png' dest='25,8,39,23'" hotimage="file='contact_export_hover.png' dest='25,8,39,23'" pushedimage="file='contact_export_hover.png' dest='25,8,39,23'" disabledimage="file='contact_export_normal.png' dest='25,8,39,23'" />
+			<Button name ="delete_pircture"  text="删除" align="center" textpadding="0,28,0,9" textcolor="0xff7c7c7c" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="2" pos="138,0,202,50" group="quickbar" foreimage="" normalimage="file='contact_delete_normal.png' dest='25,8,39,23'" hotimage="file='contact_delete_hover.png' dest='25,8,39,23'" pushedimage="file='contact_delete_hover.png' dest='25,8,39,23'" disabledimage="file='contact_delete_normal.png' dest='25,8,39,23'" />
+			<Button name ="refresh_pircture"  text="刷新" align="center" textpadding="0,28,0,9" textcolor="0xff7c7c7c" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="2" pos="207,0,271,50" group="quickbar" foreimage="" normalimage="file='contact_fresh_normal.png' dest='25,8,39,23'" hotimage="file='contact_fresh_hover.png' dest='25,8,39,23'" pushedimage="file='contact_fresh_hover.png' dest='25,8,39,23'" disabledimage="file='contact_fresh_normal.png' dest='25,8,39,23'" />
+		</HorizontalLayout>
+	<HorizontalLayout width="30"/>
+	</HorizontalLayout-->
+
+		<!--FullScreenPic name = "pictureimagcontrol" minwidth="200" minheight="200" visible = "false"/-->
+	</VerticalLayout>
+</Window>

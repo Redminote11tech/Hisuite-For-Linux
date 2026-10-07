@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window>
+	<Include source="font.xml" />
+	<TabLayout name="file_manager_switch">
+		<!-- 内部存储 -->
+		<VerticalLayout name="file_storein" bkcolor="#FF3300"  visible="true">
+			<!-- 顶部前进后退-->
+			<HorizontalLayout height="37">
+				<HorizontalLayout width="20"/>
+				<Button name="file_storein_BackBtn"   width="16" tooltip="后退" normalimage="file='appmarket_back.png' dest='0,11,16,27'" hotimage="file='appmarket_back_hover.png' dest='0,11,16,27'" pushimage="file='appmarket_back_hover.png' dest='0,11,16,27'"/>
+				<HorizontalLayout width="20"/>
+				<Button name="file_storein_ForwardBtn"  width="16" tooltip="前进" normalimage="file='appmarket_forword.png' dest='0,11,16,27'" hotimage="file='appmarket_forword_hover.png' dest='0,11,16,27'" pushimage="file='appmarket_forword_hover.png' dest='0,11,16,27'"/>
+				<HorizontalLayout width="20"/>
+				<HorizontalLayout name="file_storein_path_layout" height="26" padding="7,6,0,5" inset="0,1,0,1" bkimage="file='edit.png' corner='5,5,5,5'">
+				</HorizontalLayout>
+				<HorizontalLayout width="243" height="26" padding="19,6,0,5"  >
+					<RichEdit caretcolor="#ff007dff" name="storein_search_edit"  rich="false" width="224" autohscroll="true" wantreturn="false" defaultTextcolor="#ff808080" multiline="false" imagebtnwidth="14" inset="8,5,32,3" endellipsis="true" textcolor="#ff000000" font ="1"  bkimage="file='common_btn_press_pure.png'  corner='10,10,10,10'"/>
+					<Button name="storein_search_icon" pos="202,6,216,20"  height="16" float="true"  normalimage="file='filemanage_search_bigger.png' dest='0,0,14,14'" hotimage="file='filemanage_search_bigger_hot.png' dest='0,0,14,14'" pushedimage="file='filemanage_search_bigger_hot.png' dest='0,0,14,14'" />
+					<!-- <Button name="storein_search_clear_btn" pos="202,6,216,20" float="true" visible="false" normalimage="file='contact_close_normal.png' dest='0,0,14,14' "  hotimage="file='contact_close_press.png' dest='0,0,14,14'" pushedimage="file='contact_close_press.png' dest='0,0,14,14'"/> -->
+				</HorizontalLayout>
+			</HorizontalLayout> 
+
+
+			<ListEx name="file_storein_list" vscrollstep="30" whiteheight="60" bkcolor="0xffffffff" itembkcolor="0xffffffff" childpadding="0"  itemhotbkcolor="0xffedf6ff" itemselectedbkcolor="0xffcce5ff" vscrollbar="true" hscrollbar="true">
+				<ListHeader  height="38" minwidth="792" bkimage="tree_Item_sel_bk.png" >
+					<ListHeaderItem name="storein_listhead_name" height="38"  padding="20,0,0,0" minwidth="120" width="198" endellipsis="true" sepwidth="20" sepimage="file='list_head_sep_line.png' " sepimagedest="0,13,1,27">
+						<HorizontalLayout mouse="false" >
+							<Text text="名称"  textid="IDS_APP_NAME"  align="left" autoadaptwidth="true" textcolor="#ff808080" font="3" textpadding="0,9,0,0" />
+							<CheckBox name="store_listheader_checkbox_name"  padding="5,0,0,0" normalimage="file='down_arrow.png' dest='0,15,7,25'" selectedimage="file='up_arrow.png' dest='0,15,7,25'" mouse="false" visible="true" selected="true" />
+						</HorizontalLayout>
+					</ListHeaderItem>
+					<ListHeaderItem name="storein_listhead_type" height="38" minwidth="120" width="198" endellipsis="true" sepwidth="20" sepimage="file='list_head_sep_line.png' " sepimagedest="0,13,1,27">
+						<HorizontalLayout mouse="false" >
+							<Text text="类型"  textid="IDS_FILEMANAGE_TYPE"  align="left" textcolor="#ff808080" font="3" textpadding="0,9,0,0" />
+							<CheckBox name="store_listheader_checkbox_type" padding="5,0,0,0" normalimage="file='down_arrow.png' dest='0,15,7,25'" selectedimage="file='up_arrow.png' dest='0,15,7,25'" mouse="false" visible="false"/>
+						</HorizontalLayout>
+					</ListHeaderItem>
+					<ListHeaderItem name="storein_listhead_date" height="38"  minwidth="120" width="198" endellipsis="true" sepwidth="20" sepimage="file='list_head_sep_line.png' " sepimagedest="0,13,1,27" >
+						<HorizontalLayout mouse="false" >
+							<Text text="修改日期"  textid="IDS_FILEMANAGE_MODIFY_DATE"  align="left" textcolor="#ff808080" font="3" textpadding="0,9,0,0" />
+							<CheckBox name="store_listheader_checkbox_date" padding="5,0,0,0" normalimage="file='down_arrow.png' dest='0,15,7,25'" selectedimage="file='up_arrow.png' dest='0,15,7,25'" mouse="false" visible="false" />
+						</HorizontalLayout>
+					</ListHeaderItem>
+					<ListHeaderItem name="storein_listhead_size" height="38"  minwidth="120" width="198" endellipsis="true" sepwidth="20" >
+						<HorizontalLayout mouse="false" >
+							<Text text="大小"  textid="IDS_APP_SIZE"  align="left" textcolor="#ff808080" font="3" textpadding="0,9,0,0" />
+							<CheckBox name="store_listheader_checkbox_size" padding="5,0,0,0" normalimage="file='down_arrow.png' dest='0,15,7,25'" selectedimage="file='up_arrow.png' dest='0,15,7,25'" mouse="false" visible="false" />
+						</HorizontalLayout>	
+					</ListHeaderItem>
+				</ListHeader>
+				<!--Control height="1" bkcolor="0xffeaeaea"/-->
+			</ListEx>
+
+
+
+			<HorizontalLayout name="file_storein_search_empty" visible="false" >
+				<HorizontalLayout />
+				<VerticalLayout >
+					<VerticalLayout />	
+					<HorizontalLayout align="center"  height="70">
+						<HorizontalLayout />
+						<Control  width="70" height="70" bkimage="file='filemanage_search_empty.png'"/>
+						<HorizontalLayout />
+					</HorizontalLayout>
+					<VerticalLayout  height="10"/>
+					<HorizontalLayout height="25">
+						<HorizontalLayout />
+						<Label name="file_storein_search_empty_image" text="没有与搜索条件匹配的项" textid="IDS_FILEMANAGE_SEARCH_EMPTY" autoadaptwidth="true" textcolor="0xff808080" font="3" align="center"  />
+						<HorizontalLayout />
+
+					</HorizontalLayout >	
+					<VerticalLayout />
+				</VerticalLayout>
+				<HorizontalLayout />
+			</HorizontalLayout>
+
+			<HorizontalLayout name="file_storein_empty_dir" visible="false" >
+				<HorizontalLayout />
+				<VerticalLayout >
+					<VerticalLayout />	
+					<HorizontalLayout align="center"  height="62">
+						<HorizontalLayout />
+						<Control  width="64" height="62" bkimage="file='file_manage_dir_empty.png'"/>
+						<HorizontalLayout />
+					</HorizontalLayout>
+					<VerticalLayout  height="10"/>
+					<HorizontalLayout height="25">
+						<HorizontalLayout />
+						<Label name="file_storein_empty_dir_image" text="该文件夹为空" textid="IDS_FILEMANAGE_DIR_EMPTY" autoadaptwidth="true" textcolor="0xff808080" font="2" align="center"  />
+						<HorizontalLayout />
+
+					</HorizontalLayout >	
+					<VerticalLayout />
+				</VerticalLayout>
+				<HorizontalLayout />
+			</HorizontalLayout>
+
+
+			<HorizontalLayout name="file_storein_load_layout" visible="false" bkcolor="0xffffffff"  >
+				<HorizontalLayout />
+				<VerticalLayout  width="72">
+					<VerticalLayout />
+					<ButtonGif name="picture_loading_label" mouse="false" width="72" height="72"  visible="true" gifImage="loading.gif" />
+					<VerticalLayout />
+				</VerticalLayout>
+				<HorizontalLayout />
+			</HorizontalLayout>
+
+
+			<Control height="1" bkcolor="0xffeaeaea"/>
+			<HorizontalLayout height="50" inset="10,0,0,0" bkcolor="#fffcfcfc"> 
+				<VerticalLayout name="file_storein_layout" height="50" width="300" >
+					<HorizontalLayout height="30" width="300" inset="0,4,0,2" >
+						<Label name="file_storein_title" showhtml="true" align="bottom"/>
+					</HorizontalLayout>
+					<VerticalLayout height="4"/>
+					<Progress name="file_storein_progress" height="5" width="200" bkimage="file='file_manage_storebar_bk.png' source='1,1,21,6' corner='1,1,1,1'" foreimage="file='file_manage_storage_bar.png' source='1,1,21,6' corner='1,1,1,1'" bordersize="0" value="50" hor="true"/>
+				</VerticalLayout>
+				<HorizontalLayout />
+				
+				<Button name ="file_storein_import_btn"  text="导入" textid="IDS_COMMON_IMPORT" keyboard="false" endellipsis="true" tooltipid="IDS_COMMON_IMPORT" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" foreimage="" normalimage="file='contact_import_normal.png' dest='21,8,41,28'" hotimage="file='contact_import_hover.png' dest='21,8,41,28'" pushedimage="file='contact_import_hover.png' dest='21,8,41,28'" disabledimage="file='contact_import_disable.png' dest='21,8,41,28'" />
+				<HorizontalLayout width = "5" />
+
+				<Button name ="file_storein_export_btn"  enabled="false" text="导出" textid="IDS_COMMON_EXPORT" keyboard="false" endellipsis="true" tooltipid="IDS_COMMON_EXPORT" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50"  foreimage="" normalimage="file='contact_export_normal.png' dest='21,8,41,28'" hotimage="file='contact_export_hover.png' dest='21,8,41,28'" pushedimage="file='contact_export_hover.png' dest='21,8,41,28'" disabledimage="file='contact_export_disable.png' dest='21,8,41,28'"  />
+				<HorizontalLayout width = "5" />  
+				
+				
+				<Button name ="file_storein_copy_btn"  enabled="true" text="复制" textid="IDS_SMS_COPY" keyboard="false" endellipsis="true" tooltipid="IDS_SMS_COPY" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" foreimage="" normalimage="file='file_copy_normal.png' dest='21,8,41,28'" hotimage="file='file_copy_hover.png' dest='21,8,41,28'" pushedimage="file='file_copy_hover.png' dest='21,8,41,28'" disabledimage="file='file_copy_disable.png' dest='21,8,41,28'" />
+				<HorizontalLayout width = "5" />
+
+				<Button name ="file_storein_paste_btn"  enabled="true" text="粘贴" textid="IDS_COMMON_PASTE" keyboard="false" endellipsis="true" tooltipid="IDS_COMMON_PASTE" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50"  foreimage="" normalimage="file='file_paste_norml.png' dest='21,8,41,28'" hotimage="file='file_paste_hover.png' dest='21,8,41,28'" pushedimage="file='file_paste_hover.png' dest='21,8,41,28'" disabledimage="file='file_paste_disable.png' dest='21,8,41,28'"  />
+				<HorizontalLayout width = "5" />  
+				
+				
+					
+
+                <Button name ="file_storein_new_btn"  text="新建文件夹" textid="IDS_FILEMANAGE_NEW_DIR" keyboard="false" endellipsis="true" tooltipid="IDS_FILEMANAGE_NEW_DIR" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" foreimage="" normalimage="file='filemanage_new_normal.png' dest='21,8,41,28'" hotimage="file='filemanage_new_hover.png' dest='21,8,41,28'" pushedimage="file='filemanage_new_hover.png' dest='21,8,41,28'" disabledimage="file='filemanage_new_disable.png' dest='21,8,41,28'" />
+				<HorizontalLayout width = "5" />
+				
+				<Button name ="file_storein_delete_btn"  text="删除" textid="IDS_COMMON_DELETE" keyboard="false" endellipsis="true" tooltipid="IDS_COMMON_DELETE" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" foreimage="" normalimage="file='contact_delete_normal.png' dest='21,8,41,28'" hotimage="file='contact_delete_hover.png' dest='21,8,41,28'" pushedimage="file='contact_delete_hover.png' dest='21,8,41,28'" disabledimage="file='contact_delete_disable.png' dest='21,8,41,28'" />
+				<HorizontalLayout width = "5" />
+				<Button name ="file_storein_fresh_btn"  text="刷新" textid="IDS_COMMON_REFRESH" keyboard="false" endellipsis="true" tooltipid="IDS_COMMON_REFRESH" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" foreimage="" normalimage="file='contact_fresh_normal.png' dest='21,8,41,28'" hotimage="file='contact_fresh_hover.png' dest='21,8,41,28'" pushedimage="file='contact_fresh_hover.png' dest='21,8,41,28'" disabledimage="file='contact_fresh_disable.png' dest='21,8,41,28'" />
+
+				<Control width="30"/>
+			</HorizontalLayout>
+		</VerticalLayout>
+
+		<!-- SD存储 -->
+		<VerticalLayout name="file_sd" bkcolor="#FF3300"  visible="true">
+			<!-- 顶部前进后退-->
+			<HorizontalLayout height="37">
+				<HorizontalLayout width="20"/>
+				<Button name="file_sd_BackBtn"   width="16" tooltip="后退" normalimage="file='appmarket_back.png' dest='0,11,16,27'" hotimage="file='appmarket_back_hover.png' dest='0,11,16,27'" pushimage="file='appmarket_back_hover.png' dest='0,11,16,27'"/>
+				<HorizontalLayout width="20"/>
+				<Button name="file_sd_ForwardBtn"  width="16" tooltip="前进" normalimage="file='appmarket_forword.png' dest='0,11,16,27'" hotimage="file='appmarket_forword_hover.png' dest='0,11,16,27'" pushimage="file='appmarket_forword_hover.png' dest='0,11,16,27'"/>
+				<HorizontalLayout width="20"/>
+				<HorizontalLayout name="file_sd_path_layout" height="26" padding="7,6,0,5"  inset="0,1,0,1" bkimage="file='edit.png' corner='5,5,5,5'">
+				</HorizontalLayout>
+				<HorizontalLayout width="243" height="26" padding="19,6,0,5"  > 
+					<RichEdit caretcolor="#ff007dff" name="sd_search_edit" width="224" rich="false" autohscroll="true" userdata="" wantreturn="false" multiline="false" imagebtnwidth="14" inset="8,5,32,3" endellipsis="true" textcolor="#ff000000" font ="1" defaultTextcolor ="#ff808080" bkimage="file='common_btn_press_pure.png'  corner='10,10,10,10'"/>
+					<Button name="sd_search_icon" pos="202,6,216,20"  height="16" float="true"  normalimage="file='filemanage_search_bigger.png' dest='0,0,14,14'" hotimage="file='filemanage_search_bigger_hot.png' dest='0,0,14,14'" pushedimage="file='filemanage_search_bigger_hot.png' dest='0,0,14,14'" />
+					<!-- <Button name="sd_search_clear_btn" pos="202,6,216,20" float="true" visible="false" normalimage="file='contact_close_normal.png' dest='0,0,14,14' "  hotimage="file='contact_close_press.png' dest='0,0,14,14'" pushedimage="file='contact_close_press.png' dest='0,0,14,14'"/> -->
+				</HorizontalLayout>
+			</HorizontalLayout>
+
+
+			<ListEx name="file_sd_list" vscrollstep="30" whiteheight="40" bkcolor="0xffffffff" itembkcolor="0xffffffff" childpadding="0"  itemhotbkcolor="0xffedf6ff" itemselectedbkcolor="0xffcce5ff" vscrollbar="true" hscrollbar="true">
+				<ListHeader  height="38" minwidth="792" bkimage="tree_Item_sel_bk.png" >
+					<ListHeaderItem name="sd_listhead_name" height="38"  padding="20,0,0,0" minwidth="120" width="198" endellipsis="true" sepwidth="20" sepimage="file='list_head_sep_line.png' " sepimagedest="0,13,1,27">
+						<HorizontalLayout mouse="false" >
+							<Text text="名称"  textid="IDS_APP_NAME"  align="left" autoadaptwidth="true" textcolor="#ff808080" font="3" textpadding="0,9,0,0" />
+							<CheckBox name="sd_listheader_checkbox_name"  padding="5,0,0,0" normalimage="file='down_arrow.png' dest='0,15,7,25'" selectedimage="file='up_arrow.png' dest='0,15,7,25'" mouse="false" visible="true" selected="true"/>
+						</HorizontalLayout>
+					</ListHeaderItem>
+					<ListHeaderItem name="sd_listhead_type" height="38" minwidth="120" width="198" endellipsis="true" sepwidth="20" sepimage="file='list_head_sep_line.png' " sepimagedest="0,13,1,27">
+						<HorizontalLayout mouse="false" >
+							<Text text="类型"  textid="IDS_FILEMANAGE_TYPE"  align="left" textcolor="#ff808080" font="3" textpadding="0,9,0,0" />
+							<CheckBox name="sd_listheader_checkbox_type" padding="5,0,0,0" normalimage="file='down_arrow.png' dest='0,15,7,25'" selectedimage="file='up_arrow.png' dest='0,15,7,25'" mouse="false" visible="false"/>
+						</HorizontalLayout>
+					</ListHeaderItem>
+					<ListHeaderItem name="sd_listhead_date" height="38"  minwidth="120" width="198" endellipsis="true" sepwidth="20" sepimage="file='list_head_sep_line.png' " sepimagedest="0,13,1,27" >
+						<HorizontalLayout mouse="false" >
+							<Text text="修改日期"  textid="IDS_FILEMANAGE_MODIFY_DATE"  align="left" textcolor="#ff808080" font="3" textpadding="0,9,0,0" />
+							<CheckBox name="sd_listheader_checkbox_date" padding="5,0,0,0" normalimage="file='down_arrow.png' dest='0,15,7,25'" selectedimage="file='up_arrow.png' dest='0,15,7,25'" mouse="false" visible="false" />
+						</HorizontalLayout>
+					</ListHeaderItem>
+					<ListHeaderItem name="sd_listhead_size" height="38"  minwidth="120" width="198" endellipsis="true" sepwidth="20" >
+						<HorizontalLayout mouse="false" >
+							<Text text="大小"  textid="IDS_APP_SIZE"  align="left" textcolor="#ff808080" font="3" textpadding="0,9,0,0" />
+							<CheckBox name="sd_listheader_checkbox_size" padding="5,0,0,0" normalimage="file='down_arrow.png' dest='0,15,7,25'" selectedimage="file='up_arrow.png' dest='0,15,7,25'" mouse="false" visible="false" />
+						</HorizontalLayout>	
+					</ListHeaderItem>
+				</ListHeader>
+			</ListEx>
+
+			<HorizontalLayout name="file_sd_empty_dir" visible="false" >
+				<HorizontalLayout />
+				<VerticalLayout >
+					<VerticalLayout />	
+					<HorizontalLayout align="center"  height="62">
+						<HorizontalLayout />
+						<Control  width="64" height="62" bkimage="file='file_manage_dir_empty.png'"/>
+						<HorizontalLayout />
+					</HorizontalLayout>
+					<VerticalLayout  height="10"/>
+					<HorizontalLayout height="25">
+						<HorizontalLayout />
+						<Label text="该文件夹为空" textid="IDS_FILEMANAGE_DIR_EMPTY" autoadaptwidth="true" textcolor="0xff808080" font="2" align="center"  />
+						<HorizontalLayout />
+
+					</HorizontalLayout >	
+					<VerticalLayout />
+				</VerticalLayout>
+				<HorizontalLayout />
+			</HorizontalLayout>
+
+			<HorizontalLayout name="file_sd_search_empty" visible="false" >
+				<HorizontalLayout />
+				<VerticalLayout >
+					<VerticalLayout />	
+					<HorizontalLayout align="center"  height="70">
+						<HorizontalLayout />
+						<Control  width="70" height="70" bkimage="file='filemanage_search_empty.png'"/>
+						<HorizontalLayout />
+					</HorizontalLayout>
+					<VerticalLayout  height="10"/>
+					<HorizontalLayout height="25">
+						<HorizontalLayout />
+						<Label name="file_sd_search_empty_image" text="没有与搜索条件匹配的项" textid="IDS_FILEMANAGE_SEARCH_EMPTY" autoadaptwidth="true" textcolor="0xff808080" font="3" align="center"  />
+						<HorizontalLayout />
+
+					</HorizontalLayout >	
+					<VerticalLayout />
+				</VerticalLayout>
+				<HorizontalLayout />
+			</HorizontalLayout>
+
+			<HorizontalLayout name="file_sd_load_layout" visible="false" bkcolor="0xffffffff"  >
+				<HorizontalLayout />
+				<VerticalLayout  width="72">
+					<VerticalLayout />
+					<ButtonGif name="picture_loading_label" mouse="false" width="72" height="72"  visible="true" gifImage="loading.gif" />
+					<VerticalLayout />
+				</VerticalLayout>
+				<HorizontalLayout />
+			</HorizontalLayout>
+
+			<Control height="1" bkcolor="0xffeaeaea"/>
+
+			<HorizontalLayout height="50" inset="10,0,0,0" bkcolor="#fffcfcfc">
+				<VerticalLayout name="file_sd_layout" height="50" width="300" >
+					<HorizontalLayout height="30" width="300" inset="0,4,0,2" >
+						<Label name="file_sd_title" showhtml="true" align="bottom" />
+					</HorizontalLayout>
+					<VerticalLayout height="4"/>
+					<Progress name="file_sd_progress" height="5" width="200" bkimage="file='file_manage_storebar_bk.png' source='1,1,21,6' corner='1,1,1,1'" foreimage="file='file_manage_storage_bar.png' source='1,1,21,6' corner='1,1,1,1'" bordersize="0" value="50" hor="true"/>
+				</VerticalLayout>
+
+				<HorizontalLayout />
+				
+				
+				<Button name ="file_sd_import_btn"  text="导入" textid="IDS_COMMON_IMPORT" keyboard="false" endellipsis="true" tooltipid="IDS_COMMON_IMPORT" align="center" textpadding="0,28,0,4"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" foreimage="" normalimage="file='contact_import_normal.png' dest='21,8,41,28'" hotimage="file='contact_import_hover.png' dest='21,8,41,28'" pushedimage="file='contact_import_hover.png' dest='21,8,41,28'" disabledimage="file='contact_import_disable.png' dest='21,8,41,28'" />
+				<HorizontalLayout width = "5" />
+
+				<Button name ="file_sd_export_btn"  enabled="false" text="导出" textid="IDS_COMMON_EXPORT" keyboard="false" endellipsis="true" tooltipid="IDS_COMMON_EXPORT" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50"  foreimage="" normalimage="file='contact_export_normal.png' dest='21,8,41,28'" hotimage="file='contact_export_hover.png' dest='21,8,41,28'" pushedimage="file='contact_export_hover.png' dest='21,8,41,28'" disabledimage="file='contact_export_disable.png' dest='21,8,41,28'"  />
+				<HorizontalLayout width = "5" />
+				
+				<Button name ="file_sd_copy_btn"  enabled="false" text="复制" textid="IDS_SMS_COPY" keyboard="false" endellipsis="true" tooltipid="IDS_SMS_COPY" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" foreimage="" normalimage="file='file_copy_normal.png' dest='21,8,41,28'" hotimage="file='file_copy_hover.png' dest='21,8,41,28'" pushedimage="file='file_copy_hover.png' dest='21,8,41,28'" disabledimage="file='file_copy_disable.png' dest='21,8,41,28'" />
+				<HorizontalLayout width = "5" />
+
+				<Button name ="file_sd_paste_btn"  enabled="false" text="粘贴" textid="IDS_COMMON_PASTE" keyboard="false" endellipsis="true" tooltipid="IDS_COMMON_PASTE" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50"  foreimage="" normalimage="file='file_paste_norml.png' dest='21,8,41,28'" hotimage="file='file_paste_hover.png' dest='21,8,41,28'" pushedimage="file='file_paste_hover.png' dest='21,8,41,28'" disabledimage="file='file_paste_disable.png' dest='21,8,41,28'"  />
+				<HorizontalLayout width = "5" />
+				
+				
+			
+				<Button name ="file_sd_new_btn"  text="新建文件夹" textid="IDS_FILEMANAGE_NEW_DIR" keyboard="false"  endellipsis="true" tooltipid="IDS_COMMON_NEW" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" foreimage="" normalimage="file='filemanage_new_normal.png' dest='21,8,41,28'" hotimage="file='filemanage_new_hover.png' dest='21,8,41,28'" pushedimage="file='filemanage_new_hover.png' dest='21,8,41,28'" disabledimage="file='filemanage_new_disable.png' dest='21,8,41,28'" />
+				<HorizontalLayout width = "5" />
+				<Button name ="file_sd_delete_btn"  text="删除" textid="IDS_COMMON_DELETE" keyboard="false" endellipsis="true" tooltipid="IDS_COMMON_DELETE" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" foreimage="" normalimage="file='contact_delete_normal.png' dest='21,8,41,28'" hotimage="file='contact_delete_hover.png' dest='21,8,41,28'" pushedimage="file='contact_delete_hover.png' dest='21,8,41,28'" disabledimage="file='contact_delete_disable.png' dest='21,8,41,28'" />
+				<HorizontalLayout width = "5" />
+				<Button name ="file_sd_fresh_btn"  text="刷新" textid="IDS_COMMON_REFRESH" keyboard="false" endellipsis="true" tooltipid="IDS_COMMON_REFRESH" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" foreimage="" normalimage="file='contact_fresh_normal.png' dest='21,8,41,28'" hotimage="file='contact_fresh_hover.png' dest='21,8,41,28'" pushedimage="file='contact_fresh_hover.png' dest='21,8,41,28'" disabledimage="file='contact_fresh_disable.png' dest='21,8,41,28'" />
+
+				<Control width="30"/>
+			</HorizontalLayout>
+		</VerticalLayout>
+
+		<VerticalLayout name="file_empty_sd" visible="true">
+			<!-- 顶部前进后退-->
+			<HorizontalLayout height="37">
+				<HorizontalLayout width="20"/>
+				<Button name="file_empty_sd_BackBtn" enabled="false"  width="16" tooltip="后退" normalimage="file='appmarket_back.png' dest='0,11,16,27'" hotimage="file='appmarket_back_hover.png' dest='0,11,16,27'" pushimage="file='appmarket_back_hover.png' dest='0,11,16,27'"/>
+				<HorizontalLayout width="20"/>
+				<Button name="file_empty_sd_ForwardBtn" enabled="false" width="16" tooltip="前进" normalimage="file='appmarket_forword.png' dest='0,11,16,27'" hotimage="file='appmarket_forword_hover.png' dest='0,11,16,27'" pushimage="file='appmarket_forword_hover.png' dest='0,11,16,27'"/>
+				<HorizontalLayout width="20"/>
+				<HorizontalLayout name="" height="26" padding="7,6,0,5" inset="0,1,0,1" bkimage="file='edit.png' corner='5,5,5,5'">
+					<Button name="sd_empty_path" text="SD卡" textid="IDS_HOME_SDCARD" font="1" mouse="false"  autoadaptwidth="true" padding="0,0,15,0" textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" />
+				</HorizontalLayout>
+				<HorizontalLayout width="243" height="26" padding="19,6,0,5"  > 
+					<RichEdit caretcolor="#ff007dff" name="sd_empty_search_edit" width="224" rich="false" autohscroll="true" userdata="" wantreturn="false" multiline="false" inset="8,5,31,3" textcolor="#ff000000" font ="1" defaultTextcolor ="#ff808080" bkimage="file='common_btn_press_pure.png'  corner='10,10,10,10'"/>
+					<Button name="sd_empty_search_icon" pos="202,6,216,20"  height="16" float="true"  normalimage="file='filemanage_search_bigger.png' dest='0,0,14,14'" hotimage="file='filemanage_search_bigger_hot.png' dest='0,0,14,14'" pushedimage="file='filemanage_search_bigger_hot.png' dest='0,0,14,14'" />
+					<!-- <Button name="sd_empty_search_clear_btn" pos="202,6,216,20" float="true" visible="false" normalimage="file='contact_close_normal.png' dest='0,0,14,14' "  hotimage="file='contact_close_press.png' dest='0,0,14,14'" pushedimage="file='contact_close_press.png' dest='0,0,14,14'"/> -->
+				</HorizontalLayout>
+			</HorizontalLayout>
+
+
+			<ListEx name="" vscrollstep="30" height="38" bkcolor="0xffffffff" itembkcolor="0xffffffff" childpadding="0"  itemhotbkcolor="0xffedf6ff" itemselectedbkcolor="0xffcce5ff" vscrollbar="true" dragable="false" hscrollbar="true" bkimage="tree_Item_sel_bk.png">
+				<ListHeaderItem height="38" padding="20,0,0,0" width="196" endellipsis="true" dragable="false" >
+					<HorizontalLayout mouse="false" >
+						<Text text="名称" textid="IDS_APP_NAME"  align="left" textcolor="#ff808080" font="3" textpadding="0,9,0,0" />
+						<CheckBox padding="5,0,0,0" normalimage="file='up_arrow.png' dest='0,15,7,25'" mouse="false" visible="true" />
+					</HorizontalLayout>
+				</ListHeaderItem>						
+				<ListHeaderItem height="38" text="类型" textid="IDS_FILEMANAGE_TYPE"  align="left" textcolor="#ff808080" width="198" endellipsis="true"  dragable="false" font="3" />
+				<ListHeaderItem height="38" text="修改日期" textid="IDS_FILEMANAGE_MODIFY_DATE" align="left" textcolor="#ff808080" width="198" endellipsis="true" dragable="false" font="3" />
+				<ListHeaderItem height="38" text="大小" textid="IDS_APP_SIZE" align="left" textcolor="#ff808080" width="198" endellipsis="true" dragable="false" font="3" />
+			</ListEx>
+
+			<HorizontalLayout  >
+				<HorizontalLayout />
+				<VerticalLayout name="file_sd_empty"  >
+					<VerticalLayout />	
+					<HorizontalLayout align="center"  height="70">
+						<HorizontalLayout />
+						<Control  width="52" height="70" bkimage="file='file_sd_empty.png'"/>
+						<HorizontalLayout />
+					</HorizontalLayout>
+					<VerticalLayout  height="10"/>
+					<HorizontalLayout height="25">
+						<HorizontalLayout />
+						<Label text="未发现SD卡" textid="IDS_FILEMANAGE_NO_SD" autoadaptwidth="true" textcolor="0xff808080" font="3" align="center"  />
+						<HorizontalLayout />
+
+					</HorizontalLayout >	
+					<VerticalLayout />
+				</VerticalLayout>
+				<VerticalLayout name="file_sd_empty_search_empty" visible="false"  >
+					<VerticalLayout />	
+					<HorizontalLayout align="center"  height="70">
+						<HorizontalLayout />
+						<Control  width="70" height="70" bkimage="file='filemanage_search_empty.png'"/>
+						<HorizontalLayout />
+					</HorizontalLayout>
+					<VerticalLayout  height="10"/>
+					<HorizontalLayout height="25">
+						<HorizontalLayout />
+						<Label text="没有与搜索条件匹配的项" textid="IDS_FILEMANAGE_SEARCH_EMPTY" autoadaptwidth="true" textcolor="0xff808080" font="3" align="center"  />
+						<HorizontalLayout />
+
+					</HorizontalLayout >	
+					<VerticalLayout />
+				</VerticalLayout>
+				<HorizontalLayout />
+			</HorizontalLayout>
+
+
+			<Control height="1" bkcolor="0xffeaeaea"/>
+
+			<HorizontalLayout height="50" inset="10,0,0,0" bkcolor="#fffcfcfc">
+				<HorizontalLayout />
+				
+				<Button name ="file_empty_sd_import" enabled="false" text="导入" textid="IDS_COMMON_IMPORT" endellipsis="true" tooltipid="IDS_COMMON_IMPORT" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" foreimage="" normalimage="file='contact_import_normal.png' dest='21,8,41,28'" hotimage="file='contact_import_hover.png' dest='21,8,41,28'" pushedimage="file='contact_import_hover.png' dest='21,8,41,28'" disabledimage="file='contact_import_disable.png' dest='21,8,41,28'" />
+				<HorizontalLayout width = "5" />
+
+				<Button name ="file_empty_sd_export" enabled="false" text="导出" textid="IDS_COMMON_EXPORT" endellipsis="true" tooltipid="IDS_COMMON_EXPORT" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50"  foreimage="" normalimage="file='contact_export_normal.png' dest='21,8,41,28'" hotimage="file='contact_export_hover.png' dest='21,8,41,28'" pushedimage="file='contact_export_hover.png' dest='21,8,41,28'" disabledimage="file='contact_export_disable.png' dest='21,8,41,28'"  />
+				<HorizontalLayout width = "5" />
+				
+				<Button name ="file_empty_copy_import" enabled="false" text="复制" textid="IDS_SMS_COPY" endellipsis="true" tooltipid="IDS_SMS_COPY" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" foreimage="" normalimage="file='file_copy_normal.png' dest='21,8,41,28'" hotimage="file='file_copy_hover.png' dest='21,8,41,28'" pushedimage="file='file_copy_hover.png' dest='21,8,41,28'" disabledimage="file='file_copy_disable.png' dest='21,8,41,28'" />
+				<HorizontalLayout width = "5" />
+
+				<Button name ="file_empty_paste_export" enabled="false" text="粘贴" textid="IDS_COMMON_PASTE" endellipsis="true" tooltipid="IDS_COMMON_PASTE" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50"  foreimage="" normalimage="file='file_paste_norml.png' dest='21,8,41,28'" hotimage="file='file_paste_hover.png' dest='21,8,41,28'" pushedimage="file='file_paste_hover.png' dest='21,8,41,28'" disabledimage="file='file_paste_disable.png' dest='21,8,41,28'"  />
+				<HorizontalLayout width = "5" />
+				
+				
+				
+
+				<Button name ="file_empty_sd_new" enabled="false" text="新建文件夹" textid="IDS_FILEMANAGE_NEW_DIR" endellipsis="true" tooltipid="IDS_COMMON_NEW" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" foreimage="" normalimage="file='filemanage_new_normal.png' dest='21,8,41,28'" hotimage="file='filemanage_new_hover.png' dest='21,8,41,28'" pushedimage="file='filemanage_new_hover.png' dest='21,8,41,28'" disabledimage="file='filemanage_new_disable.png' dest='21,8,41,28'" />
+				<HorizontalLayout width = "5" />
+				<Button name ="file_empty_sd_delete" enabled="false" text="删除" textid="IDS_COMMON_DELETE" endellipsis="true" tooltipid="IDS_COMMON_DELETE" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" foreimage="" normalimage="file='contact_delete_normal.png' dest='21,8,41,28'" hotimage="file='contact_delete_hover.png' dest='21,8,41,28'" pushedimage="file='contact_delete_hover.png' dest='21,8,41,28'" disabledimage="file='contact_delete_disable.png' dest='21,8,41,28'" />
+				<HorizontalLayout width = "5" />
+				<Button name ="file_empty_sd_fresh"  enabled="false" text="刷新" textid="IDS_COMMON_REFRESH" endellipsis="true" tooltipid="IDS_COMMON_REFRESH" align="center" textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" foreimage="" normalimage="file='contact_fresh_normal.png' dest='21,8,41,28'" hotimage="file='contact_fresh_hover.png' dest='21,8,41,28'" pushedimage="file='contact_fresh_hover.png' dest='21,8,41,28'" disabledimage="file='contact_fresh_disable.png' dest='21,8,41,28'" />
+
+				<Control width="30"/>
+			</HorizontalLayout>
+
+		</VerticalLayout>
+
+
+	</TabLayout>
+
+</Window>

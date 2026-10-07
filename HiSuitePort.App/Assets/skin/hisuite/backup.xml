@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window size="700,560" sizebox="4,4,6,6" caption="0,0,0,37" mininfo="700,560" maxinfo="700,560" showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33">
+    <Include source="font.xml" />
+    <VerticalLayout bkcolor="#FFFFFFFF" >
+
+        <HorizontalLayout height="36" bkcolor="#0xFFECECEC" >
+
+            <HorizontalLayout width="11" />
+            <Label text="数据备份" textid="IDS_BACKUP_DATABACKUP" width="640" textcolor="#ff000000" font="3" endellipsis="true"/>
+
+
+            <HorizontalLayout width="58" bkcolor="#0xFFECECEC" inset="0,8,0,0">
+                <Button name="backup_minbtn" tooltip = "最小化" tooltipid="IDS_COMMON_MINIMIZE" pos ="0,0,20,20" padding="0,0,0,0"  foreimage="file='rom_min_normal.png' "  hotimage="file='rom_min_hover.png'" pushedimage="file='rom_min_hover.png'" selectedimage="file='rom_min_hover.png'"/>
+                <Button  pos ="0,0,20,20" name="backup_closebtn" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" foreimage="file='rom_close_normal.png' " hotimage="file='rom_close_hover.png'" pushedimage="file='rom_close_hover.png'" selectedimage="file='rom_close_hover.png'"/>
+            </HorizontalLayout>
+
+        </HorizontalLayout>
+
+        <Control height="1" bkcolor="#ffdedede" />
+
+        <!-- 备份项选择 -->
+        <VerticalLayout name="backup_home_layout" height="420" visible="true" inset="0,0,0,0" bkcolor="#FFFFFFFF">
+
+            <HorizontalLayout inset="50,0,10,0" height= "46" bkcolor="#fff7f7f7">
+                <Label name="backup_backtocomputer" text="备份至电脑" textid="IDS_BACKUP_BACKUPTOCOMPUTER" tooltipid="IDS_BACKUP_BACKUPTOCOMPUTER" endellipsis="true" textpadding="0,0,0,0" width="70" textcolor="#ff000000" font="3" />
+                <Control width="8"/>
+                <Edit name="backDirEdit" caretcolor="#ff007DFF" width="390" height="30" bkcolor="#fff7f7f7" nativebkcolor="#fff7f7f7" padding="0,7,0,0" textpadding="10,0,10,0" valign="center"  readonly="true"  text="" userdata="" font ="3" textcolor ="0xff000000" bkimage="file='edit_gray.png' corner='10,10,10,10'"/>
+                <Button  name="backDirOpenBtn" padding="15,15,0,0" height="18" width="18" tooltip = "打开"  tooltipid="IDS_COMMON_OPEN"   normalimage="file='setting_open.png' source='0,0,18,18'" hotimage="file='setting_open_pushed.png' source='0,0,18,18'" pushedimage="file='setting_open_pushed.png' source='0,0,18,18'" />
+                <Button  name="backDirEditBtn" padding="10,15,0,0" height="18" width="18" tooltip = "编辑"  tooltipid="IDS_COMMON_EDITOR"   normalimage="file='setting_modify.png' source='0,0,18,18'" hotimage="file='setting_modify_selected.png' source='0,0,18,18'" pushedimage="file='setting_modify_selected.png' source='0,0,18,18'" />
+                <HorizontalLayout width="30"/>
+
+                <CheckBox name="backup_selectall_cb" padding="0,0,0,0" textpadding="22,15,0,0" width="85" endellipsis="true" text="全选" textid="IDS_COMMON_SELECTALL" tooltipid="IDS_COMMON_SELECTALL" font="1" textcolor="0xff000000" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,15,16,31'" selectedimage="file='mul_check.png' dest='0,15,16,31'"/>
+            </HorizontalLayout>
+
+            <Control height="1" bkcolor="0xffeaeaea"/>
+
+            <VerticalLayout height="304" inset="37,0,25,0"  vscrollbar="true" bkcolor="#FFFFFFFF">
+                <Control height="32"/>
+                <HorizontalLayout height="104">
+
+                    <VerticalLayout width="90" name="contact_module_layout">
+                        <HorizontalLayout >
+                            <Control />
+                            <CheckBox name="contact_module_checkbox" selected="false" width="46" height="46" align="left" normalimage="file='contact_module_normal.png'" selectedimage="file='bakup_module_select.png'" hotimage="file='contact_module_hover.png'" disabledimage="file='contact_module_disable.png'"/>
+                            <Control />
+                        </HorizontalLayout>
+                        <Control height="3"/>
+                        <Label name="contact_module_count" textcolor="#ff999999" disabledtextcolor="#ffc1c1c1" height="16" font="3" text="{f 3}{c #999999}·    {/c}{/f}" align="center" showhtml="true" endellipsis="true"/>
+                        <Control height="2"/>
+                        <HorizontalLayout height="22" >
+                            <Control />
+                            <Button name="contact_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" height="22" font="3" text="联系人" textid="IDS_BACKUP_CONTACTS" align="center" endellipsis="true" tooltip="联系人" tooltipid="IDS_BACKUP_CONTACTS"  />
+                            <Button name="contact_module_arrow" width="15" text=" >" textcolor="#ff808080" disabledtextcolor="#ffc1c1c1" font="3" />
+                            <Control />
+                        </HorizontalLayout>
+                        <!-- <Button name="contact_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" height="22" font="3" showhtml="true" text="联系人" textid="IDS_BACKUP_CONTACTS" align="center" endellipsis="true" tooltip="联系人" tooltipid="IDS_BACKUP_CONTACTS"  /> -->
+                    </VerticalLayout>
+
+                    <VerticalLayout width="90" name="sms_module_layout">
+                        <HorizontalLayout >
+                            <Control />
+                            <CheckBox name="sms_module_checkbox" selected="false" width="46" height="46" align="left" normalimage="file='sms_module_normal.png'" selectedimage="file='bakup_module_select.png'" hotimage="file='sms_module_hover.png'" disabledimage="file='sms_module_disable.png'"/>
+                            <Control />
+                        </HorizontalLayout >
+                        <Control height="3"/>
+                        <Label name="sms_module_count" textcolor="#ff999999" disabledtextcolor="#ffc1c1c1" height="16" font="5" text="·    " align="center" endellipsis="true"/>
+                        <Control height="2"/>
+                        <Label name="sms_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" height="22" font="3" text="信息" textid="IDS_COMMON_SMS" align="center" endellipsis="true" tooltip="信息" tooltipid="IDS_COMMON_SMS"/>
+                    </VerticalLayout>
+
+                    <VerticalLayout width="90"  name="calllog_module_layout">
+                        <HorizontalLayout >
+                            <Control />
+                            <CheckBox name="calllog_module_checkbox" selected="false" width="46" height="46" align="left" normalimage="file='calllog_module_normal.png'" selectedimage="file='bakup_module_select.png'" hotimage="file='calllog_module_hover.png'" disabledimage="file='calllog_module_disable.png'"/>
+                            <Control />
+                        </HorizontalLayout >
+                        <Control height="3"/>
+                        <Label name="calllog_module_count" textcolor="#ff999999" disabledtextcolor="#ffc1c1c1" height="16" font="3" text="·    " align="center" endellipsis="true"/>
+                        <Control height="2"/>
+                        <Label name="calllog_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" height="22" font="3" text="通话记录" textid="IDS_BACKUP_CALLRECORDS" align="center" endellipsis="true" tooltip="通话记录" tooltipid="IDS_BACKUP_CALLRECORDS"/>
+                    </VerticalLayout>
+
+                    <VerticalLayout width="90"  name="memo_module_layout">
+                        <HorizontalLayout >
+                            <Control />
+                            <CheckBox name="memo_module_checkbox" selected="false" width="46" height="46" align="left" normalimage="file='memo_module_normal.png'" selectedimage="file='bakup_module_select.png'" hotimage="file='memo_module_hover.png'" disabledimage="file='memo_module_disable.png'"/>
+                            <Control />
+                        </HorizontalLayout >
+                        <Control height="3"/>
+                        <Label name="memo_module_count" textcolor="#ff999999" disabledtextcolor="#ffc1c1c1" height="16" font="3" text="·    " align="center" endellipsis="true"/>
+                        <Control height="2"/>
+                        <Label name="memo_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" height="22" font="3" text="备忘录" textid="IDS_BACKUP_MEMO" align="center" endellipsis="true" tooltip="备忘录" tooltipid="IDS_BACKUP_MEMO"/>
+                    </VerticalLayout>
+
+                    <VerticalLayout width="90"  name="recordings_module_layout">
+                        <HorizontalLayout >
+                            <Control />
+                            <CheckBox name="recordings_module_checkbox" selected="false" width="46" height="46" align="left" normalimage="file='recorder_module_normal.png'" selectedimage="file='bakup_module_select.png'" hotimage="file='recorder_module_hover.png'" disabledimage="file='recorder_module_disable.png'"/>
+                            <Control />
+                        </HorizontalLayout >
+                        <Control height="3"/>
+                        <Label name="recordings_module_count" textcolor="#ff999999" disabledtextcolor="#ffc1c1c1" height="16" font="3" text="·    " align="center" endellipsis="true"/>
+                        <Control height="2"/>
+                        <Label name="recordings_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" height="22" font="3" text="录音" textid="IDS_HOME_RECORDINGS" align="center" endellipsis="true" tooltip="录音" tooltipid="IDS_HOME_RECORDINGS"/>
+                    </VerticalLayout>
+
+                    <VerticalLayout width="90"  name="calender_module_layout">
+                        <HorizontalLayout >
+                            <Control />
+                            <CheckBox name="calender_module_checkbox" selected="false" width="46" height="46" align="left" normalimage="file='calender_module_normal.png'" selectedimage="file='bakup_module_select.png'" hotimage="file='calender_module_hover.png'" disabledimage="file='calender_module_disable.png'"/>
+                            <Control />
+                        </HorizontalLayout >
+                        <Control height="3"/>
+                        <Label name="calender_module_count" textcolor="#ff999999" disabledtextcolor="#ffc1c1c1" height="16" font="3" text="·    " align="center" endellipsis="true"/>
+                        <Control height="2"/>
+                        <Label name="calender_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" height="22" font="3" text="日程" textid="IDS_BACKUP_SCHEDULE" align="center" endellipsis="true" tooltip="日程" tooltipid="IDS_BACKUP_SCHEDULE"/>
+                    </VerticalLayout>
+
+                    <VerticalLayout width="90" name="picture_module_layout">
+                        <HorizontalLayout >
+                            <Control />
+                            <CheckBox name="picture_module_checkbox" selected="false" width="46" height="46" align="left" normalimage="file='picture_module_normal.png'" selectedimage="file='bakup_module_select.png'" hotimage="file='picture_module_hover.png'" disabledimage="file='picture_module_disable.png'"/>
+                            <Control />
+                        </HorizontalLayout >
+                        <Control height="3"/>
+                        <Label name="picture_module_count" textcolor="#ff999999" disabledtextcolor="#ffc1c1c1" height="16" font="3" text="{f 3}{c #999999}·    {/c}{/f}" align="center" showhtml="true" endellipsis="true"/>
+                        <Control height="3"/>
+                        <HorizontalLayout height="22" >
+                            <Control />
+                            <Button name="picture_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" height="22" font="3" text="图片" textid="IDS_HOME_PICTURE" align="center" endellipsis="true" tooltip="图片" tooltipid="IDS_HOME_PICTURE"  />
+                            <Button name="picture_module_arrow" width="15" text=" >" textcolor="#ff808080" disabledtextcolor="#ffc1c1c1" font="3" />
+                            <Control />
+                        </HorizontalLayout>
+                        <!-- <Button name="picture_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" showhtml="true" height="22" font="3" text="图片" textid="IDS_HOME_PICTURE" align="center" endellipsis="true" tooltip="图片" tooltipid="IDS_HOME_PICTURE"  /> -->
+                    </VerticalLayout>
+
+                </HorizontalLayout>
+
+                <Control height="26" />
+
+                <HorizontalLayout height="104">
+
+                    <VerticalLayout width="90" name="audio_module_layout">
+                        <HorizontalLayout >
+                            <Control />
+                            <CheckBox name="audio_module_checkbox" selected="false" width="46" height="46" align="left" normalimage="file='audio_module_normal.png'" selectedimage="file='bakup_module_select.png'" hotimage="file='audio_module_hover.png'" disabledimage="file='audio_module_disable.png'"/>
+                            <Control />
+                        </HorizontalLayout >
+                        <Control height="3"/>
+                        <Label name="audio_module_count" textcolor="#ff999999" disabledtextcolor="#ffc1c1c1" height="16" font="3" text="{f 3}{c #999999}·    {/c}{/f}" align="center" showhtml="true" endellipsis="true"/>
+                        <Control height="2"/>
+                        <HorizontalLayout height="22" >
+                            <Control />
+                            <Button name="audio_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" height="22" font="3" text="音频" textid="IDS_HOME_AUDIO" align="center" endellipsis="true" tooltip="音频" tooltipid="IDS_HOME_AUDIO"  />
+                            <Button name="audio_module_arrow" width="15" text=" >" textcolor="#ff808080" disabledtextcolor="#ffc1c1c1" font="3" />
+                            <Control />
+                        </HorizontalLayout>
+                        <!-- <Button name="audio_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" showhtml="true" height="22" font="3" text="音频" textid="IDS_HOME_AUDIO" align="center" endellipsis="true" tooltip="音频" tooltipid="IDS_HOME_AUDIO"  /> -->
+                    </VerticalLayout>
+
+                    <VerticalLayout width="90" name="video_module_layout">
+                        <HorizontalLayout >
+                            <Control />
+                            <CheckBox name="video_module_checkbox" selected="false" width="46" height="46" align="left" normalimage="file='video_module_normal.png'" selectedimage="file='bakup_module_select.png'" hotimage="file='video_module_hover.png'" disabledimage="file='video_module_disable.png'"/>
+                            <Control />
+                        </HorizontalLayout >
+                        <Control height="3"/>
+                        <Label name="video_module_count" textcolor="#ff999999" disabledtextcolor="#ffc1c1c1" height="16" font="3" text="{f 3}{c #999999}·    {/c}{/f}" align="center" showhtml="true" endellipsis="true"/>
+                        <Control height="2"/>
+                        <HorizontalLayout height="22" >
+                            <Control />
+                            <Button name="video_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" height="22" font="3" text="视频" textid="IDS_HOME_VIDEO" align="center" endellipsis="true" tooltip="视频" tooltipid="IDS_HOME_VIDEO"  />
+                            <Button name="video_module_arrow" textcolor="#ff808080" disabledtextcolor="#ffc1c1c1" width="15" text=" >" font="3" />
+                            <Control />
+                        </HorizontalLayout>
+                        <!-- <Button name="video_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" showhtml="true" height="22" font="3" text="视频" textid="IDS_HOME_VIDEO" align="center" endellipsis="true" tooltip="视频" tooltipid="IDS_HOME_VIDEO"  /> -->
+                    </VerticalLayout>
+
+                    <VerticalLayout width="90"  name="document_module_layout">
+                        <HorizontalLayout >
+                            <Control />
+                            <CheckBox name="document_module_checkbox" selected="false" width="46" height="46" align="left" normalimage="file='document_module_normal.png'" selectedimage="file='bakup_module_select.png'" hotimage="file='document_module_hover.png'" disabledimage="file='document_module_disable.png'"/>
+                            <Control />
+                        </HorizontalLayout >
+                        <Control height="3"/>
+                        <Label name="document_module_count" textcolor="#ff999999" disabledtextcolor="#ffc1c1c1" height="16" font="3" text="·    " align="center" endellipsis="true"/>
+                        <Control height="2"/>
+                        <Label name="document_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" height="22" font="3" text="文档" textid="IDS_BACKUP_DOCUMENT" align="center" endellipsis="true" tooltip="文档" tooltipid="IDS_BACKUP_DOCUMENT"/>
+                    </VerticalLayout>
+
+                    <VerticalLayout width="90" name="app_module_layout">
+                        <HorizontalLayout >
+                            <Control />
+                            <CheckBox name="app_module_checkbox" selected="false" width="46" height="46" align="left" normalimage="file='app_module_normal.png'" selectedimage="file='bakup_module_select.png'" hotimage="file='app_module_hover.png'" disabledimage="file='app_module_disable.png'"/>
+                            <Control />
+                        </HorizontalLayout >
+                        <Control height="3"/>
+                        <Label name="app_module_count" textcolor="#ff999999" disabledtextcolor="#ffc1c1c1" height="16" font="3" text="{f 3}{c #999999}·    {/c}{/f}" align="center" showhtml="true" endellipsis="true"/>
+                        <Control height="2"/>
+                        <HorizontalLayout height="22" >
+                            <Control />
+                            <Button name="app_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" height="22" font="3" text="应用及数据" textid="IDS_BACKUP_APPLICATIONSANDDATA" align="center" endellipsis="true" tooltip="应用及数据" tooltipid="IDS_BACKUP_APPLICATIONSANDDATA"  />
+                            <Button name="app_module_arrow" width="15" text=" >" textcolor="#ff808080" disabledtextcolor="#ffc1c1c1" font="3" />
+                            <Control />
+                        </HorizontalLayout>
+                        <!-- <Button name="app_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" showhtml="true" height="22" font="3" text="应用及数据" textid="IDS_BACKUP_APPLICATIONSANDDATA" align="center" endellipsis="true" tooltip="应用及数据" tooltipid="IDS_BACKUP_APPLICATIONSANDDATA"  /> -->
+                    </VerticalLayout>
+
+                    <VerticalLayout width="90" name="system_module_layout">
+                        <HorizontalLayout >
+                            <Control />
+                            <CheckBox name="system_module_checkbox" selected="false" width="46" height="46" align="left" normalimage="file='system_module_normal.png'" selectedimage="file='bakup_module_select.png'" hotimage="file='system_module_hover.png'" disabledimage="file='system_module_disable.png'" />
+                            <Control />
+                        </HorizontalLayout >
+                        <Control height="3"/>
+                        <Label name="system_module_count" textcolor="#ff999999" disabledtextcolor="#ffc1c1c1" height="16" font="3" text="{f 3}{c #999999}·    {/c}{/f}" align="center" showhtml="true" endellipsis="true"/>
+                        <Control height="2"/>
+                        <HorizontalLayout height="22" >
+                            <Control />
+                            <Button name="system_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" height="22" font="3" text="系统设置" textid="IDS_HOME_SYSTMES_SETTINGS" align="center" endellipsis="true" tooltip="系统设置" tooltipid="IDS_HOME_SYSTMES_SETTINGS"  />
+                            <Button name="system_module_arrow" width="15" text=" >" textcolor="#ff808080" disabledtextcolor="#ffc1c1c1" font="3" />
+                            <Control />
+                        </HorizontalLayout>
+                        <!-- <Button name="system_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" showhtml="true" height="22" font="3" text="系统设置" textid="IDS_HOME_SYSTMES_SETTINGS" align="center" endellipsis="true" tooltip="系统设置" tooltipid="IDS_HOME_SYSTMES_SETTINGS"  /> -->
+                    </VerticalLayout>
+
+                    <VerticalLayout width="90"  name="keychain_module_layout">
+                        <HorizontalLayout >
+                            <Control />
+                            <CheckBox name="keychain_module_checkbox" selected="false" width="46" height="46" align="left" normalimage="file='keychain_module_normal.png'" selectedimage="file='bakup_module_select.png'" hotimage="file='keychain_module_hover.png'" disabledimage="file='keychain_module_disable.png'"/>
+                            <Control />
+                        </HorizontalLayout >
+                        <Control height="3"/>
+                        <Label name="keychain_module_count" textcolor="#ff999999" disabledtextcolor="#ffc1c1c1" height="16" font="3" text="·    " align="center" endellipsis="true"/>
+                        <Control height="2"/>
+                        <Label name="keychain_module_tip" textcolor="#ff000000" disabledtextcolor="#ffc1c1c1" height="22" font="3" text="钥匙串" textid="IDS_BACKUP_KEYCHAIN" align="center" endellipsis="true" tooltip="钥匙串" tooltipid="IDS_BACKUP_KEYCHAIN"/>
+                    </VerticalLayout>
+                </HorizontalLayout>
+
+            </VerticalLayout>
+
+            <HorizontalLayout height="1" inset="50,0,50,0" >
+                <Control height="1" bkcolor="0xffeaeaea"/>
+            </HorizontalLayout>
+
+            <Control height="8" />
+
+            <Label name="backup_avilable_space" textpadding="50,0,50,0" text="{f 1}{c #808080}合计：{/c}{/f}{f 1}{c #000000}0MB    {/c}{/f}{f 1}{c #808080}可用空间：{/c}{/f}{f 1}{c #000000}4000MB{/c}{/f}" font="1" height="25" showhtml="true"/>
+
+            <Control height="15"/>
+        </VerticalLayout>
+
+        <!-- 应用备份筛选 -->
+        <VerticalLayout name="app_choose_layout" height="452" visible="false" inset="0,0,0,0">
+
+            <HorizontalLayout inset="50,0,23,0" height= "31" bkcolor="#fff7f7f7">
+                <Label textcolor="#ff000000" textpadding="0,6,0,7" font="3" text="应用及数据" autoadaptwidth="true" textid="IDS_BACKUP_APPLICATIONSANDDATA" />
+                <Control width="9" />
+                <Button name="backup_filter_tip" width="20"  normalimage="file='device_Info_btn.png'  dest='0,8,20,28'" hotimage="file='device_Info_btn_hover.png' dest='0,8,20,28'" pushedimage="file='device_Info_btn_hover.png' dest='0,8,20,28'"/>
+                <Control />
+                <CheckBox name="app_selectall_checkbox" text="全选" textid="IDS_COMMON_SELECTALL" tooltipid="IDS_COMMON_SELECTALL" textpadding="22,7,0,8" width="124" endellipsis="true" font="1" textcolor="0xff000000" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,8,16,24'" selectedimage="file='mul_check.png' dest='0,8,16,24'"/>
+                <Control name="app_checkbox_padding" width="105"/>
+                <CheckBox visible="false" name="appdata_selectall_checkbox" text="应用数据" textid="IDS_BACKUP_APPDATA" tooltipid ="IDS_BACKUP_APPDATA" endellipsis="true" textpadding="22,7,0,8" width="105"  font="1" textcolor="0xff000000" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,8,16,24'" selectedimage="file='mul_check.png' dest='0,8,16,24'"/>
+            </HorizontalLayout>
+
+            <Control height="1" bkcolor="0xffeaeaea"/>
+
+            <VerticalLayout height="398" inset="50,0,25,0" >
+                <List name="app_choose_list" height="397" bkcolor="#FFFFFFFF" itemhotbkcolor="#FFFFFFFF" itemselectedbkcolor="#FFFFFFFF" vscrollbar="true" hscrollbar="false" header="hidden" itemalign="left"/>
+                <Control height="1" bkcolor="0xffeaeaea"/>
+            </VerticalLayout>
+
+            <!--<HorizontalLayout inset="50,0,65,0" height="17" >
+				<Button name="backup_filter_tip" textcolor="#FF007DFF" font="4" text="?" height="17" width="20" align="left"/>
+				<Control />
+			</HorizontalLayout>-->
+
+        </VerticalLayout>
+
+        <VerticalLayout name="backup_filter_tip_layout" visible="false" float ="true" pos="128,61,400,93" inset="19,7,19,6" bordersize="1" bordercolor="0xffe4e4e4" bkcolor="0xffffffff">
+
+            <Text text="由于数据兼容问题，部分应用不支持备份。" textid="IDS_BACKUP_SUPORT" height ="22" font ="1"  mouse="false" textcolor="0xff000000"/>
+
+        </VerticalLayout>
+
+        <!-- 联系人账户筛选 -->
+        <VerticalLayout name="account_choose_layout" height="452" visible="false" inset="0,0,0,0">
+
+            <HorizontalLayout inset="50,0,2,0" height= "31" bkcolor="#fff7f7f7">
+                <Label textcolor="#ff000000" textpadding="0,6,0,7" font="3" text="联系人账号" textid="IDS_BACKUP_CONTACTACCOUNT" />
+                <Control />
+                <CheckBox name="account_selectall_checkbox" text="全选" textid="IDS_COMMON_SELECTALL" tooltipid="IDS_COMMON_SELECTALL" textpadding="22,7,0,8" width="92" endellipsis="true" font="1" textcolor="0xff000000" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,8,16,24'" selectedimage="file='mul_check.png' dest='0,8,16,24'"/>
+            </HorizontalLayout>
+
+            <Control height="1" bkcolor="0xffeaeaea"/>
+
+            <VerticalLayout height="398" inset="50,0,25,0" >
+                <List name="account_choose_list" height="397" bordersize="0" itemhotbkcolor="#FFFFFFFF" itemselectedbkcolor="#FFFFFFFF" bkcolor="#FFFFFFFF" vscrollbar="true" hscrollbar="false" headerbkimage="file='.png'" itemalign="left" header="hidden"/>
+                <Control height="1" bkcolor="0xffeaeaea"/>
+            </VerticalLayout>
+
+        </VerticalLayout>
+
+        <!-- 图片筛选 -->
+        <VerticalLayout name="picture_choose_layout" height="452" visible="false" inset="0,0,0,0">
+
+            <HorizontalLayout inset="50,0,4,0" height= "31" bkcolor="#fff7f7f7">
+                <Label textcolor="#ff000000" textpadding="0,6,0,7" font="3" text="图片" textid="IDS_HOME_PICTURE" />
+                <Control />
+                <CheckBox name="picture_selectall_checkbox" text="全选" textid="IDS_COMMON_SELECTALL" tooltipid="IDS_COMMON_SELECTALL" endellipsis="true" textpadding="22,7,0,8" width="90" font="1" textcolor="0xff000000" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,8,16,24'" selectedimage="file='mul_check.png' dest='0,8,16,24'"/>
+            </HorizontalLayout>
+
+            <Control height="1" bkcolor="0xffeaeaea"/>
+
+            <VerticalLayout height="398" inset="50,0,25,0" >
+                <List name="picture_choose_list" height="397" bordersize="0" itemhotbkcolor="#FFFFFFFF" itemselectedbkcolor="#FFFFFFFF" bkcolor="#FFFFFFFF" vscrollbar="true" hscrollbar="false" headerbkimage="file='.png'" itemalign="left" header="hidden"/>
+                <Control height="1" bkcolor="0xffeaeaea"/>
+            </VerticalLayout>
+
+        </VerticalLayout>
+
+        <!-- 视频筛选 -->
+        <VerticalLayout name="video_choose_layout" height="452" visible="false" inset="0,0,0,0">
+
+            <HorizontalLayout inset="50,0,4,0" height= "31" bkcolor="#fff7f7f7">
+                <Label textcolor="#ff000000" textpadding="0,6,0,7" font="3" text="视频" textid="IDS_HOME_VIDEO" />
+                <Control />
+                <CheckBox name="video_selectall_checkbox" text="全选" textid="IDS_COMMON_SELECTALL" tooltipid="IDS_COMMON_SELECTALL" endellipsis="true" textpadding="22,7,0,8" width="90" font="1" textcolor="0xff000000" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,8,16,24'" selectedimage="file='mul_check.png' dest='0,8,16,24'"/>
+            </HorizontalLayout>
+
+            <Control height="1" bkcolor="0xffeaeaea"/>
+
+            <VerticalLayout height="398" inset="50,0,25,0" >
+                <List name="video_choose_list" height="397" bordersize="0" itemhotbkcolor="#FFFFFFFF" itemselectedbkcolor="#FFFFFFFF" bkcolor="#FFFFFFFF" vscrollbar="true" hscrollbar="false" headerbkimage="file='.png'" itemalign="left" header="hidden"/>
+                <Control height="1" bkcolor="0xffeaeaea"/>
+            </VerticalLayout>
+
+        </VerticalLayout>
+
+        <!-- 音频筛选 -->
+        <VerticalLayout name="audio_choose_layout" height="452" visible="false" inset="0,0,0,0">
+
+            <HorizontalLayout inset="50,0,4,0" height= "31" bkcolor="#fff7f7f7">
+                <Label textcolor="#ff000000" textpadding="0,6,0,7" font="3" text="音频" textid="IDS_HOME_AUDIO" />
+                <Control />
+                <CheckBox name="audio_selectall_checkbox" text="全选" textid="IDS_COMMON_SELECTALL" tooltipid="IDS_COMMON_SELECTALL" endellipsis="true" textpadding="22,7,0,8" width="90" font="1" textcolor="0xff000000" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,8,16,24'" selectedimage="file='mul_check.png' dest='0,8,16,24'"/>
+            </HorizontalLayout>
+
+            <Control height="1" bkcolor="0xffeaeaea"/>
+
+            <VerticalLayout height="398" inset="50,0,25,0" >
+                <List name="audio_choose_list" height="397" bordersize="0" itemhotbkcolor="#FFFFFFFF" itemselectedbkcolor="#FFFFFFFF" bkcolor="#FFFFFFFF" vscrollbar="true" hscrollbar="false" headerbkimage="file='.png'" itemalign="left" header="hidden"/>
+                <Control height="1" bkcolor="0xffeaeaea"/>
+            </VerticalLayout>
+
+        </VerticalLayout>
+
+        <!-- 系统数据筛选 -->
+        <VerticalLayout name="system_choose_layout" height="452" visible="false" inset="0,0,0,0">
+
+            <HorizontalLayout inset="50,0,4,0" height= "31" bkcolor="#fff7f7f7">
+                <Label textcolor="#ff000000" textpadding="0,6,0,7" font="3" text="系统数据" textid="IDS_HOME_SYSTMES_SETTINGS" />
+                <Control />
+                <CheckBox name="system_selectall_checkbox" text="全选" textid="IDS_COMMON_SELECTALL" tooltipid="IDS_COMMON_SELECTALL" endellipsis="true" textpadding="22,7,0,8" width="98" font="1" textcolor="0xff000000" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,8,16,24'" selectedimage="file='mul_check.png' dest='0,8,16,24'"/>
+            </HorizontalLayout>
+
+            <Control height="1" bkcolor="0xffeaeaea"/>
+
+            <VerticalLayout height="398" inset="50,0,25,0" >
+                <List name="system_choose_list" height="397" bordersize="0" itemhotbkcolor="#FFFFFFFF" itemselectedbkcolor="#FFFFFFFF" bkcolor="#FFFFFFFF" vscrollbar="true" hscrollbar="false" headerbkimage="file='.png'" itemalign="left" header="hidden"/>
+                <Control height="1" bkcolor="0xffeaeaea"/>
+            </VerticalLayout>
+
+        </VerticalLayout>
+
+
+
+        <!-- 备份过程及结果 -->
+        <VerticalLayout name="backup_progress_layout" height="434" visible="false" inset="0,0,0,0">
+
+            <VerticalLayout name="backup_progress_top_layout" height="159" bkcolor="#fff7f7f7" >
+                <Control />
+                <VerticalLayout height="88" name="backup_process_layout" visible="true">
+                    <!-- 备份过程进度展示 -->
+                    <HorizontalLayout height="24">
+                        <Control width="110"/>
+                        <Label name="backup_module_name" text="正在备份:" align="left" font="3" textcolor="#ff000000" width="480" endellipsis="true"/>
+                        <Control width="110"/>
+                    </HorizontalLayout>
+
+                    <Control height="2" />
+
+                    <HorizontalLayout height="30">
+                        <Control width="110"/>
+                        <Label name="backup_progress_speed" textcolor="#ff007DFF" text="速率:0.0M/S" font="3" autoadaptwidth="true" align="left"/>
+                        <Control />
+                        <Label name="backup_progress_percent" textcolor="#ff007DFF" text="0%" font="13" autoadaptwidth="true" align="right"/>
+                        <Control width="110"/>
+                    </HorizontalLayout>
+
+                    <Control height="5" />
+
+                    <HorizontalLayout height="6">
+                        <Control />
+                        <Progress name="backup_progressbar" visible="true" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='3,3,3,3'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='3,3,3,3'" height="6" width="480" min="0" max="100" value="0" />
+                        <Control />
+                    </HorizontalLayout>
+
+                    <Control height="1" />
+
+                    <HorizontalLayout height="24">
+                        <Control />
+                        <Text name="backup_tip_label" width="500" text="正在备份，请勿熄灭移动设备屏幕或断开连接..." align="center" textid="IDS_BACKUP_BACKINGUP_TIP" font="3" textcolor="#ff000000"  />
+                        <Control />
+                    </HorizontalLayout>
+
+                </VerticalLayout>
+
+                <!-- 备份结果展示 -->
+                <VerticalLayout height="139" name="backup_result_layout" visible="false">
+                    <Control />
+                    <HorizontalLayout height="52">
+                        <Control />
+                        <Label  name="backup_done_icon" bkimage="file='rom_send_finish.png'" height="52" width="52"/>
+                        <Control />
+                    </HorizontalLayout>
+                    <Control height="4"/>
+                    <VerticalLayout name="backup_resulttip_verticallayout" height="35">
+                        <Control />
+                        <Text name="backup_resulttip_label" text="已完成" align="center" textid="IDS_COMMON_COMPLETED" font="5" textcolor="#ff000000"/>
+                        <Control />
+                    </VerticalLayout>
+                    <Control height="4"/>
+                    <VerticalLayout name="backup_end_tip_layout" height="42" padding="55,0,55,0" visible="false">
+                        <Text name="backup_end_wechat_tip" font="3" text="说明：受微信、QQ功能限制，使用华为手机助手备份微信、QQ数据时，可能出现数据丢失且无法找回或无法恢复等情况。为确保数据安全，建议您使用微信、QQ官方工具备份数据。" textid="IDS_BACKUP_USE_OFFICIAL_TOOLS_TIP" textcolor="#ffe84026"/>
+                    </VerticalLayout>
+                    <Control />
+                </VerticalLayout>
+
+                <Control />
+                <Control height="1" bkcolor="0xffeaeaea"/>
+            </VerticalLayout>
+
+            <VerticalLayout height="275" inset="50,0,25,0">
+                <List name="backup_state_list" height="278" bkcolor="#FFFFFFFF" itemhotbkcolor="#FFFFFFFF" itemselectedbkcolor="#FFFFFFFF" vscrollbar="true" hscrollbar="false" header="hidden" itemalign="left"/>
+                <Control height="1" bkcolor="0xffeaeaea"/>
+            </VerticalLayout>
+        </VerticalLayout>
+        <VerticalLayout />
+        <!-- 按钮区域 -->
+        <HorizontalLayout height="32" inset="50,0,50,0">
+            <Control />
+            <Button name="CancelBtn" width="135" height="32" visible="false" text="取消"  textid="IDS_COMMON_CANCEL" textcolor="#ff000000" font="23" hottextcolor="#ff2e94ff" pushedtextcolor="#ff0070e5" disabledtextcolor="#ff999999" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'" />
+            <Control name="BtnSpace" width="25" visible="false"/>
+            <Button name="OKBtn"  width="135" height="32" text="开始备份" textid="IDS_BACKUP_STARTBACKUP" endellipsis="true" tooltipid="IDS_BACKUP_STARTBACKUP" textcolor="#ff000000" hottextcolor="#ff2e94ff" pushedtextcolor="#ff0070e5" disabledtextcolor="#ff999999" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+            <Control />
+            <Button  name="backup_cannot_backup_btn" visible="false" pos="570,7,655,24" align="right" float="true" textcolor="#FF007DFF" hottextcolor="#ff2e94ff" pushedtextcolor="#ff0070e5"  font="1" text="无法获取数据?" textid="IDS_CANNOT_GETDATA" tooltipid="IDS_CANNOT_GETDATA" endellipsis="true"/>
+        </HorizontalLayout>
+
+        <Control height="30" />
+
+    </VerticalLayout>
+</Window>

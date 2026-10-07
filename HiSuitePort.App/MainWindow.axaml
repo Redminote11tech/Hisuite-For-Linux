@@ -1,0 +1,11 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="HiSuitePort.App.MainWindow"
+        Title="Hisuite-For-Linux" Width="1000" Height="700"
+        MinWidth="1000" MinHeight="700"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="PreferSystemChrome"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        Background="White">
+  <ContentControl x:Name="RootHost" />
+</Window>

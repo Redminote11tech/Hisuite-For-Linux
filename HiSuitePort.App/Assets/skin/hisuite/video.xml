@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Window >
+	<!--Include source="font.xml" /-->
+	<VerticalLayout vscrollbar="true"  >
+		<HorizontalLayout height="14" bkcolor="0xffFCFCFC" />
+		<HorizontalLayout height="32" bkcolor="0xffFCFCFC" >
+			<HorizontalLayout name="video_other_tab_back_layout" height="32" width="35" visible="false" >
+				<HorizontalLayout width="15"/>
+				<VerticalLayout>
+					<VerticalLayout height="6" />
+					<Button name ="video_other_tab_back_button" width="20" height="20"   normalimage="file='Picture/picture_back_normal.png'" pushedimage="file='Picture/picture_back_pressed.png'" hotimage="file='Picture/picture_back_pressed.png'"/>
+					<VerticalLayout height="6" />
+				</VerticalLayout>
+			</HorizontalLayout>
+
+			<HorizontalLayout name="video_other_tab_back_padding" height="32" width="35" visible="true" />
+
+			<HorizontalLayout />
+			<HorizontalLayout  name="video_tab_layout" align="center" height="32" width="311" >
+				<Option name="camera_video_tab" enabled="true" selected="true" visible="true" width="151" height="28" padding="2,2,2,2" text="相机视频" textid="IDS_VIDEO_CAMERAVIDEO" hottextcolor="#FF2e94ff" selectedtextcolor="#FF000000" textcolor="#ff808080" font="23"    pushedimage="" selectedimage="file='common_btn_blue_normal.png' src='10,15,36,17' dest='5,26,146,28' "  group="video_list_tab" />
+
+				<Option name="other_video_tab" enabled="true" visible="true" width="151" height="28" padding="2,2,2,2" text="其他视频" textid="IDS_VIDEO_OTHERVIDEO" hottextcolor="#FF2e94ff" selectedtextcolor="#FF000000" textcolor="#ff808080" font="23"   pushedimage="selected.png" selectedimage="file='common_btn_blue_normal.png' src='10,15,36,17' dest='5,26,146,28' " group="video_list_tab"/>
+			</HorizontalLayout>
+			<HorizontalLayout width="10" />
+			<VerticalLayout name="video_usb_mode_info_layout" visible="false" height="32" width="16" >
+				<VerticalLayout height="8" />
+				<Button  name="video_usb_mode_info_Btn" width="16" height="16" normalimage="file='Picture/Usb_Info_btn.png'" hotimage="file='Picture/Usb_info_btn_hover.png'" pushedimage="file='Picture/Usb_info_btn_hover.png'"/>
+				<VerticalLayout height="8" />
+			</VerticalLayout>
+			<HorizontalLayout />
+			<VerticalLayout name="video_AllGroupShrink_layout"  visible="true" height="32" width="18" >
+				<VerticalLayout height="7" />
+				<CheckBox name = "video_checkbox_all_Shrink" enabled="false" valign="center"  width = "18" height="18" normalimage="file='Picture\shinkallupnormal.png'" hotimage="file='Picture\shinkalluphot.png'" disabledimage="file='Picture\shinkallupdisable.png'"   selectedimage="file='Picture\shinkalldownnormal.png'" selectedhotimage="file='Picture/shinkalldownhot.png'"  visible="true" />
+				<VerticalLayout height="7" />
+			</VerticalLayout>
+			
+			<VerticalLayout name="video_AllGroupShrink_layout_padding" visible="false" height="32" width="18" />
+			
+			<HorizontalLayout width="30" />
+		</HorizontalLayout>
+		<HorizontalLayout height="14" bkcolor="0xffFCFCFC" />
+		<HorizontalLayout  height="1" bkcolor="0xffeaeaea" />
+		<VerticalLayout name="videolistLayout" visible="true" bkcolor="0xffffffff" >
+
+			<HorizontalLayout name="videothumbnaillistlayout" visible="true" >
+				<HorizontalLayout width="15"/>
+				<VideoList name="camera_videos" vscrollstep="50" vscrollbar="true" hscrollbar="false" minwidth="200" minheight="200" float="false" childpadding="10" itemsize="118,118"/>
+				<HorizontalLayout width="6" />
+			</HorizontalLayout>
+		</VerticalLayout>
+
+		<VerticalLayout name="other_video_dir_listLayout" visible="false" bkcolor="0xffffffff" >
+			<VideoOtherList name="other_video_dir_list" vscrollstep="50" visible="true" vscrollbar="true" hscrollbar="false" minwidth="200" minheight="200" inset="15,15,6,6" float="false" childpadding="10" itemsize="118,118"/>
+		</VerticalLayout>
+
+		<HorizontalLayout visible="false" pos="0,0,819,550" minwidth="819"  minheight="475"  name = "AddVideoMongolialayer" bkcolor="0x00000000" float="true">
+			<HorizontalLayout />
+			<VerticalLayout  width="120">
+				<VerticalLayout />
+				<ButtonGif name="Mongolialayer_loading_label" mouse="false" width="120" height="120"  visible="true" gifImage="addpicture.gif" />
+				<VerticalLayout />
+			</VerticalLayout>
+			<HorizontalLayout />
+		</HorizontalLayout>
+
+		<HorizontalLayout name="videoloadlayout" visible="false" bkcolor="0xffffffff" >
+			<HorizontalLayout />
+			<VerticalLayout  width="72">
+				<VerticalLayout />
+				<ButtonGif name="video_loading_label" mouse="false" width="72" height="72"  visible="true"  gifImage="loading.gif" />
+				<VerticalLayout />
+			</VerticalLayout>
+			<HorizontalLayout />
+		</HorizontalLayout>
+
+		<HorizontalLayout name="videonovideolayout" visible="false" bkcolor="0xffffffff" >
+			<HorizontalLayout />
+			<VerticalLayout  >
+				<VerticalLayout />
+				<HorizontalLayout align="center"  height="70">
+					<HorizontalLayout />
+					<Control  name="video_novideo"  height="70" width="70"  bkimage="Picture\novideos.png"/>
+					<HorizontalLayout />
+				</HorizontalLayout>
+
+				<VerticalLayout  height="10"/>
+				<HorizontalLayout height="25">
+					<HorizontalLayout />
+					<Label name="video_text_novideo" text="没有视频" autoadaptwidth="true" textid="IDS_VIDEO_NOVIDEO" align="center" height="23" width="70" textcolor="#00808080" font="3" />
+					<HorizontalLayout />
+				</HorizontalLayout >
+				<VerticalLayout />
+			</VerticalLayout>
+			<HorizontalLayout />
+		</HorizontalLayout>
+
+		<HorizontalLayout  height="1" bkcolor="0xffeaeaea" />
+
+
+		<HorizontalLayout height="50" inset="10,0,1,0" bkcolor="0xffFCFCFC">
+			<!--CheckBox name="video_selectall_cb" enabled="false" textpadding="22,17,8,17" width="57" text="全选" textid="IDS_COMMON_SELECTALL" textcolor="0xff000000" font="1" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,17,16,33'" selectedimage="file='mul_check.png' dest='0,17,16,33'"/>
+			<Control bordersize="1" width="1" padding="0,17,0,17" bordercolor="0xffaeaeae"/>
+			<VerticalLayout width ="150" inset="8,0,0,0">
+				<VerticalLayout height="13" />
+				<Label  name="video_selectcount" text="{f 1}{c #7f7f7f}已选中{/c}{/f}{f 5}{c #007DFF} 0 {/c}{/f}{f 1}{c #7f7f7f}个视频{/c}{/f}" align="left"  valign="center" width="130" height="20"  showhtml="true"/>
+				<VerticalLayout height="17" />
+			</VerticalLayout -->
+
+			<HorizontalLayout width="320">
+				<!--CheckBox name="video_selectall_cb" enabled="false" bkcolor="0xff007DFF" textpadding="22,17,8,17"  autoadaptwidth="true" text="全选" textid="IDS_COMMON_SELECTALL" textcolor="0xff000000" font="1" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,17,16,33'" selectedimage="file='mul_check.png' dest='0,17,16,33'"/-->
+				<CheckBox name="video_selectall_cb" width="22" enabled="false" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,17,16,33'" selectedimage="file='mul_check.png' dest='0,17,16,33'"/>
+				<Label text="全选" textid="IDS_COMMON_SELECTALL" textpadding="0,17,0,17" textcolor="#ff000000" font="1"  autoadaptwidth="true"/>
+				<Control width="8" />
+				<Control bordersize="1" width="1" padding="0,17,0,17" bordercolor="0xffaeaeae"/>
+				<Control width="8" />
+				<VerticalLayout width ="200" inset="0,0,0,0">
+					<VerticalLayout height="11" />
+					<Label name="video_selectcount" text="{f 1}{c #7f7f7f}已选中{/c}{/f}{f 5}{c #007DFF} 0 {/c}{/f}{f 1}{c #7f7f7f}张图片{/c}{/f}" textid="IDS_CONTACT_SELECTEDCONTACTS" font="5" padding="0,0,0,0" width="200" height="25" showhtml="true"/>
+					<VerticalLayout height="14" />
+				</VerticalLayout>
+				<HorizontalLayout />
+			</HorizontalLayout>
+
+
+			<HorizontalLayout />
+			<Button name ="add_video"  text="导入" textid="IDS_COMMON_IMPORT" endellipsis="true" tooltipid="IDS_COMMON_IMPORT" align="center"  textpadding="0,27,0,5"  textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1"  width="65" height="50" group="quickbar" foreimage="" normalimage="file='contact_import_normal.png' dest='21,8,41,28'" hotimage="file='contact_import_hover.png' dest='21,8,41,28'" pushedimage="file='contact_import_hover.png' dest='21,8,41,28'" disabledimage="file='contact_import_disable.png' dest='21,8,41,28'" />
+			<HorizontalLayout width = "5" />
+			<Button name ="export_video"  text="导出" textid="IDS_COMMON_EXPORT" endellipsis="true" tooltipid="IDS_COMMON_EXPORT" align="center" enabled="false" textpadding="0,27,0,5" textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" group="quickbar" foreimage="" normalimage="file='contact_export_normal.png' dest='21,8,41,28'" hotimage="file='contact_export_hover.png' dest='21,8,41,28'" pushedimage="file='contact_export_hover.png' dest='21,8,41,28'" disabledimage="file='contact_export_disable.png' dest='21,8,41,28'" />
+			<HorizontalLayout width = "5" />
+			<Button name ="delete_video"  text="删除" textid="IDS_COMMON_DELETE" endellipsis="true" tooltipid="IDS_COMMON_DELETE" align="center" enabled="false" textpadding="0,27,0,5" textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" group="quickbar" foreimage="" normalimage="file='contact_delete_normal.png' dest='21,8,41,28'" hotimage="file='contact_delete_hover.png' dest='21,8,41,28'" pushedimage="file='contact_delete_hover.png' dest='21,8,41,28'" disabledimage="file='contact_delete_disable.png' dest='21,8,41,28'" />
+			<HorizontalLayout width = "5" />
+			<Button name ="refresh_video"  text="刷新" textid="IDS_COMMON_REFRESH" endellipsis="true" tooltipid="IDS_COMMON_REFRESH" align="center" textpadding="0,27,0,5" textcolor="0xff000000" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="1" width="65" height="50" group="quickbar" foreimage="" normalimage="file='contact_fresh_normal.png' dest='21,8,41,28'" hotimage="file='contact_fresh_hover.png' dest='21,8,41,28'" pushedimage="file='contact_fresh_hover.png' dest='21,8,41,28'" disabledimage="file='contact_fresh_disable.png' dest='21,8,41,28'" />
+			<HorizontalLayout width="29"/>
+		</HorizontalLayout>
+
+
+		<!--HorizontalLayout  name="video_bottom_group_btn"  height="50" bkcolor="0xffeFeFeF">
+
+      <HorizontalLayout width ="77" >
+        <HorizontalLayout />
+        <CheckBox name="video_selectall_cb"  float="true" pos="20,17,0,0" selected="false" width="16" height="16" align="left" normalimage="file='mul_uncheck.png'" selectedimage="file='mul_check.png'"/>
+        <Button name="video_selectall_btn"  float="true" pos="42,15,0,0" width="30" height="50"   textcolor="0xff7c7c7c" text="全选" textpadding="0,0,0,0"   align="left" font="2"  hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF"  endellipsis="true"/>
+        <HorizontalLayout />
+      </HorizontalLayout>
+
+      <Control  bordersize="1" width="1" padding="0,13,0,13" bordercolor="0xffaeaeae"/>
+	
+
+      <HorizontalLayout width ="130" inset="0,0,0,0">
+        <HorizontalLayout />
+        <Label  name="video_selectcount" text="{f 3}{c #7f7f7f}已选中{/c}{/f}{f 4}{c #000000}0{/c}{/f}{f 3}{c #7f7f7f}个视频{/c}{/f}" float="true" pos="5,15,0,0" width="130" height="20"  showhtml="true"/>
+        <HorizontalLayout />
+      </HorizontalLayout>
+
+      <HorizontalLayout />
+		<HorizontalLayout width ="271" height="50" inset="0,0,0,0">
+			<Button name ="add_video"  text="导入" align="center" textpadding="0,28,0,9"  textcolor="0xff7c7c7c" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="2" pos="0,0,64,50" group="quickbar" foreimage="" normalimage="file='contact_import_normal.png' dest='25,8,39,23'" hotimage="file='contact_import_hover.png' dest='25,8,39,23'" pushedimage="file='contact_import_hover.png' dest='25,8,39,23'" disabledimage="file='contact_import_normal.png' dest='25,8,39,23'" />
+			<Button name ="export_video"  text="导出" align="center" textpadding="0,28,0,9" textcolor="0xff7c7c7c" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="2" pos="69,0,133,50" group="quickbar" foreimage="" normalimage="file='contact_export_normal.png' dest='25,8,39,23'" hotimage="file='contact_export_hover.png' dest='25,8,39,23'" pushedimage="file='contact_export_hover.png' dest='25,8,39,23'" disabledimage="file='contact_export_normal.png' dest='25,8,39,23'" />
+			<Button name ="delete_video"  text="删除" align="center" textpadding="0,28,0,9" textcolor="0xff7c7c7c" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="2" pos="138,0,202,50" group="quickbar" foreimage="" normalimage="file='contact_delete_normal.png' dest='25,8,39,23'" hotimage="file='contact_delete_hover.png' dest='25,8,39,23'" pushedimage="file='contact_delete_hover.png' dest='25,8,39,23'" disabledimage="file='contact_delete_normal.png' dest='25,8,39,23'" />
+			<Button name ="refresh_video"  text="刷新" align="center" textpadding="0,28,0,9" textcolor="0xff7c7c7c" hottextcolor="0xff007DFF" pushedtextcolor="0xff007DFF" font="2" pos="207,0,271,50" group="quickbar" foreimage="" normalimage="file='contact_fresh_normal.png' dest='25,8,39,23'" hotimage="file='contact_fresh_hover.png' dest='25,8,39,23'" pushedimage="file='contact_fresh_hover.png' dest='25,8,39,23'" disabledimage="file='contact_fresh_normal.png' dest='25,8,39,23'" />
+		</HorizontalLayout>
+	<HorizontalLayout width="30"/>
+	</HorizontalLayout-->
+
+
+	</VerticalLayout>
+</Window>

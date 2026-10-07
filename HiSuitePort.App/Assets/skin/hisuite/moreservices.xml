@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window>
+  <Include source="font.xml" />
+  <HorizontalLayout name="more_service_hlayout" >
+    <!--<HorizontalLayout  name="more_service_hlayout_one" height ="102"  childpadding="30">
+       <Button width="96"  name="cloude_service_btn" visible="false" text="华为云服务"  font="3"  textcolor="#ff333333"  textpadding="0,82,0,0"  bkimage="file='com.huawei.android.ds.png' source='0,0,72,72' dest='12,0,84,72' "/>
+       <Button width="96"  name="market_btn"  visible="false" text="华为商城"  font="3" textcolor="#ff333333" textpadding="0,82,0,0"  bkimage="file='com.vmall.client.png' source='0,0,72,72' dest='12,0,84,72' "/>
+       <Button width="96"  name="fans_club_btn"   visible="false" text="花粉俱乐部"   font="3" textcolor="#ff333333"  textpadding="0,82,0,0"  bkimage="file='com.huawei.fans.png' source='0,0,72,72' dest='12,0,84,72' "/>
+       <Container name ="cloude_service_btn_hot" visible="false"  valign="top" float="true"  mouse="false"   bkimage="file='more_service_hot.png' corner='6,6,6,6'"  source="0,0,35,18" pos="58,0,93,19"/>
+       <Container name ="market_btn_hot" visible="false"  valign="top" float="true"  mouse="false"   bkimage="file='more_service_hot.png' corner='6,6,6,6'"  source="0,0,35,18" pos="185,0,220,19"/>
+       <Container name ="fans_club_btn_hot" visible="false"  valign="top" float="true"  mouse="false"   bkimage="file='more_service_hot.png' corner='6,6,6,6'"  source="0,0,35,18" pos="312,0,347,19"/> 
+    </HorizontalLayout> -->
+	<LBList name="more_service_lblist" vscrollbar="true" hscrollbar="false" inset="80,50,10,50" />
+  </HorizontalLayout>
+</Window>

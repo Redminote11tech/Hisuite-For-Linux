@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window size="663,456" sizebox="4,4,6,6" caption="0,0,0,37" mininfo="663,456" maxinfo="663,456" showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33">
+    <Include source="font.xml" />
+    <VerticalLayout bkcolor="#FFFFFFFF" bordersize="1" bordercolor="#FFbebebe" inset="1,1,1,1">
+        <HorizontalLayout height="36" bkcolor="#0xFFECECEC" >
+            <HorizontalLayout>
+                <Text name="repair_caption" text="系统修复" textid="IDS_HOME_SYSTEMREPAIR" pos="11, 7, 420, 34" float="true" textcolor="#ff808080" font="3" />
+            </HorizontalLayout>
+            <HorizontalLayout width="58" bkcolor="#0xFFECECEC" inset="0,8,10,0">
+                    <Button  pos ="0,0,20,20" name="minbtn" tooltip = "最小化" tooltipid="IDS_COMMON_MINIMIZE" foreimage="file='rom_min_normal.png' "  hotimage="file='rom_min_hover.png'" pushedimage="file='rom_min_hover.png'" selectedimage="file='rom_min_hover.png'"/>
+                    <Control width="8" />
+                    <Button  pos ="0,0,20,20" name="closebtn" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" foreimage="file='rom_close_normal.png' " hotimage="file='rom_close_hover.png'" pushedimage="file='rom_close_hover.png'" selectedimage="file='rom_close_hover.png'"/>
+            </HorizontalLayout>
+        </HorizontalLayout>
+        <Container height="1" bkcolor="#FFD7D7D7" />
+        <VerticalLayout >
+            <HorizontalLayout name="rom_progress_layout" visible="false" bkcolor="#FFFFFFFF" height="354" >
+                <VerticalLayout>
+                    <VerticalLayout visible="true" height="350" inset="0,0,0,0">
+                        <VerticalLayout height="266" name="PreviousProgressLayout" visible="true">
+                            <HorizontalLayout height="122"/>
+                            <HorizontalLayout width="660" height="20" >
+                                <HorizontalLayout width="98"/>
+                                <Label name="rom_progress_download_label" text="" textcolor="#FF007DFF" align="center"  font="13"/>
+                                <Label name="rom_progress_unzip_label"    text="" textcolor="#FF007DFF" align="center"   font="13"/>
+                                <Label name="rom_progress_recovery_label"  text="" textcolor="#FF007DFF" align="center"  font="13"/>
+                                <Label name="rom_progress_install_label"  text="" textcolor="#FF007DFF" align="center"  font="13"/>
+                                <HorizontalLayout width="98"/>
+                            </HorizontalLayout>
+                            <HorizontalLayout width="660" height="16">
+                                <HorizontalLayout width="90"/>
+                                <Control  name="rom_progress_download_stage" height="16" width="16" bkimage="rom_progress_stage_normal.png" />
+                                <Progress padding="0,5,0,5" name="rom_progress_download" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='3,3,3,3'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='3,3,3,3'" height="6"  min="0" max="100" value="0" />
+                                <Control name="rom_progress_upzip_stage" height="16" width="16" bkimage="rom_progress_stage_normal.png" />
+                                <Progress padding="0,5,0,5" name="rom_progress_unzip" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='3,3,3,3'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='3,3,3,3'" height="6"  min="0" max="100" value="0" />
+                                <Control name="rom_progress_recovery_stage" height="16" width="16"  bkimage="rom_progress_stage_normal.png" />
+                                <Progress padding="0,5,0,5" name="rom_progress_recovery" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='3,3,3,3'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='3,3,3,3'" height="6"  min="0" max="100" value="0" />
+                                <Control name="rom_progress_install_stage" height="16" width="16"  bkimage="rom_progress_stage_normal.png" />
+                                <Progress padding="0,5,0,5" name="rom_progress_install" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='3,3,3,3'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='3,3,3,3'" height="6"  min="0" max="100" value="0" />
+                                <Control name="rom_progress_finish_stage" height="16" width="16"  bkimage="rom_progress_stage_normal.png" />
+                                <HorizontalLayout width="90"/>
+                            </HorizontalLayout >
+                            <Control height="3" />
+                            <HorizontalLayout width="660" height="26" >
+                                <HorizontalLayout width="40"/>
+                                <Label name="rom_download_label"  text="下载修复包" endellipsis="true" textid="IDS_REPAIR_DOWNLOADPACK" tooltipid="IDS_REPAIR_DOWNLOADPACK" textcolor="#ff808080" align="center"  font="3"/>
+                                <Label name="rom_unzip_label"     text="解压修复包" endellipsis="true" textid="IDS_REPAIR_UNZIPPACK" tooltipid="IDS_REPAIR_UNZIPPACK" textcolor="#ff808080" align="center"   font="3"/>
+                                <Label name="rom_recovery_label"  text="刷入Recovery" endellipsis="true" textid="IDS_REPAIR_BRUSHINTOTHERECOVERY" tooltipid="IDS_REPAIR_BRUSHINTOTHERECOVERY" textcolor="#ff808080"  align="center"  font="3"/>
+                                <Label name="rom_install_label"   text="刷入系统" endellipsis="true" textid="IDS_REPAIR_BRUSHINTOTHESYSTEM" tooltipid="IDS_REPAIR_BRUSHINTOTHESYSTEM" textcolor="#ff808080"  align="center"  font="3"/>
+                                <Label name="rom_finish_label"    text="修复完成" endellipsis="true" textid="IDS_REPAIR_REPAIRISCOMPLETE" tooltipid="IDS_REPAIR_REPAIRISCOMPLETE" textcolor="#ff808080" align="center"  font="3"/>
+                                <HorizontalLayout width="40"/>
+                            </HorizontalLayout>
+                            <HorizontalLayout />
+                        </VerticalLayout>
+
+                        <VerticalLayout height="266" name="EMUI11ProgressLayout" visible="false">
+                            <HorizontalLayout height="122"/>
+                            <HorizontalLayout width="660" height="20" >
+                                <HorizontalLayout width="111"/>
+                                <Label name="rom_progress_download_label_emui11" text="" textcolor="#FF007DFF" align="center"  font="13"/>
+                                <Label name="rom_progress_install_label_emui11"  text="" textcolor="#FF007DFF" align="center"  font="13"/>
+                                <HorizontalLayout width="108"/>
+                            </HorizontalLayout>
+                            <HorizontalLayout width="660" height="16">
+                                <HorizontalLayout width="103"/>
+                                <Control  name="rom_progress_download_stage_emui11" height="16" width="16" bkimage="rom_progress_stage_normal.png" />
+                                <Progress padding="0,5,0,5" name="rom_progress_download_emui11" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='3,3,3,3'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='3,3,3,3'" height="6"  min="0" max="100" value="0" />
+                                <Control name="rom_progress_install_stage_emui11" height="16" width="16"  bkimage="rom_progress_stage_normal.png" />
+                                <Progress padding="0,5,0,5" name="rom_progress_install_emui11" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='3,3,3,3'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='3,3,3,3'" height="6"  min="0" max="100" value="0" />
+                                <Control name="rom_progress_finish_stage_emui11" height="16" width="16"  bkimage="rom_progress_stage_normal.png" />
+                                <HorizontalLayout width="100"/>
+                            </HorizontalLayout >
+                            <Control height="3" />
+                            <HorizontalLayout width="660" height="26" >
+                                <Label name="rom_download_label_emui11"  text="下载修复包" endellipsis="true" textid="IDS_REPAIR_DOWNLOADPACK" tooltipid="IDS_REPAIR_DOWNLOADPACK" textcolor="#ff808080" align="center"  font="3"/>
+                                <Label name="rom_install_label_emui11"   text="刷入系统" endellipsis="true" textid="IDS_REPAIR_BRUSHINTOTHESYSTEM" tooltipid="IDS_REPAIR_BRUSHINTOTHESYSTEM" textcolor="#ff808080"  align="center"  font="3"/>
+                                <Label name="rom_finish_label_emui11"    text="修复完成" endellipsis="true" textid="IDS_REPAIR_REPAIRISCOMPLETE" tooltipid="IDS_REPAIR_REPAIRISCOMPLETE" textcolor="#ff808080" align="center"  font="3"/>
+                            </HorizontalLayout>
+                            <HorizontalLayout />
+                        </VerticalLayout>
+
+                        <HorizontalLayout height="52" />
+                        <Label name="rom_install_status_lable" text="温馨提示：系统修复过程中请不要断开USB连接" textid="IDS_REPAIR_DONOTDISCONNECTUSB" textcolor="#ff808080" align="center" width="660"  font="3"/>
+                   </VerticalLayout>
+                </VerticalLayout>
+            </HorizontalLayout>
+            <VerticalLayout name="rom_message_layout" visible="false" height="339" >
+                <VerticalLayout height="112" />
+                <ButtonGif name="repair_contact_loading_label" visible="false" float="true" pos="294,144,366,216" gifImage="loading.gif" />
+                <HorizontalLayout  height="52">
+                     <HorizontalLayout />
+                     <Control name="rom_send_finish_img" width="52" height="52" bkimage="rom_send_finish.png"/>
+                     <HorizontalLayout />
+                </HorizontalLayout>
+                <Control height="5" />
+                <HorizontalLayout height="170" width="660">
+                      <HorizontalLayout />
+                      <VerticalLayout width="560" height="170">
+                             <RichEdit readonly="true" mouse="false" enabled="false" name="top_message_lable" align="center" text=""  textcolor="#ff000000" width="560" height="25" font="9"/>
+                             <VerticalLayout height="3" />
+                             <Button visible="false" height="18" name="support_devices_btn" text="支持机型列表" textid="IDS_REPAIR_SUPPORTEDMODELS" textcolor="#FF007DFF" hottextcolor="#ff2e94ff" pushedtextcolor="#ff0070e5" font="3" />
+                             <VerticalLayout />
+                             <Text visible="false" name="serving_station_lable" align="left" height="24" text="" showhtml="true"/>
+                             <Text visible="false"  name="timer_long_lable" font="3" textcolor="#ff808080" align="left" height="20" text="修复所需时间较长，请务必确保设备与电脑连接稳定，勿断开连接。" textid="IDS_REPAIR_MAKESURECONNECTIONSTABLE" />
+                      </VerticalLayout>
+                      <HorizontalLayout />
+                </HorizontalLayout>
+                <!--Label name="rom_version_label2" text="" textcolor="#ff808080" width="300" align="center" width="660" font="3" height="20"/>
+                <Control height="10" />
+                <Label name="rom_install_status_lable2" text="" textcolor="#ff808080" align="center" width="660"  font="3" height="20"/-->
+                <VerticalLayout />
+            </VerticalLayout>
+            <VerticalLayout name="rom_PCTrustList_layout" visible="false" height="340" >
+				<VerticalLayout >
+                  <VerticalLayout height="239" inset="25,38,25,0" vscrollbar="true" >
+                         <VerticalLayout name="rom_PCTrustList_list" />
+                  </VerticalLayout>
+				</VerticalLayout>
+                <Text padding="62,0,62,0"   name="repair_module_adapt" text="" textcolor="#ff808080" showhtml="true"/>
+            </VerticalLayout>
+            <VerticalLayout name="rom_no_fastboot_layout"  visible="false" height="340" >
+				<VerticalLayout  >
+                   <Label name="rom_no_fastboot_power" text="开机键" textid="IDS_REPAIR_POWERBUTTON" pos="358,34,520,61" float="true" textcolor="#ff808080"/>
+                   <Label name="rom_no_fastboot_volume_down" text="音量下键" textid="IDS_REPAIR_VOLUMEDOWNKEY" pos="386,56,555,78" align="left" float="true" textcolor="#ff808080"/>
+                   <VerticalLayout padding="137,57,0,0"  bkimage="repair_mobile_phone.png" width="385" height="87" />
+                   <VerticalLayout height="23" />				
+                   <Text  padding="50,0,50,0"   name="off_to_fastboot"  font="3" textcolor="#ff808080"  text="在设备关机状态下，通过USB连接电脑，然后同时按住【开机键】+【音量下键】数秒进入系统修复(Fastboot)模式" textid="IDS_REPAIR_TURNOFFINTOREPAIRMODE" />                
+				</VerticalLayout>
+                <Text  padding="50,0,50,0" name="cannot_enter_repair"  text=""  showhtml="true" />   
+			</VerticalLayout >
+            <HorizontalLayout height="80" bkcolor="#FFFFFFFF" >
+                   <VerticalLayout>
+                         <HorizontalLayout  />
+                         <HorizontalLayout visible="true" height="32">
+                               <HorizontalLayout />
+                               <Button  visible="false" width="135" height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" name="rom_next_btn" text="开始修复"  textid="IDS_REPAIR_BEGANTOREPAIR" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+                               <Control name="BtnSpace" width="25" visible="false"/>
+                               <Button  visible="true" width="135" height="32" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" name="rom_cancel_btn" text="取消"  textid="IDS_COMMON_CANCEL" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+                               <HorizontalLayout />
+                         </HorizontalLayout>
+                         <HorizontalLayout height="30"/>
+                   </VerticalLayout>
+            </HorizontalLayout>
+        </VerticalLayout>
+    </VerticalLayout>
+</Window>

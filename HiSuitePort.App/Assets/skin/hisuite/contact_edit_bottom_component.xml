@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+ 
+  <VerticalLayout >
+    <HorizontalLayout height="54" inset="0,24,0,0">
+      <VerticalLayout />
+      <Button name="contact_edit_add_other_btn" text="添加其他项" textid="IDS_CONTACT_ADDOTHERITEMS" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" width="127" height="30" font="23"  align="center" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+      <VerticalLayout />
+    </HorizontalLayout>
+    
+    <HorizontalLayout />
+    <Control height="1" bordersize="1"  bordercolor="0xffeaeaea"/>
+    <!-- 联系人编辑 完成和取消按钮-->
+    <HorizontalLayout height="38" width="501">
+      <HorizontalLayout width="250">
+        <VerticalLayout />
+        <Button  width="50" height="38" textcolor="#FF007DFF" hottextcolor="#0D000000" pushedtextcolor="#0D000000" font="3" name="contact_edit_ok" text="完成" textid="IDS_COMMON_FULFIL" tooltip="完成" tooltipid="IDS_COMMON_FULFIL" />
+        <VerticalLayout />
+      </HorizontalLayout>
+
+
+      <HorizontalLayout width="1" inset="0,9,0,9">
+        <Control height="20" width="1" bordersize="1" bordercolor="0xffeaeaea"/>
+      </HorizontalLayout>
+
+      <HorizontalLayout width="250">
+        <VerticalLayout />
+        <Button   width="50" height="38" textcolor="#FF007DFF" hottextcolor="#0D000000" pushedtextcolor="#0D000000" font="3" name="contact_eidt_cancel" text="取消" textid="IDS_COMMON_CANCEL" tooltip="取消" tooltipid="IDS_COMMON_CANCEL" />
+        <VerticalLayout />
+      </HorizontalLayout>
+
+    </HorizontalLayout>
+  </VerticalLayout>
+ 
+</Window>

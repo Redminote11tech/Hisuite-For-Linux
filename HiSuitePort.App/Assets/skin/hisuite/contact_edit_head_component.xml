@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+  <Include source="font.xml" />
+
+  <VerticalLayout height="153">
+
+    <!-- 联系人编辑 头像姓名的区域-->
+    <HorizontalLayout height="153" inset="50,45,79,0">
+
+		<VerticalLayout name="contact_edit_photo_layout" height="70" width="70">
+			<Button name="contact_edit_photo"  float="true" pos="0,0,0,0" width="70" height="70" mouse="false" mousechild="true" bkimage="file='contact_head2.png' source='0,0,70,70' dest='0,0,70,70' " />
+			<Button name="contact_edit_photo_meng" float="true" pos="0,0,0,0" mouse="false"  width="70" height="70" bkimage="file='contact_head_meng.png' source='0,0,70,70' dest='0,0,70,70' "  />
+			<Button name="contact_edit_photo_add_btn" text="添加" textid="IDS_COMMON_ADD" font="1"    visible="false" textcolor="#ffffffff" align="right"  float="true" pos="14,26,0,0" width="43" height="16"  bkimage="file='contact_head_add.png' source='0,0,12,12' dest='0,3,12,15' " />
+			<Button name="contact_edit_photo_modify_btn" text="修改" textid="IDS_COMMON_MODIFY" font="1" visible="false" textcolor="#ffffffff" align="right" float="true" pos="14,16,0,0" width="43" height="16" bkimage="file='contact_head_modify.png'  source='0,0,12,12' dest='0,3,12,15' " />
+			<Button name="contact_edit_photo_delete_btn" text="删除" textid="IDS_COMMON_DELETE" font="1" visible="false" textcolor="#ffffffff" align="right"   float="true" pos="14,38,0,0" width="43" height="16" bkimage="file='contact_head_delete.png' source='0,0,12,12' dest='0,3,12,15' " />
+	    </VerticalLayout>
+
+        <VerticalLayout height="153" inset="24,0,29,0">
+        <!-- 联系人编辑 姓名-->
+        <HorizontalLayout height="29" insert="0,0,0,0">
+          <HorizontalLayout />
+          <RichEdit caretcolor="#ff007dff"  name="contact_edit_name_edt" enabled="true" autohscroll="true" wantreturn="false" multiline="false" width="150" endellipsis="true"  align="center" font="3" textcolor="#ffc1c1c1"   />
+          <HorizontalLayout />
+        </HorizontalLayout>
+
+        <Control   height="1" bordersize="1"  bordercolor="0xffeaeaea"/>
+        <!-- 联系人编辑 公司名-->
+
+        <HorizontalLayout height="9" />
+        <HorizontalLayout height="29">
+          <HorizontalLayout />
+          <RichEdit caretcolor="#ff007dff"  name="contact_edit_company_edt" enabled="true" autohscroll="true" wantreturn="false" multiline="false" width="80"  endellipsis="true"  align="right" font="3" textcolor="#ffc1c1c1"   />
+          <Button name="contact_edit_company_btn"  textcolor="0xff333333" align="center" normalimage="file='contact_down_normal.png' dest='20,10,30,20' " />
+          <HorizontalLayout />
+        </HorizontalLayout>
+
+        <Control   height="1" bordersize="1"  bordercolor="0xffeaeaea"/>
+
+        <!-- 联系人编辑 职位-->
+        <VerticalLayout name="contact_edit_position_vlayout" height="39" visible="false">
+          <HorizontalLayout height="9" />
+          <HorizontalLayout height="29" >
+            <HorizontalLayout />
+            <RichEdit caretcolor="#ff007dff"  name="contact_edit_position_edt" enabled="true" autohscroll="true" wantreturn="false" multiline="false"  endellipsis="true"  align="center" font="3" textcolor="#ffc1c1c1"   />
+            <HorizontalLayout />
+          </HorizontalLayout>
+          <Control   height="1" bordersize="1"  bordercolor="0xffeaeaea"/>
+        </VerticalLayout>
+      </VerticalLayout>
+    </HorizontalLayout>
+
+    <!-- 联系人编辑 账户-->
+    <VerticalLayout inset="50,0,79,0" height="0" visible="false">
+      <HorizontalLayout height="90" inset="0,30,0,10" >
+        <Button name="contact_edit_account" text="账户" textid="IDS_CONTACT_ACCOUNTS" maxchar="11" float="true" pos="8,60,0,0"  width="60" height="20"  font="3"  textcolor="0xff333333"  align="left" normalimage="file='contact_down_normal.png' dest='50,8,60,18' " />
+        <RichEdit caretcolor="#ff007dff" name="contact_edit_account_edt" autohscroll="true" wantreturn="false" multiline="false" pos="100,55,290,86" text="手机联系人" textid="IDS_CONTACT_PHONECONTACTS" float="true" font ="3" textcolor ="#ff666666" />
+      </HorizontalLayout>
+      <Control height="1" bordersize="1"  bordercolor="0xffeaeaea"/>
+    </VerticalLayout>
+
+  </VerticalLayout>
+</Window>

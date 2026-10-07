@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="UTF-8"?> 
+<Window>
+	<ListExElementUI height="30" name="file_manage_list_item">
+			<HorizontalLayout  padding="20,0,0,0" > 
+			    <VerticalLayout>
+			        <HorizontalLayout>
+				        <IconUI name="file_icon"  width="16" height="16" textid="" font="3" padding="0,8,0,0" textcolor="0xff000000" endellipsis="true" align="left" />
+			        	<Label name="file_name"  font="3"  padding="10,5,15,0" textcolor="0xff000000" endellipsis="true" align="left" visible="true" />
+			        	<RichEdit caretcolor="#ff007dff" name="file_name_edit" rich="false" autohscroll="true" wantreturn="false" multiline="false" height="26" padding="10,2,0,2" inset="5,3,10,2" font ="3" defaultTextcolor ="#ffc1c1c1" textcolor="0xff000000" bkimage="file='rename_edit.png' source='1,1,27,21' corner='11,9,13,9'" visible="false" />
+		        	</HorizontalLayout>
+		        	<HorizontalLayout name="file_item_path" visible="false">
+					    <Label name="file_search_path" endellipsis="true" font="3" padding="26,0,0,0"  textcolor="0xff808080" align="left"  visible="false" /> 
+	        		</HorizontalLayout>
+	    		</VerticalLayout>	
+			</HorizontalLayout> 
+			<HorizontalLayout  inset="0,7,15,7"> 
+				<Label name="file_type"  align="left" font="1" endellipsis="true" textcolor="0xff808080" padding="0,0,15,0" />
+			</HorizontalLayout> 
+			<HorizontalLayout  inset="0,7,15,7" > 
+				<Label name="file_date"  text="" align="left" font="1" endellipsis="true" textcolor="0xff808080" padding="0,0,15,0" />
+			</HorizontalLayout> 
+			<HorizontalLayout  inset="0,7,15,7" >
+				<Label name="file_size" text="" align="left" font="1" endellipsis="true" textcolor="0xff808080" padding="0,0,15,0" />	
+			</HorizontalLayout> 
+	</ListExElementUI>	
+</Window>

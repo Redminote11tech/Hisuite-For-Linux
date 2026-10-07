@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<Window size="100,70">
+  <MenuElement text="测试按钮" name="MenuItem" >
+    <Label name="MenuItemLable" width="20"  />
+  </MenuElement>
+</Window>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window >
+    <Include source="font.xml" />
+    <VerticalLayout name="home_frame_ver" vscrollbar="false" >
+        <HorizontalLayout name="homeLayout" height="560" >
+            <HorizontalLayout />
+            <HorizontalLayout name ="homeContent" width="854" height="560" inset="0,85,0,0">
+                <VerticalLayout height="416">
+                    <HorizontalLayout name ="home_screenshot_display" height="416" inset="0,0,0,0" >
+                        <HorizontalLayout bkimage="screenpic.png" name="screen_area" float="true" pos="0,0, 208, 416" inset="7,35,8,35" visible="true" >
+                            <VerticalLayout >
+                                <VerticalLayout />
+                                <HorizontalLayout name="screen_shot_tip_icon" height="120">
+                                    <HorizontalLayout />
+                                    <Container name="screenshot_img" width="60" height="120" bkimage="disconnect_screenshot.png"/>
+                                    <Container name="wifi_connect_img" visible="false" width="94" height="105" bkimage="wifi_connect_icon.png"/>
+                                    <HorizontalLayout />
+                                </HorizontalLayout >
+                                <Text  name="screenshot_connect_text" align="center" text="设备未连接" textid="IDS_HOME_DEVICEISNOTCONNECTED" height="40" visible="true" font="3" textcolor="0xffb2b2b2"/>
+                                <VerticalLayout />
+                            </VerticalLayout>
+                        </HorizontalLayout>
+                        <HorizontalLayout />
+                    </HorizontalLayout>
+                    <HorizontalLayout name="screen_function_btn_layout" bkimage="file='screen_function_btn_bk.png'" float ="true"  height="66" pos="0,315,0,381" visible="false" inset="0,0,0,0">
+                        <Button name="play_screen" tooltip="演示" tooltipid="IDS_HOME_DEMONSTRATE" width="30" padding="0,36,0,0" normalimage="file='play_nor.png' dest='6,6,23,23'" hotimage="file='play_press.png' dest='6,6,23,23'" pushedimage="file='play_press.png' dest='6,6,23,23'" />
+                        <HorizontalLayout mouse="false"/>
+                        <Button name="refresh_screen" tooltip="刷新" tooltipid="IDS_COMMON_REFRESH" padding="0,36,0,0" width="30" normalimage="file='refresh_nor.png' dest='6,6,23,23'" hotimage="file='refresh_press.png' dest='6,6,23,23'" pushedimage="file='refresh_press.png' dest='6,6,23,23'"/>
+                        <HorizontalLayout mouse="false"/>
+                        <Button name="btn_screenshot"  tooltip="截屏" tooltipid="IDS_SCREENSHORT_SCREENSHORT" padding="0,36,0,0" width="22" normalimage="file='screenshot_nor.png' dest='4,6,21,23'" hotimage="file='screenshot_press.png' dest='4,6,21,23'" pushedimage="file='screenshot_press.png' dest='4,6,21,23'"/>
+                        <Button name="btn_screenshot_option" padding="0,36,0,0"  witdh="12" normalimage="file='screen_arrow_down.png' dest='2,11,10,19'" hotimage="file='combo_arrow_down_hover.png' dest='2,11,10,19'" pushedimage="file='combo_arrow_down_hover.png' dest='2,11,10,19'"/>
+                        <HorizontalLayout />
+                        <Button name="open_screenshot_folder" padding="0,36,0,0" tooltip="打开" tooltipid="IDS_COMMON_OPEN" width="30" normalimage="file='screenfolder_nor.png' dest='6,6,23,23'" hotimage="file='screenfolder_press.png' dest='6,6,23,23'" pushedimage="file='screenfolder_press.png' dest='6,6,23,23'"/>
+                    </HorizontalLayout>
+                </VerticalLayout>
+                <VerticalLayout width="605" height="416">
+                    <HorizontalLayout height="52" inset="0,0,0,0">
+                        <HorizontalLayout childpadding="5">
+                            <Text visible="true" name="device_name_text" align="vcenter" text="设备未连接" textid="IDS_HOME_DEVICEISNOTCONNECTED" textcolor="0xff000000" font="9" textpadding="0,5,0,5" />
+                            <Button visible="false" name="device_info_Btn" width="20"  normalimage="file='device_Info_btn.png'  dest='0,18,20,38'" hotimage="file='device_Info_btn_hover.png' dest='0,18,20,38'" pushedimage="file='device_Info_btn_hover.png' dest='0,18,20,38'"/>
+                            <HorizontalLayout />
+                        </HorizontalLayout>
+
+                        <Button visible="false" name="wifi_connect_btn" font="23" text="WLAN无线连接" textid="IDS_CONNECTION_CONNECTBYWIFI" align="center" textpadding="20,0,20,0" padding="0,10,0,10" autoadaptwidth="true"  textcolor="0xffffffff" hottextcolor="0xffffffff" hotimage="file='common_btn_blue_hover.png' corner='14,14,14,14'"  normalimage="file='common_btn_blue_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_blue_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_blue_desable.png' corner='14,14,14,14'" />
+                        <Control width="10" />
+                        <Button visible="true" name="device_Click_Connect_Btn" font="23" text="USB数据线连接" textid="IDS_CONNECTION_CONNECTBYUSB" align="center" textpadding="20,0,20,0" padding="0,10,0,10" autoadaptwidth="true"  textcolor="0xffffffff" hottextcolor="0xffffffff" hotimage="file='common_btn_blue_hover.png' corner='14,14,14,14'"  normalimage="file='common_btn_blue_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_blue_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_blue_desable.png' corner='14,14,14,14'" />
+                    </HorizontalLayout>
+                    <Control height="1" bordersize="1"  bordercolor="0xffeaeaea"/>
+                    <VerticalLayout />
+                    <HorizontalLayout name="link_layout"  height="180" childpadding="8">
+                        <Button name="contact_link_Btn" width="144" bkcolor="0xffff934b"  text="联系人" textid="IDS_BACKUP_CONTACTS" tooltipid="IDS_BACKUP_CONTACTS" endellipsis="true" textpadding="12,8,12,0" align="left" valign="top" textcolor="0xffffffff" font="5" normalimage="file='contact_link.png'" hotimage="file='contact_link_press.png'" pushedimage="file='contact_link_press.png'"/>
+                        <Button name="sms_link_Btn" width="144" bkcolor="0xff28c0c6"  text="信息" textid="IDS_HOME_INFORMATION" tooltipid="IDS_HOME_INFORMATION" endellipsis="true" textpadding="12,8,12,0" align="left" valign="top" textcolor="0xffffffff" font="5" normalimage="file='sms_link.png'" hotimage="file='sms_link_press.png'" pushedimage="file='sms_link_press.png'"/>
+                        <Button name="photo_link_Btn" width="144" bkcolor="0xff5bb705"  text="图片" textid="IDS_HOME_PICTURE" tooltipid="IDS_HOME_PICTURE" endellipsis="true" textpadding="12,8,12,0" align="left" valign="top" textcolor="0xffffffff" font="5" normalimage="file='photo_link.png'" hotimage="file='photo_link_press.png'" pushedimage="file='photo_link_press.png'"/>
+                        <Button name="video_link_Btn" width="144" bkcolor="0xffac6ae4"  text="视频" textid="IDS_HOME_VIDEO" tooltipid="IDS_HOME_VIDEO" endellipsis="true" textpadding="12,8,12,0" align="left" valign="top" textcolor="0xffffffff" font="5" normalimage="file='video_link.png'" hotimage="file='video_link_press.png'" pushedimage="file='video_link_press.png'"/>
+                        <Text name ="contact_count" text="" float="true" font="3" textcolor="0xffffffff" mouse="false"  pos="12,28,105,44"/>
+                        <Text name ="sms_count" text="" float="true" font="3" textcolor="0xffffffff" mouse="false" pos="164,28,257,44"/>
+                        <Text name ="photo_count" text="" float="true" font="3" textcolor="0xffffffff" mouse="false" pos="316,28,409,44"/>
+                        <Text name ="video_count" text="" float="true" font="3" textcolor="0xffffffff" mouse="false" pos="468,28,561,44"/>
+                    </HorizontalLayout>
+                    <Control height="32"/>
+                    <HorizontalLayout height="34" >
+                        <VerticalLayout name="Internal_VerticalLayout" >
+                            <HorizontalLayout >
+                                <Label name="Internal_title" text="内部存储" textid="IDS_HOME_INTERNALSTORAGE"  autoadaptwidth="true" endellipsis="true"  font="1" textcolor="0xffc1c1c1"/>
+                                <Control width="10"/>
+                                <Text name="Internal_Capacity_status"  text=""  textcolor="0xff666666" font="1"/>
+                            </HorizontalLayout>
+                            <VerticalLayout height="6"/>
+                            <Progress name="Internal_Progress" height="8" bkimage="file='storebar_bk.png' source='0,1,12,11' corner='5,0,5,0'" foreimage="file='storage_bar.png' source='0,1,12,11' corner='5,0,5,0'" bordersize="0" value="0" hor="true"/>
+                        </VerticalLayout>
+                        <VerticalLayout name="External_VerticalLayout" width="311" inset="16,0,0,0">
+                            <HorizontalLayout >
+                                <Label name="External_title" text="SD卡" textid="IDS_HOME_SDCARD" autoadaptwidth="true" endellipsis="true"  font="1" textcolor="0xffc1c1c1"/>
+                                <Control width="10"/>
+                                <Text name="External_Capacity_status"  text=""  textcolor="0xff666666" font="1"/>
+                            </HorizontalLayout>
+                            <VerticalLayout height="6"/>
+                            <Progress name="External_Progress" height="8"  bkimage="file='storebar_bk.png' source='0,1,12,11' corner='5,0,5,0'" foreimage="file='storage_bar.png' source='0,1,12,11' corner='5,0,5,0'" bordersize="0"  value="0"  hor="true"/>
+                        </VerticalLayout>
+                        <HorizontalLayout  float="true" bkcolor ="#00007DFF" pos="0,0,605,32">
+                            <Button name="InternalOpenBtn" tooltip="内部存储" tooltipid="IDS_HOME_INTERNALSTORAGE"  enabled="true" bkcolor ="#00007DFF"/>
+                            <Button name="ExternalOpenBtn" tooltip="SD卡" tooltipid="IDS_HOME_SDCARD"  enabled="true" width="311" padding="16,0,0,0"  bkcolor ="#00007DFF"/>
+                        </HorizontalLayout>
+                    </HorizontalLayout>
+                    <Control height="20"/>
+                    <Control height="1" bordersize="1"  bordercolor="0xffeaeaea"/>
+                    <VerticalLayout />
+                    <HorizontalLayout name="function_btn_layout" height="20" >
+                        <GroupButton name ="" enabled="false" group="backup"  width="20" height="20" disabledimage="bkup_disable.png" normalimage="file='bkup_normal.png'" hotimage="file='bkup_hover.png'" pushedimage="file='bkup_hover.png'"/>
+                        <GroupButton name ="backup_btn" enabled="false" group="backup" text="数据备份" textid="IDS_BACKUP_DATABACKUP" textcolor="0xff000000" textpadding="10,0,4,0" autoadaptwidth="true" font="1"  hottextcolor="0xff2E94FF" pushedtextcolor="0xff0070E5"  endellipsis="true"/>
+                        <HorizontalLayout />
+                        <Control width="1" bkcolor="0xffeaeaea" padding="0,3,0,4"/>
+                        <HorizontalLayout />
+                        <GroupButton name ="" enabled="false" group="restore"  width="20" height="20" disabledimage="restore_disable.png" normalimage="file='restore_normal.png'" hotimage="file='restore_hover.png'" pushedimage="file='restore_hover.png'"/>
+                        <GroupButton name ="restore_btn" enabled="false" group="restore" text="数据恢复" textid="IDS_HOME_DATARECOVERY" textcolor="0xff000000" textpadding="10,0,4,0" autoadaptwidth="true" font="1"  hottextcolor="0xff2E94FF" pushedtextcolor="0xff0070E5"  endellipsis="true"/>
+                        <HorizontalLayout />
+                        <Control width="1" bkcolor="0xffeaeaea" padding="0,3,0,4"/>
+                        <HorizontalLayout />
+                        <GroupButton name ="xxxxxxxxxxxxxx"  group="upload" enabled="false" width="20" height="20" disabledimage="sys_update_disable.png" normalimage="file='sys_update_normal.png'" hotimage="file='sys_update_hover.png'" pushedimage="file='sys_update_hover.png'"/>
+                        <GroupButton  name ="sys_update_btn"   group="upload" enabled="false" textpadding="10,0,4,0" text="系统更新" textid="IDS_HOME_SYSTEMUPDATE" textcolor="0xff000000" hottextcolor="0xff2E94FF" pushedtextcolor="0xff0070E5" autoadaptwidth="true" font="1" endellipsis="true"/>
+                        <Control name="sys_update_tip" visible="false" width="9" bkimage="file='update_tip.png' source='10,0,19,20'" />
+                        <HorizontalLayout />
+                        <Control width="1" bkcolor="0xffeaeaea" padding="0,3,0,4"/>
+                        <HorizontalLayout />
+                        <GroupButton name ="" group="repair" enabled="true" width="20" height="20" disabledimage="repair_disable.png" normalimage="file='repair_normal.png'" hotimage="file='repair_hover.png'" pushedimage="file='repair_hover.png'"/>
+                        <GroupButton  group="repair" enabled="true" text="系统修复" textid="IDS_HOME_SYSTEMREPAIR" textcolor="0xff000000" autoadaptwidth="true" textpadding="10,0,0,0" font="1"  hottextcolor="0xff2E94FF" pushedtextcolor="0xff0070E5"  endellipsis="true"/>
+                    </HorizontalLayout>
+                    <Control height="16"/>
+                    <VerticalLayout name="deviceinfo_layout" visible="false" float ="true" pos="250,25,510,80" inset="19,8,19,7" bordersize="1" bordercolor="0xffe4e4e4" bkcolor="0xffffffff">
+                        <Text text="" height ="20" font ="1"  mouse="false" textcolor="0xff666666"/>
+                    </VerticalLayout>
+                </VerticalLayout>
+                <HorizontalLayout name="screen_function_toast_layout" float ="true" mouse="false" height="200" pos="0,442,230,642" visible="false" textcolor="#ff00ff00" inset="12,0,0,0">
+                    <Control name="screen_function_toast_arrow" width="60" bkimage="file='toast_arrow.png' dest='0,0,60,115'"  mouse="false"/>
+                    <Text text="点击可启动全屏演示功能" textid="IDS_HOME_fullscreentoast" textpadding="0,75,5,0" font="3" textcolor="#ff007DFF" mouse="false"/>
+                    <Button name="fullscreentoastclosebtn" bkimage="file='fullscreentoastclose.png'" float="true" pos="220,65,230,75" />
+                </HorizontalLayout>
+                <Control name="rightBlock" width="50" visible="false" />
+            </HorizontalLayout>
+            <HorizontalLayout />
+        </HorizontalLayout>
+    </VerticalLayout >
+</Window>

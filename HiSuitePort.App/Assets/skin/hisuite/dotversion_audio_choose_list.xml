@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+    <Include source="font.xml" />
+    <ListContainerElement>
+        <VerticalLayout width="625" height="60" inset="0,0,25,0">
+
+            <HorizontalLayout height="59" inset="10,0,0,0">
+
+                <VerticalLayout width="26">
+                    <Control height="12" />
+                    <Label name="media_folder_thumbnail" bkimage="audio_folder_icon.png" width="26" height="32"  />
+                    <Control height="11" />
+                </VerticalLayout>
+
+                <Control width="10" />
+
+                <VerticalLayout width="220">
+                    <Control height="10" />
+                    <Label name="media_folder_name_label" textcolor="#ff000000" height="19" endellipsis="true" width="220" font="3" align="left"/>
+                    <Control height="4"/>
+                    <Label name="media_folder_count_label" textcolor="#ff808080" height="16" width="220" font="1" endellipsis="true" align="left"/>
+                    <Control height="10" />
+                </VerticalLayout>
+
+                <Control />
+
+                <VerticalLayout width="16">
+                    <Control height="22" />
+                    <CheckBox name="media_checkbox" width="16" height="16" textcolor="0xff808080" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,0,16,16'" selectedimage="file='mul_check.png' dest='0,0,16,16'"/>
+                    <Control height="21" />
+                </VerticalLayout>
+                <Control width="28" />
+            </HorizontalLayout>
+
+            <Control height="1"  padding="46,0,0,0" bkcolor="0xffeaeaea"/>
+
+        </VerticalLayout>
+    </ListContainerElement>
+</Window>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window bktrans="true" size="120,76">
+<Include source="font.xml" />
+<VerticalLayout bordercolor="0xffe4e4e4" bordersize="1" bkcolor="0xffffffff" corner="4,4,4,4">
+  <VerticalLayout height="48">
+    <Option name="menu_sava" text="保存为文件" autoadaptwidth="true" textid="IDS_MENU_SAVEAS" align="left" textpadding="26,4,0,0" textcolor="0xff333333" font="1" group="quickbar" selectedimage="file='screen_pop_check.png' dest='6,6,22,22'" selected="true"/>
+    <Option name="menu_copy" text="复制到剪贴板" autoadaptwidth="true" textid="IDS_MENU_COPYTOCLIPBOARD" align="left" textpadding="26,0,0,4" textcolor="0xff333333" font="1" group="quickbar" selectedimage="file='screen_pop_check.png' dest='6,2,22,18'" />
+  </VerticalLayout>
+  <Control height="1" bordercolor="0xffe4e4e4" bordersize="1"/>
+  <Option heigth="27"  name="menu_set_local" text="设置保存位置" autoadaptwidth="true" textid="IDS_MENU_SETLOCATION" textcolor="0xff333333" font="1"  align="left" textpadding="26,4,0,4"/>
+</VerticalLayout>
+</Window>

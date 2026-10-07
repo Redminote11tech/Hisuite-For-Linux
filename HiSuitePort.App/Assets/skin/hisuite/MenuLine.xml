@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<Window size="100,70">
+  <MenuElement height="1" name="Partition_3" enabled="false">
+  <Label width="20" bkcolor="#FFe5e5e5"/>
+  </MenuElement>
+</Window>

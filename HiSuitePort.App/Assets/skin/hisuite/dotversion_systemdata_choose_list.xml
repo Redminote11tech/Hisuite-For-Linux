@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+    <Include source="font.xml" />
+    <ListContainerElement>
+        <VerticalLayout width="625" height="59" inset="0,0,25,0">
+
+            <HorizontalLayout height="58" inset="10,0,0,0">
+
+                <VerticalLayout width="20">
+                    <Control height="20" />
+                    <Label name="system_data_icon" width="20" height="20"  />
+                    <Control height="20" />
+                </VerticalLayout>
+
+                <Control width="20" />
+
+                <VerticalLayout name="sys_moudel_name_withcount_layout" visible="false" width="220">
+                    <Control height="10" />
+                    <Label name="sys_moudel_name_label" textcolor="#ff000000" height="19" endellipsis="true" width="220" font="3" align="left"/>
+                    <Control height="4"/>
+                    <Label name="sys_moudel_count_label" textcolor="#ff808080" height="16" width="220" font="1" endellipsis="true" align="left"/>
+                    <Control height="10" />
+                </VerticalLayout>
+
+                <VerticalLayout name="sys_moudel_name_layout" visible="true" width="220">
+                    <Control height="19" />
+                    <Label name="sys_moudel_name_label" textcolor="#ff000000" height="19" endellipsis="true" width="220" font="3" align="left"/>
+                    <Control height="21"/>
+                </VerticalLayout>
+
+                <Control />
+                <VerticalLayout width="16">
+                    <Control height="21" />
+                    <CheckBox name="sysdata_checkbox" width="16" height="16" textcolor="0xff000000" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,0,16,16'" selectedimage="file='mul_check.png' dest='0,0,16,16'"/>
+                    <Control height="21" />
+                </VerticalLayout>
+                <Control width="28" />
+
+
+            </HorizontalLayout>
+
+            <Control height="1" padding="50,0,0,0" bkcolor="0xffeaeaea"/>
+
+        </VerticalLayout>
+    </ListContainerElement>
+</Window>

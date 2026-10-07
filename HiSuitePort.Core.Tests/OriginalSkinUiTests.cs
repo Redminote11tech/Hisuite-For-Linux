@@ -1,0 +1,72 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Threading;
+using Avalonia.Interactivity;
+using HiSuitePort.App;
+using HiSuitePort.App.DuiLib;
+
+namespace HiSuitePort.Core.Tests;
+
+public sealed class OriginalSkinUiTests
+{
+    [Fact]
+    public void OriginalPagesMeasureAndDisconnectedUpdateCannotBeginFirmwareWork()
+    {
+        HiSuitePort.App.App.RenderSkinPath = "/tmp/hisuite-test-no-device.png";
+        AppBuilder.Configure<HiSuitePort.App.App>()
+            .UseHeadless(new AvaloniaHeadlessPlatformOptions()).SetupWithoutStarting();
+        var skin = Path.Combine(AppContext.BaseDirectory, "Assets", "skin", "hisuite");
+        var animated = new DuiAnimatedImage(Path.Combine(skin, "loading.gif"));
+        Assert.True(animated.FrameCount > 1, "The original loading asset must decode as an animation.");
+        foreach (Control page in new Control[] { new ContactsView(), new MediaView(Media.Images), new DeviceInfoView() })
+        {
+            page.Measure(new Size(1000, 588));
+            page.Arrange(new Rect(0, 0, 1000, 588));
+            Assert.True(double.IsFinite(page.DesiredSize.Height));
+        }
+        var progress = new DuiProgress(skin, "rom_progress_bk.png", "1,1,20,6", "3,3,3,3",
+            "rom_progress_value.png", "1,1,20,6", "3,3,3,3");
+        // The old renderer returned infinity during the original dialog's Auto-column measurement.
+        progress.Measure(new Size(double.PositiveInfinity, 16));
+        Assert.True(double.IsFinite(progress.DesiredSize.Width));
+        progress.Arrange(new Rect(0, 0, 200, 16));
+        progress.Value = 55;
+        Assert.False(progress.IsArrangeValid);
+
+        foreach (string state in new[] { "offer", "switch", "rollback", "progress" })
+        {
+            var view = new UpdateView();
+            view.Preview(state);
+            view.Measure(new Size(1000, 588));
+            view.Arrange(new Rect(0, 0, 1000, 588));
+            Assert.True(double.IsFinite(view.DesiredSize.Height));
+        }
+        var disconnected = new UpdateView();
+        var check = Descendants(disconnected).OfType<Button>()
+            .Single(b => Descendants(b).OfType<TextBlock>().Any(t => t.Text == "Check for updates"));
+        check.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Assert.Contains(Descendants(disconnected).OfType<TextBlock>(),
+            t => t.Text == "Connect your phone before checking for updates.");
+        Assert.False(ConnectionManager.Instance.IsConnected);
+        var connect = new ConnectView();
+        connect.Measure(new Size(1000, 588));
+        connect.Arrange(new Rect(0, 0, 1000, 588));
+        Assert.Contains(Descendants(connect).OfType<TextBox>(), t => t.MaxLength == 8);
+    }
+
+    private static IEnumerable<Control> Descendants(Control c)
+    {
+        yield return c;
+        IEnumerable<Control> children = c switch
+        {
+            Panel p => p.Children,
+            Border b when b.Child != null => new[] { b.Child },
+            ContentControl cc when cc.Content is Control content => new[] { content },
+            Decorator d when d.Child != null => new[] { d.Child },
+            _ => Array.Empty<Control>()
+        };
+        foreach (var child in children)
+            foreach (var item in Descendants(child)) yield return item;
+    }
+}

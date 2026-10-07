@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<Window size="320,250" mininfo="320,250" caption="0,0,0,23" roundcorner="3,3" bktrans="true">
+    <Include source="font.xml" />
+
+  <VerticalLayout name="total_layout" bkimage="popbackcolor.png" bkcolor="#FFFEFFFF" visible="false" >
+	<TabLayout name="switch_popmsg" >
+	
+		<!-- 显示短消息-->
+		<VerticalLayout name="LayoutShortMsg"  selectedid="0" bordersize="6" >
+			<HorizontalLayout height="32">
+			<Control width="10" />
+			<VerticalLayout width="20" >
+				<VerticalLayout />
+				<Label  bkimage="popmsg_logo.png" width="20" height="20"/>
+				<VerticalLayout />
+			</VerticalLayout>
+			<Control width="6" />
+			<Label text="华为手机助手" textid="IDS_ABOUT_HUAWEIMOBILEASSISTANT" font="1" textcolor="#ff333333" />
+			<Button name="closebtnforMsg" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" pos ="0,0,20,20"  padding="8,8,0,0"  foreimage="file='sysup_guanbi.png'" hotimage="file='close_hover.png' source='0,0,20,20'" pushedimage="file='close_press.png' source='0,0,20,20'" selectedimage="file='close_press.png' source='0,0,20,20'"/>
+			<Control width="10" />
+			</HorizontalLayout>
+			<Control />
+			<HorizontalLayout width="320" height="100" inset="30,0,30,0" ><!--设置高度是为了能显示多行text-->
+				<HorizontalLayout />
+					<VerticalLayout width="32" >
+						<VerticalLayout />
+							<Label  bkimage="popshortmsg.png" width="32" height="32"/>
+						<VerticalLayout />
+					</VerticalLayout>
+				
+				<Control width="10" />
+					<VerticalLayout width="200" >
+						<Control />
+						<Text name="labelNewMsgInfo" text="" font="1" textcolor="#FF333333"   />
+						<Control />
+					</VerticalLayout>	
+				<HorizontalLayout />
+			</HorizontalLayout>
+			<Control />
+			<HorizontalLayout height="26">
+				<Control />
+				<Button name="intimelookat" text="立即查看" textid="IDS_POPMSGBOX_VIEWNOW" width="100" height="26" font="3" bkimage="file='connect_btn_hot_small.png' source='1,1,64,27' corner='32,12,30,13'" textcolor="#FFffffff"/>
+				<Control />
+			</HorizontalLayout>
+			<!--<Control height="30" />-->
+		</VerticalLayout>
+		
+		<!-- 显示图片导出-->
+		<VerticalLayout name="LayoutPictureMsg"  bordersize="6" >
+		<HorizontalLayout height="32">
+			<Control width="10" />
+			<VerticalLayout width="20" >
+				<VerticalLayout />
+				<Label  bkimage="popmsg_logo.png" width="20" height="20"/>
+				<VerticalLayout />
+			</VerticalLayout>
+			<Control width="6" />
+			<Label text="华为手机助手" textid="IDS_ABOUT_HUAWEIMOBILEASSISTANT" font="1" textcolor="#ff333333" />
+			<Button name="closebtnforPic" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" pos ="0,0,20,20"  padding="8,8,0,0"  foreimage="file='sysup_guanbi.png'" hotimage="file='close_hover.png' source='0,0,20,20'" pushedimage="file='close_press.png' source='0,0,20,20'" selectedimage="file='close_press.png' source='0,0,20,20'"/>
+			<Control width="10" />
+		</HorizontalLayout>
+		
+		<Control />
+		<HorizontalLayout height="100"><!--设置高度是为了能显示4行的希腊语-->
+			<Control width="43" />
+			<VerticalLayout width="32" >
+				<VerticalLayout />
+				<Label  bkimage="poppicmsg.png" width="32" height="32"/>
+				<VerticalLayout />
+			</VerticalLayout>
+			<Control width="10" />
+			<VerticalLayout inset="0,0,30,0">
+				<Control />
+				<Text text="您有大量照片，导出到电脑以免丢失"  textid="IDS_POPMSGBOX_EXPORTTOCOMPUTERTOAVOIDLOSING" font="1" textcolor="#FF333333" />
+				<Control />
+			</VerticalLayout>
+		</HorizontalLayout>
+		<Control />
+		<HorizontalLayout height="26">
+			<Control />
+			<Button name="allexport" text="全部导出" textid="IDS_POPMSGBOX_EXPORTALL" width="100" height="26" font="3" bkimage="file='connect_btn_hot_small.png' source='1,1,64,27' corner='32,12,30,13'" textcolor="#FFffffff"/>
+			<Control />
+		</HorizontalLayout>
+		<!--<Control height="30" />-->
+		</VerticalLayout>
+
+		
+	</TabLayout>
+    <HorizontalLayout height="26" name="optionname" inset="0,2,0,2">
+      <HorizontalLayout />
+	    <Option name="msgOption" visible="false" width="16" group="popoption" foreimage="file='popmsg_nochoice.png' dest='5,10,11,16'" hotimage="file='close_hover.png' source='0,0,20,20' dest='5,10,11,16'" pushedimage="file='popmsg_choice.png' dest='5,10,11,16'" selectedimage="file='popmsg_choice.png' dest='5,10,11,16'"/>
+	    <Option name="picOption" visible="false" width="16" group="popoption" foreimage="file='popmsg_nochoice.png' dest='5,10,11,16'" hotimage="file='close_hover.png' source='0,0,20,20' dest='5,10,11,16'" pushedimage="file='popmsg_choice.png' dest='5,10,11,16'" selectedimage="file='popmsg_choice.png' dest='5,10,11,16'"/>
+      <HorizontalLayout />
+    </HorizontalLayout>
+	<Button name="pictureimporttip" visible="false" text="暂不处理" textid="IDS_POPMSGBOX_IGNORE" font="1" textcolor="#FF007DFF" pos="240,225,311,241" float="true"/>
+	<Button name="newmsgtip" visible="false" text="暂不处理" textid="IDS_POPMSGBOX_IGNORE" font="1" textcolor="#FF007DFF" pos="240,225,311,241" float="true"/>
+  </VerticalLayout>
+</Window>

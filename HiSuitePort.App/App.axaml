@@ -1,0 +1,54 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="HiSuitePort.App.App"
+             RequestedThemeVariant="Light">
+  <Application.Styles>
+    <FluentTheme />
+    <!-- palette lifted verbatim from the original DuiLib skin:
+         toptitle.xml bkcolor 0xFF4AA3FF · statusbar #FFF2F2F2 · body white
+         hot text 0xff2E94FF · pushed 0xff0070E5 · hover bk 0xffedf6ff
+         selected bk 0xffcce5ff · dividers 0xffeaeaea · tile text white -->
+    <Style Selector="Window">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="FontFamily" Value="Noto Sans, DejaVu Sans, sans-serif" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#4AA3FF" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Padding" Value="20,8" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#2E94FF" />
+    </Style>
+    <Style Selector="Button.headerTab">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="FontSize" Value="17" />
+      <Setter Property="Padding" Value="4,0" />
+    </Style>
+    <Style Selector="Button.headerTab:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#B8DCFF" />
+    </Style>
+    <Style Selector="Button.winbtn">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="Button.winbtn:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#2E94FF" />
+    </Style>
+    <Style Selector="TextBlock.h1">
+      <Setter Property="FontSize" Value="20" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,0,0,12" />
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Padding" Value="12" />
+      <Setter Property="BoxShadow" Value="0 1 4 0 #14000000" />
+      <Setter Property="Margin" Value="0,0,0,14" />
+    </Style>
+  </Application.Styles>
+</Application>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window size="400,400" caption="0,0,0,37"  showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33">
+	<Include source="font.xml" />
+	<Default name="VScrollBar" value="button1normalimage=&quot;file='scrollbar.bmp' source='0,90,16,106' mask='#FFFF00FF'&quot; button1hotimage=&quot;file='scrollbar.bmp' source='18,90,34,106' mask='#FFFF00FF'&quot; button1pushedimage=&quot;file='scrollbar.bmp' source='36,90,52,106' mask='#FFFF00FF'&quot; button1disabledimage=&quot;file='scrollbar.bmp' source='54,90,70,106' mask='#FFFF00FF'&quot; button2normalimage=&quot;file='scrollbar.bmp' source='0,108,16,124' mask='#FFFF00FF'&quot; button2hotimage=&quot;file='scrollbar.bmp' source='18,108,34,124' mask='#FFFF00FF'&quot; button2pushedimage=&quot;file='scrollbar.bmp' source='36,108,52,124' mask='#FFFF00FF'&quot; button2disabledimage=&quot;file='scrollbar.bmp' source='54,108,70,124' mask='#FFFF00FF'&quot; thumbnormalimage=&quot;file='scrollbar.bmp' source='0,126,16,142' corner='2,2,2,2' mask='#FFFF00FF'&quot; thumbhotimage=&quot;file='scrollbar.bmp' source='18,126,34,142' corner='2,2,2,2' mask='#FFFF00FF'&quot; thumbpushedimage=&quot;file='scrollbar.bmp' source='36,126,52,142' corner='2,2,2,2' mask='#FFFF00FF'&quot; thumbdisabledimage=&quot;file='scrollbar.bmp' source='54,126,70,142' corner='2,2,2,2' mask='#FFFF00FF'&quot; railnormalimage=&quot;file='scrollbar.bmp' source='0,144,16,160' corner='2,2,2,2' mask='#FFFF00FF'&quot; railhotimage=&quot;file='scrollbar.bmp' source='18,144,34,160' corner='2,2,2,2' mask='#FFFF00FF'&quot; railpushedimage=&quot;file='scrollbar.bmp' source='36,144,52,160' corner='2,2,2,2' mask='#FFFF00FF'&quot; raildisabledimage=&quot;file='scrollbar.bmp' source='54,144,70,160' corner='2,2,2,2' mask='#FFFF00FF'&quot; bknormalimage=&quot;file='scrollbar.bmp' source='0,162,16,178' corner='2,2,2,2' mask='#FFFF00FF'&quot; bkhotimage=&quot;file='scrollbar.bmp' source='18,162,34,178' corner='2,2,2,2' mask='#FFFF00FF'&quot; bkpushedimage=&quot;file='scrollbar.bmp' source='36,162,52,178' corner='2,2,2,2' mask='#FFFF00FF'&quot; bkdisabledimage=&quot;file='scrollbar.bmp' source='54,162,70,178' corner='2,2,2,2' mask='#FFFF00FF'&quot; " />
+	<VerticalLayout padding="0,0,0,0" bkcolor="#FFFFFFFF" bordersize="1" bordercolor="#FFbebebe" inset="1,1,1,1">
+		<HorizontalLayout height="36" bkcolor="#0xFFECECEC" >
+			<HorizontalLayout>
+				<Label name="msgcaption" float="true"  pos="10, 7, 360, 27" text="设置头像" textid="IDS_PHOTOEDIT_SETAVATAR" tooltipid="true" width="350" textcolor="#FF666666" endellipsis="true"  font="3"/>
+			</HorizontalLayout>
+			<HorizontalLayout width="30" height="36" inset="0,8,10,0">
+				<Button name="CancelBtn" width="20" height="20" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" foreimage="file='rom_close_normal.png' " hotimage="file='rom_close_hover.png'" pushedimage="file='rom_close_hover.png'" selectedimage="file='rom_close_hover.png'"/>
+			</HorizontalLayout>
+		</HorizontalLayout>
+		<Container height="1" bkcolor="#FFD7D7D7" />
+		<VerticalLayout padding="0,0,0,0" bkcolor="#FFFFFFFF" width="400" >
+
+			<Control width="38" />
+			<!-- 按钮区域 -->
+			<HorizontalLayout height="200" >
+				<VerticalLayout name="photoedit_paint" float="true" pos="100,0,0,0" width="200" height="200" bkcolor="0xFFECECEC">
+				</VerticalLayout>
+			</HorizontalLayout>
+
+			<Control width="10" />
+			<!-- 按钮区域 -->
+			<HorizontalLayout height="16" inset="0,0,0,0">
+				<HorizontalLayout />
+				<Button name="photoedit_decrease"  width="12" height="12" normalimage="file='decrease.png' source='0,0,12,12'"  hotimage="file='descrease_hot.png' source='0,0,12,12'" />
+				<Control width="5" />
+				<Slider name="photoedit_slider"  width="142" height="16" thumbsize="16,16" step="20"  bkimage="file='slider_fore.png' dest='0,5,142,10' mask='0xffffffff'" thumbimage="file='single_checked.png' "/>
+				<Control width="5" />
+				<Button name="photoedit_enlarge" width="12" height="12"   normalimage="file='enlarge.png' source='0,0,12,12' '" hotimage="file='enlarge_hot.png' source='0,0,12,12'"  />
+				<HorizontalLayout />
+			</HorizontalLayout>
+
+			<Control height="30" />
+
+			<!-- 按钮区域 -->
+			<HorizontalLayout height="32" inset="0,0,0,0">
+				<Control />
+				<Button name="OKBtn"  width="137" height="32" text="确定" textid="IDS_COMMON_OK" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+				<Control name="BtnSpace" width="25" visible="true"/>
+				<Button name="CancelBtn" width="137" height="32" text="取消" textid="IDS_COMMON_CANCEL" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+				<Control />
+			</HorizontalLayout>
+
+			<Control height="30" />
+
+		</VerticalLayout>
+	</VerticalLayout>
+</Window>

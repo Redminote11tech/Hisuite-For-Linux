@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<Window>
+    <!--0--> <Font name="微软雅黑" size="11" bold="false" italic="false" default="true" />
+    <!--1--> <Font name="微软雅黑" size="12" bold="false" italic="false" />
+    <!--2--> <Font name="微软雅黑" size="13" bold="false" italic="false" />
+    <!--3--> <Font name="微软雅黑" size="14" bold="false" italic="false" />
+    <!--4--> <Font name="微软雅黑" size="15" bold="false" italic="false" />
+    <!--5--> <Font name="微软雅黑" size="16" bold="false" italic="false" />
+    <!--6--> <Font name="微软雅黑" size="17" bold="false" italic="false" />
+    <!--7--> <Font name="微软雅黑" size="18" bold="false" italic="false" />
+    <!--8--> <Font name="微软雅黑" size="19" bold="false" italic="false" />
+    <!--9--> <Font name="微软雅黑" size="20" bold="false" italic="false" />
+    <!--10--><Font name="微软雅黑" size="21" bold="false" italic="false" />
+    <!--11--><Font name="微软雅黑" size="22" bold="false" italic="false" />
+    <!--12--><Font name="微软雅黑" size="23" bold="false" italic="false" />
+    <!--13--><Font name="微软雅黑" size="24" bold="false" italic="false" />
+	<!--14--><Font name="微软雅黑" size="25" bold="false" italic="false" />
+    <!--15--><Font name="微软雅黑" size="26" bold="false" italic="false" />
+	<!--16--><Font name="微软雅黑" size="27" bold="false" italic="false" />
+	<!--17--><Font name="微软雅黑" size="28" bold="false" italic="false" />
+	<!--18--><Font name="微软雅黑" size="29" bold="false" italic="false" />
+	<!--19--><Font name="微软雅黑" size="30" bold="false" italic="false" />
+	<!--20--><Font name="微软雅黑" size="31" bold="false" italic="false" />
+	<!--21--><Font name="微软雅黑" size="32" bold="false" italic="false" />
+	<!--22--><Font name="微软雅黑" size="9" bold="false" italic="false" />
+	<!--23--><Font name="微软雅黑" size="14" bold="true" italic="false" />
+	<!--24--><Font name="微软雅黑" size="11" bold="true" italic="false" />
+    <!--25--><Font name="微软雅黑" size="12" bold="true" italic="false" />
+    <!--26--><Font name="微软雅黑" size="13" bold="true" italic="false" />
+    <!--27--><Font name="微软雅黑" size="14" bold="true" italic="false" />
+    <!--28--><Font name="微软雅黑" size="15" bold="true" italic="false" />
+    <!--29--><Font name="微软雅黑" size="16" bold="true" italic="false" />
+    <!--30--><Font name="微软雅黑" size="17" bold="true" italic="false" />
+    <!--31--><Font name="微软雅黑" size="18" bold="true" italic="false" />
+    <!--32--><Font name="微软雅黑" size="19" bold="true" italic="false" />
+    <!--33--><Font name="微软雅黑" size="20" bold="true" italic="false" />
+    <!--34--><Font name="微软雅黑" size="21" bold="true" italic="false" />
+    <!--35--><Font name="微软雅黑" size="22" bold="true" italic="false" />
+    <!--36--><Font name="微软雅黑" size="23" bold="true" italic="false" />
+    <!--37--><Font name="微软雅黑" size="24" bold="true" italic="false" />
+	<!--38--><Font name="微软雅黑" size="25" bold="true" italic="false" />
+    <!--39--><Font name="微软雅黑" size="26" bold="true" italic="false" />
+	<!--40--><Font name="微软雅黑" size="27" bold="true" italic="false" />
+	<!--41--><Font name="微软雅黑" size="28" bold="true" italic="false" />
+	<!--42--><Font name="微软雅黑" size="29" bold="true" italic="false" />
+	<!--43--><Font name="微软雅黑" size="30" bold="true" italic="false" />
+	<!--44--><Font name="微软雅黑" size="31" bold="true" italic="false" />
+	<!--45--><Font name="微软雅黑" size="32" bold="true" italic="false" />
+	<!--46--><Font name="微软雅黑" size="9" bold="true" italic="false" />
+  <Default name="HScrollBar" value="button1normalimage=&quot;file='scrollbar.bmp' source='0,0,16,16' mask='#FFFF00FF'&quot; button1hotimage=&quot;file='scrollbar.bmp' source='18,0,34,16' mask='#FFFF00FF'&quot; button1pushedimage=&quot;file='scrollbar.bmp' source='36,0,52,16' mask='#FFFF00FF'&quot; button1disabledimage=&quot;file='scrollbar.bmp' source='54,0,70,16' mask='#FFFF00FF'&quot; button2normalimage=&quot;file='scrollbar.bmp' source='0,18,16,34' mask='#FFFF00FF'&quot; button2hotimage=&quot;file='scrollbar.bmp' source='18,18,34,34' mask='#FFFF00FF'&quot; button2pushedimage=&quot;file='scrollbar.bmp' source='36,18,52,34' mask='#FFFF00FF'&quot; button2disabledimage=&quot;file='scrollbar.bmp' source='54,18,70,34' mask='#FFFF00FF'&quot; thumbnormalimage=&quot;file='scrollbar.bmp' source='0,36,16,52' corner='2,2,2,2' mask='#FFFF00FF'&quot; thumbhotimage=&quot;file='scrollbar.bmp' source='18,36,34,52' corner='2,2,2,2' mask='#FFFF00FF'&quot; thumbpushedimage=&quot;file='scrollbar.bmp' source='36,36,52,52' corner='2,2,2,2' mask='#FFFF00FF'&quot; thumbdisabledimage=&quot;file='scrollbar.bmp' source='54,36,70,52' corner='2,2,2,2' mask='#FFFF00FF'&quot; railnormalimage=&quot;file='scrollbar.bmp' source='0,54,16,70' corner='2,2,2,2' mask='#FFFF00FF'&quot; railhotimage=&quot;file='scrollbar.bmp' source='18,54,34,70' corner='2,2,2,2' mask='#FFFF00FF'&quot; railpushedimage=&quot;file='scrollbar.bmp' source='36,54,52,70' corner='2,2,2,2' mask='#FFFF00FF'&quot; raildisabledimage=&quot;file='scrollbar.bmp' source='54,54,70,70' corner='2,2,2,2' mask='#FFFF00FF'&quot; bknormalimage=&quot;file='scrollbar.bmp' source='0,72,16,88' corner='2,2,2,2' mask='#FFFF00FF'&quot; bkhotimage=&quot;file='scrollbar.bmp' source='18,72,34,88' corner='2,2,2,2' mask='#FFFF00FF'&quot; bkpushedimage=&quot;file='scrollbar.bmp' source='36,72,52,88' corner='2,2,2,2' mask='#FFFF00FF'&quot; bkdisabledimage=&quot;file='scrollbar.bmp' source='54,72,70,88' corner='2,2,2,2' mask='#FFFF00FF'&quot; " />
+  <Default name="VScrollBar" value="showbutton1=&quot;false&quot; showbutton2=&quot;false&quot; width=&quot;7&quot; minheight=&quot;75&quot; thumbnormalimage=&quot;file='scroll.png' source='1,0,8,45' corner='1,5,1,5'&quot;" />
+</Window>

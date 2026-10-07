@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window size="700,560" sizebox="4,4,6,6" caption="0,0,0,37" mininfo="700,560" maxinfo="700,560" showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33">
+    <Include source="font.xml" />
+    <VerticalLayout bkcolor="#FFFFFFFF" >
+        <HorizontalLayout height="36" bkcolor="#0xFFECECEC" >
+            <HorizontalLayout width="11" />
+            <Label text="数据恢复" textid="IDS_HOME_DATARECOVERY" width="640" textcolor="#ff000000" font="3" endellipsis="true"/>
+            <HorizontalLayout width="58" bkcolor="#0xFFECECEC" inset="0,8,0,0">
+                <Button name="restore_minbtn" tooltip = "最小化" tooltipid="IDS_COMMON_MINIMIZE" pos ="0,0,20,20" foreimage="file='rom_min_normal.png' " hotimage="file='rom_min_hover.png'" pushedimage="file='rom_min_hover.png'" selectedimage="file='rom_min_hover.png'"/>
+                <Button pos ="0,0,20,20" name="restore_closebtn" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" foreimage="file='rom_close_normal.png' " hotimage="file='rom_close_hover.png'" pushedimage="file='rom_close_hover.png'" selectedimage="file='rom_close_hover.png'"/>
+            </HorizontalLayout>
+        </HorizontalLayout>
+        <Control height="1" bkcolor="#ffdedede" />
+        <TabLayout name="restore_base_tab_layout">
+            <VerticalLayout name="restore_permission_group_layout">
+                <VerticalLayout />
+                <HorizontalLayout height="70">
+                    <HorizontalLayout />
+                    <Control name="permission_tip_icon" width="70" bkimage="permission_tip.png" />
+                    <HorizontalLayout />
+                </HorizontalLayout>
+                <VerticalLayout height="20" />
+                <Text name="restore_permission_group_prompt_text" font="4" align="center" text="请您根据手机端指引，打开此功能相关权限后再继续操作。" textid="IDS_AUTHORIZATION_INSTALLING_GUIDE_TIP" textcolor="0xff666666" />
+                <VerticalLayout height="20" />
+                <HorizontalLayout>
+                    <HorizontalLayout />
+                    <Button name="restore_permission_group_prompt_refresh_btn" width="135" height="32" align="center" text="刷新" textid="IDS_COMMON_REFRESH" visible="true" font="23" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'" pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'" />
+                    <HorizontalLayout />
+                </HorizontalLayout>
+                <VerticalLayout />
+            </VerticalLayout>
+            <VerticalLayout name="restore_ui_layout">
+                <VerticalLayout name="restore_backrecord_layout" height= "47" bkcolor="#FFFFFFFF">
+                    <HorizontalLayout inset="50,0,50,0" height= "46" bkcolor="#fff7f7f7">
+                        <Text name="backrecord" text="备份记录" textid="IDS_RESTORE_RECORD" textpadding="0,12,0,0" width="70" textcolor="#ff000000" font="3" />
+                        <Control width="8"/>
+                        <Edit name="backDirEdit" caretcolor="#ff007DFF" height="30" bkcolor="#fff7f7f7" nativebkcolor="#fff7f7f7" padding="0,7,0,0" textpadding="10,0,10,0" valign="center" readonly="true" text="" userdata="" font ="3" textcolor ="0xff000000" bkimage="file='edit_gray.png' corner='10,10,10,10'"/>
+                        <Button name="backDirOpenBtn" padding="15,15,0,0" height="18" width="18" tooltip = "打开" tooltipid="IDS_COMMON_OPEN" normalimage="file='setting_open.png' source='0,0,18,18'" hotimage="file='setting_open_pushed.png' source='0,0,18,18'" pushedimage="file='setting_open_pushed.png' source='0,0,18,18'" />
+                        <Button name="backDirEditBtn" padding="10,15,0,0" height="18" width="18" tooltip = "编辑" tooltipid="IDS_COMMON_EDITOR" normalimage="file='setting_modify.png' source='0,0,18,18'" hotimage="file='setting_modify_selected.png' source='0,0,18,18'" pushedimage="file='setting_modify_selected.png' source='0,0,18,18'" />
+                        <HorizontalLayout width="30"/>
+                        <Button name="restore_del_edit" visible="false" autoadaptwidth="true" text="编辑" textid="IDS_COMMON_EDITOR" font="3" textcolor="0xff007dff" align="center" />
+                    </HorizontalLayout>
+                    <Control height="1"  bkcolor="0xffeaeaea"/>
+                </VerticalLayout>
+                <TabLayout name="retore_ui_switch">
+                    <!-- 恢复项选择 -->
+                    <VerticalLayout name="restore_home_layout" visible="true" bkcolor="#FFFFFFFF" >
+                        <ButtonGif name="restore_loading_label" visible="true" float="true" pos="314,149,386,221" gifImage="loading.gif" />
+                        <VerticalLayout visible="true" >
+                            <HorizontalLayout visible="true">
+                                <HorizontalLayout width="37"/>
+                                <ExpandableList name="restore_backup_record_list" vscrollbar="true" hscrollbar="false"  minwidth="200" minheight="200" float="false" childpadding="46" itemsize="46,86"/>
+                                <HorizontalLayout width="25" />
+                            </HorizontalLayout>
+                        </VerticalLayout>
+                        <HorizontalLayout inset="50,0,30,0" height="1" >
+                            <Control height="1"  bkcolor="0xffeaeaea"/>
+                        </HorizontalLayout>
+                        <Control height="19" />
+                    </VerticalLayout>
+                    <!-- 没有联系人居中-->
+                    <VerticalLayout name="restore_no_layout" visible="true" bkcolor="#FFFFFFFF" >
+                        <HorizontalLayout>
+                            <VerticalLayout>
+                                <HorizontalLayout />
+                                <HorizontalLayout height="86">
+                                    <VerticalLayout />
+                                    <VerticalLayout width="300">
+                                        <Button text="没有备份记录" textid="IDS_RESTORE_NORECORD" float="true" pos="0,0,0,0"  textpadding="0,66,0,0" width="300" height="86" font="2" textcolor="0xff808080" align="bottom" mouse="false" normalimage="file='restore_nothing.png' dest='124,0,176,52' " />
+                                    </VerticalLayout>
+                                    <VerticalLayout />
+                                </HorizontalLayout>
+                                <HorizontalLayout />
+                            </VerticalLayout>
+                        </HorizontalLayout>
+                        <HorizontalLayout inset="50,0,30,0" height="1" >
+                            <Control height="1" bkcolor="0xffeaeaea"/>
+                        </HorizontalLayout>
+                        <Control height="19" />
+                    </VerticalLayout>
+                    <!-- 联系人账户筛选 -->
+                    <VerticalLayout name="restore_account_choose_layout" visible="true" bkcolor="#FFFFFFFF" >
+                        <HorizontalLayout inset="50,0,4,0" height= "31" bkcolor="#fff7f7f7">
+                            <Label textcolor="#ff000000" textpadding="0,6,0,7" font="3" text="联系人账号" textid="IDS_BACKUP_CONTACTACCOUNT" />
+                            <Control />
+                            <CheckBox name="account_selectall_checkbox" text="全选" textid="IDS_COMMON_SELECTALL" textpadding="22,7,0,8" width="93" font="1" textcolor="0xff000000" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,8,16,24'" selectedimage="file='mul_check.png' dest='0,8,16,24'"/>
+                        </HorizontalLayout>
+                        <Control height="1" bkcolor="0xffeaeaea"/>
+                        <VerticalLayout height="360" inset="50,0,25,0" >
+                            <List name="account_choose_list" height="359" bordersize="0" itemhotbkcolor="#FFFFFFFF" itemselectedbkcolor="#FFFFFFFF" bkcolor="#FFFFFFFF" vscrollbar="true" hscrollbar="false" headerbkimage="file='.png'" itemalign="left" header="hidden"/>
+                            <Control height="1" bkcolor="0xffeaeaea"/>
+                        </VerticalLayout>
+                    </VerticalLayout>
+                    <!-- 应用恢复筛选 -->
+                    <VerticalLayout name="restore_app_choose_layout" visible="true" bkcolor="#FFFFFFFF" >
+                        <HorizontalLayout inset="50,0,30,0" height= "31" bkcolor="#fff7f7f7">
+                            <Label float="true" pos="50,0,250,31" textcolor="#ff000000" textpadding="0,6,0,7" font="3"  text="应用及数据" textid="IDS_BACKUP_APPLICATIONSANDDATA" />
+                            <CheckBox float="true" pos="445,0,545,31"  name="app_selectall_checkbox" text="全选" textid="IDS_COMMON_SELECTALL" tooltipid="IDS_COMMON_SELECTALL" textpadding="22,7,0,8" font="1" textcolor="0xff000000" selected="false" align="left" endellipsis="true" normalimage="file='mul_uncheck.png' dest='0,8,16,24'" selectedimage="file='mul_check.png' dest='0,8,16,24'"/>
+                            <CheckBox float="true" pos="568,0,688,31" visible="false" name="appdata_selectall_checkbox" text="数据" textid="IDS_BACKUP_APPDATA" tooltipid="IDS_BACKUP_APPDATA" textpadding="22,7,0,8" font="1" textcolor="0xff000000" selected="false" align="left" endellipsis="true" normalimage="file='mul_uncheck.png' dest='0,8,16,24'" selectedimage="file='mul_check.png' dest='0,8,16,24'"/>
+                        </HorizontalLayout>
+                        <Control height="1" bkcolor="0xffeaeaea"/>
+                        <VerticalLayout height="350" inset="50,0,25,0" >
+                            <List name="restore_app_choose_list" height="349" bkcolor="#FFFFFFFF" itemhotbkcolor="#FFFFFFFF" itemselectedbkcolor="#FFFFFFFF" vscrollbar="true" hscrollbar="false" header="hidden" itemalign="left"/>
+                            <Control height="1" bkcolor="0xffeaeaea"/>
+                        </VerticalLayout>
+                        <HorizontalLayout inset="50,0,54,0" height= "40" >
+                            <Button name="restore_data_tip_btn" width="10" normalimage="file='restore_data_tip.png' dest='0,5,10,16' " />
+                            <HorizontalLayout width= "400" height= "40">
+                                <Text name="restore_data_tip_lable" height= "40" textcolor="#FFf0460e"  textpadding="6,0,0,0" font="1"  text="您选择的应用数据将会覆盖手机中已有的应用数据" textid="IDS_BACKUP_APPDATARECOVER" tooltipid="IDS_BACKUP_APPDATARECOVER" />
+                            </HorizontalLayout>
+                            <Control name="restore_date_fill" />
+                            <CheckBox name="restore_recommend_choose" text="推荐选择" textid="IDS_RESTORE_RECOMMENDEDOPTIONS" textpadding="22,7,0,8" width="190" font="1" textcolor="0xff000000" selected="true" align="left" normalimage="file='mul_uncheck.png' dest='0,8,16,24'" selectedimage="file='mul_check.png' dest='0,8,16,24'"/>
+                            <Control width="76"/>
+                        </HorizontalLayout>
+                    </VerticalLayout>
+                    <!-- 多媒体数据(图片,视频，音频)筛选 -->
+                    <VerticalLayout name="restore_multilmedia_choose_layout" visible="true">
+                        <HorizontalLayout inset="50,0,4,0" height="31" bkcolor="#fff7f7f7">
+                            <Label name="restore_multilmedia_choose_tip" textcolor="#ff000000" textpadding="0,6,0,7" font="3"/>
+                            <Control />
+                            <CheckBox name="multilmedia_selectall_checkbox" text="全选" textid="IDS_COMMON_SELECTALL" textpadding="22,7,0,8"  width="98" font="1" textcolor="0xff000000" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,8,16,24'" selectedimage="file='mul_check.png' dest='0,8,16,24'"/>
+                        </HorizontalLayout>
+                        <Control height="1" bkcolor="0xffeaeaea" />
+                        <VerticalLayout height="360" inset="50,0,25,0">
+                            <List name="multilmedia_choose_list" height="359" bordersize="0" itemhotbkcolor="#FFFFFFFF" itemselectedbkcolor="#FFFFFFFF" bkcolor="#FFFFFFFF" vscrollbar="true" hscrollbar="false" headerbkimage="file='.png'" itemalign="left" header="hidden"/>
+                            <Control height="1" bkcolor="0xffeaeaea"/>
+                        </VerticalLayout>
+                    </VerticalLayout>
+                    <!-- 系统数据筛选 -->
+                    <VerticalLayout name="restore_system_choose_layout" visible="true">
+                        <HorizontalLayout inset="50,0,4,0" height= "31" bkcolor="#fff7f7f7">
+                            <Label name="restore_system_choose_tip" textcolor="#ff000000" textpadding="0,6,0,7" font="3"/>
+                            <Control />
+                            <CheckBox name="system_selectall_checkbox" text="全选" textid="IDS_COMMON_SELECTALL" textpadding="22,7,0,8" width="104" font="1" textcolor="0xff000000" selected="false" align="left" normalimage="file='mul_uncheck.png' dest='0,8,16,24'" selectedimage="file='mul_check.png' dest='0,8,16,24'"/>
+                        </HorizontalLayout>
+                        <Control height="1" bkcolor="0xffeaeaea"/>
+                        <VerticalLayout height="360" inset="50,0,25,0" >
+                            <List name="system_choose_list" height="359" bordersize="0" itemhotbkcolor="#FFFFFFFF" itemselectedbkcolor="#FFFFFFFF" bkcolor="#FFFFFFFF" vscrollbar="true" hscrollbar="false" headerbkimage="file='.png'" itemalign="left" header="hidden"/>
+                            <Control height="1" bkcolor="0xffeaeaea"/>
+                        </VerticalLayout>
+                    </VerticalLayout>
+                    <!-- 恢复过程及结果 -->
+                    <VerticalLayout name="restore_progress_layout" visible="true">
+                        <VerticalLayout name="restore_progress_top_layout" height="150" bkcolor="#fff7f7f7" >
+                            <Control />
+                            <VerticalLayout height="88" name="restore_process_layout" visible="true">
+                                <!-- 恢复过程进度展示 -->
+                                <HorizontalLayout height="24">
+                                    <Control width="110"/>
+                                    <Label name="restore_module_name" text="正在恢复:" align="left" font="3" textcolor="#ff000000" width="480" endellipsis="true"/>
+                                    <Control width="110"/>
+                                </HorizontalLayout>
+                                <Control height="2" />
+                                <HorizontalLayout height="30">
+                                    <Control width="110"/>
+                                    <Label name="restore_progress_speed" textcolor="#ff007DFF" text="速率:0.0M/S" font="3" autoadaptwidth="true" align="left"/>
+                                    <Control />
+                                    <Label name="restore_progress_percent" textcolor="#ff007DFF" text="0%" font="13" autoadaptwidth="true" align="right"/>
+                                    <Control width="110"/>
+                                </HorizontalLayout>
+                                <Control height="5" />
+                                <HorizontalLayout height="6">
+                                    <Control />
+                                    <Progress name="restore_progressbar" visible="true" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='3,3,3,3'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='3,3,3,3'" height="6" width="480" min="0" max="100" value="0" />
+                                    <Control />
+                                </HorizontalLayout>
+                                <Control height="1" />
+                                <HorizontalLayout height="24">
+                                    <Control />
+                                    <Label name="restore_tip_label" width="500" text="正在恢复，请勿熄灭移动设备屏幕或断开连接..." textid="IDS_RESTORING_TIP" height="24" font="3" textcolor="#ff000000" autoadaptwidth="true" />
+                                    <Control />
+                                </HorizontalLayout>
+                            </VerticalLayout>
+                            <!-- 恢复结果展示 -->
+                            <VerticalLayout height="100" name="restore_result_layout" visible="false" >
+                                <HorizontalLayout height="52">
+                                    <Control />
+                                    <Label name="restore_done_icon" bkimage="file='rom_send_finish.png'" height="52" width="52"/>
+                                    <Control />
+                                </HorizontalLayout>
+                                <Control height="8" />
+                                <VerticalLayout name="restore_result_label_big" height="42">
+                                    <Control />
+                                    <Text name="restore_resulttip_label" text="已完成" align="center" textid="IDS_COMMON_COMPLETED" font="5" textcolor="#ff000000" />
+                                    <Control />
+                                </VerticalLayout>
+                                <VerticalLayout name="restore_service_stop_tip" height="70" visible="false" >
+                                    <Control height="8" />
+                                    <HorizontalLayout height="40">
+                                        <Control />
+                                        <Text text="恢复失败，在恢复过程中，请勿清理后台应用或熄灭移动设备的屏幕" align="center" textid="IDS_RESTORE_FAILED_TIP" font="3" textcolor="#ff000000" textpadding="50,0,50,0" />
+                                        <Control />
+                                    </HorizontalLayout>
+                                </VerticalLayout>
+                            </VerticalLayout>
+                            <Control />
+                            <Control height="1" bkcolor="0xffeaeaea"/>
+                        </VerticalLayout>
+                        <VerticalLayout inset="50,0,25,0" >
+                            <List name="restore_state_list" height="240" bkcolor="#FFFFFFFF" itemhotbkcolor="#FFFFFFFF" itemselectedbkcolor="#FFFFFFFF" vscrollbar="true" hscrollbar="false" header="hidden" itemalign="left"/>
+                        </VerticalLayout>
+                    </VerticalLayout>
+                </TabLayout>
+                <!-- 按钮区域 -->
+                <HorizontalLayout height="32">
+                    <Control />
+                    <Button name="restore_cancel_btn" width="135" height="32" visible="false" text="取消" textid="IDS_COMMON_CANCEL" textcolor="#ff000000" hottextcolor="#ff2e94ff" pushedtextcolor="#ff0070e5" disabledtextcolor="#ff999999" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'" pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'" />
+                    <Control name="restore_btnspace" width="25" visible="false"/>
+                    <Button name="restore_ok_btn" width="135" height="32" text="开始恢复" textid="IDS_RESTORE_STARTRECOVERY" textcolor="#ff000000" hottextcolor="#ff2e94ff" pushedtextcolor="#ff0070e5" disabledtextcolor="#ff999999" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+                    <Control />
+                    <Button name="restore_cannot_restore_btn" float="true" pos="70,7,150,25" align="left"  visible="true" text="无法恢复数据?" textid="IDS_CANNOT_RESTOREDATA" tooltipid="IDS_CANNOT_RESTOREDATA" textcolor="#FF007DFF" hottextcolor="#ff2e94ff" pushedtextcolor="#ff0070e5" font="1"  />
+                </HorizontalLayout>
+                <Control height="30" />
+            </VerticalLayout>
+        </TabLayout>
+    </VerticalLayout>
+</Window>

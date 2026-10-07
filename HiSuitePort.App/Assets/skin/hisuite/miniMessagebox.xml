@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window size="400,250" caption="0,0,0,37" mininfo="400,250" showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33" linkhoverfontcolor="#FF0070E6" linkfontcolor="#FF007DFF">
+    <Include source="font.xml" />
+
+    <VerticalLayout padding="0,0,0,0" bkcolor="#FFFFFFFF" bordersize="1" bordercolor="#FFbebebe" inset="1,1,1,1">
+        <HorizontalLayout height="36" bkcolor="#0xFFECECEC" >
+            <HorizontalLayout>
+                <Label name="msgcaption" float="true"  pos="10, 0, 300, 36" text="提示" textid="IDS_COMMON_PROMPT" width="290" textcolor="#ff808080" font="3"/>
+            </HorizontalLayout>
+            <HorizontalLayout width="30" height="36" inset="0,8,10,0" childpadding="8">
+                <Button name="closebtn" width="20" height="20" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" foreimage="file='rom_close_normal.png' " hotimage="file='rom_close_hover.png'" pushedimage="file='rom_close_hover.png'" selectedimage="file='rom_close_hover.png'"/>
+            </HorizontalLayout>
+        </HorizontalLayout>
+
+        <Container height="1" bkcolor="#FFD7D7D7" />
+
+        <HorizontalLayout height="15">
+        </HorizontalLayout>
+
+        <VerticalLayout padding="0,0,0,0" bkcolor="#FFFFFFFF" >
+            <!-- 消息弹框 -->
+            <HorizontalLayout name="msg_layout" visible="true" width="400" inset="35,10,35,5">
+                <HorizontalLayout />
+                <Text visible="true" autoadaptwidth="false" name="message" font="3" align="left" vscrollbar="true" text="消息内容" textid="IDS_MESSAGEBOX_CONTENT" textcolor="#ff000000"/>
+                <HorizontalLayout />
+            </HorizontalLayout>
+
+            <!-- 正常按钮区域 -->
+            <HorizontalLayout name="common_btn_layout" visible="true" height="50">
+                <Control />
+                <Button name="OKBtn" width="135" height="32" text="同意" textid="IDS_COMMOM_AGREE" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+                <Control name="BtnSpace" width="25" visible="true"/>
+                <Button name="CancelBtn" width="135" height="32" text="取消" textid="IDS_COMMON_CANCEL" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" font="23" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+                <Control />
+            </HorizontalLayout>
+        </VerticalLayout>
+
+    </VerticalLayout>
+</Window>

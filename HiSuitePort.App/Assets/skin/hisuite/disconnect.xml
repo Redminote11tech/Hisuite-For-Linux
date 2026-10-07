@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+	<HorizontalLayout bkcolor="0xffffffff">
+		<VerticalLayout>
+			<VerticalLayout />
+			<HorizontalLayout height="167">
+				<HorizontalLayout />
+				<Control name="marquee_connecting_bk" visible= "false" width="251" bkimage="Connecting_1.png"/>
+				<Control name="marquee_disconnect_bk" width="251" bkimage="disconnect.png"/>
+				<HorizontalLayout />
+			</HorizontalLayout >
+			<VerticalLayout height="35"/>
+			<Label name="marquee_text" height="20" align="center" text="您的手机未连接" textid="IDS_DISCONNECT_PHONEISNOTCONNECTED" visible="true" font="3" textcolor="0xff333333"/>
+			<VerticalLayout height="17"/>
+			<HorizontalLayout height="32">
+				<HorizontalLayout />
+				<Button name="connect_btn" width="137"  align="center" text="立即连接" textid="IDS_DISCONNECT_CONNECTNOW" visible="true" font="23" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'" />
+				<HorizontalLayout />
+			</HorizontalLayout>
+			<VerticalLayout />
+		</VerticalLayout>
+	</HorizontalLayout>
+</Window>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+	<ListContainerElement width="126" height="132" >
+		<VerticalLayout bkcolor="#ffffffff">
+            <Button name="service_item_btn" width="96" height="102" visible="true" text="华为云服务"  font="3"  textcolor="#ff333333"  textpadding="0,82,0,0"  bkimage="file='com.huawei.android.ds.png' source='0,0,72,72' dest='12,0,84,72' "/>
+            <Container name="service_item_btn_hot" visible="false"  valign="top" float="true"  mouse="false"   bkimage="file='more_service_hot.png' corner='6,6,6,6'"  source="0,0,35,18" pos="58,0,93,19"/>
+	</VerticalLayout>		
+	</ListContainerElement>
+</Window>

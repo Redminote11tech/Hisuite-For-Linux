@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+	<Include source="font.xml" />
+	<ListContainerElement>
+		 <VerticalLayout height="38" name="group_menu_layout"  >
+			<HorizontalLayout  height="37" >
+				<CheckBox name = "group_menu_select" valign="center" visible="true" float="true" pos="15,10,0,0" width="16"  height="16" normalimage="file='single_unchecked.png'"  selectedimage="file='single_checked.png'"   />
+				<Label name="group_menu_lable" float="true" pos="41,7,0,0"  height="20" width="150" endellipsis="true" text="" font="3" textcolor="0xff333333"/>	
+				<CheckBox name = "group_menu_shirk" visible="false" selected="true" valign="center" float="true" pos="195,8,0,0"  width = "20" height="20"  normalimage="file='arrowdown.png' dest='5,5,15,15' " hotimage="file='arrowdownover.png' dest='5,5,15,15' "   selectedhotimage="file='arrowupover.png' dest='5,5,15,15' " selectedimage="file='arrowup.png' dest='5,5,15,15' "  />
+
+			</HorizontalLayout>
+			<Control name="group_menu_divide" height="1" bordersize="1"  bordercolor="0xffeaeaea"/>
+		</VerticalLayout>
+	</ListContainerElement>
+</Window>

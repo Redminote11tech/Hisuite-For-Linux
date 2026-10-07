@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window size="660,455" sizebox="4,4,6,6" caption="0,0,0,30" mininfo="660,455" maxinfo="660,455" showshadow="true" shadowimage="shadow.png" shadowcorner="23,13,23,33">
+    <Include source="font.xml" />
+    <VerticalLayout  >
+        <HorizontalLayout name="systemupdate_install_top" height="38" bkcolor="#FFececec" bordercolor="#FFCFCFCF" bordersize="1">
+            <HorizontalLayout name="system_update_list_layout">
+                <Text name="sysupdate_tittle_name"  text="系统更新" textid="IDS_HOME_SYSTEMUPDATE" pos="11, 7, 570, 34" float="true" textcolor="#ff808080" font="3" />
+            </HorizontalLayout>
+            <HorizontalLayout width="58" inset="0,8,10,10">
+                <Button name="minbtn" tooltip = "最小化" tooltipid="IDS_COMMON_MINIMIZE" pos ="0,0,20,20" foreimage="file='rom_min_normal.png'" hotimage="file='rom_min_hover.png'" pushedimage="file='rom_min_hover.png'" selectedimage="file='rom_min_hover.png'"/>
+                <Button name="closebtn" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" pos ="0,0,20,20" foreimage="file='rom_close_normal.png'" hotimage="file='rom_close_hover.png'" pushedimage="file='rom_close_hover.png'" selectedimage="file='rom_close_hover.png'"/>
+            </HorizontalLayout>
+        </HorizontalLayout>
+        <TabLayout name="sysupdate_tab" width="660" height="455">
+            <!-- 显示查询页面，异步等待。-->
+            <VerticalLayout name="query_tab" width="660" height="417">
+                <HorizontalLayout name="query_systemupdate_list" visible="true" bkcolor="#FFFFFFFF" >
+                    <VerticalLayout >
+                        <!--显示转圈图片 -->
+                        <Control height="95" />
+                        <HorizontalLayout  height="72">
+                            <HorizontalLayout />
+                            <ButtonGif name="query_list_load" visible="true" gifImage="loading.gif" width="72" />
+                            <HorizontalLayout />
+                        </HorizontalLayout>
+                        <Control height="12" />
+                        <HorizontalLayout height="30">
+                            <HorizontalLayout />
+                            <Label  text="检查更新中，请稍候..." textid="IDS_SYSTEMUPDATE_CHECKFORUPDATESPLEASEWAIT" textcolor="#ff000000" autoadaptwidth="true" font="9"/>
+                            <HorizontalLayout />
+                        </HorizontalLayout>
+                        <HorizontalLayout />
+                        <Control height="150" />
+                    </VerticalLayout>
+                </HorizontalLayout>
+                <HorizontalLayout height="61" bkcolor="#FFffffff">
+                    <HorizontalLayout />
+                    <Button  name="sys_query_cancel_btn" text="取消" textid="IDS_COMMON_CANCEL" width="135" height="32" font="23" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+                    <HorizontalLayout />
+                </HorizontalLayout>
+            </VerticalLayout>
+
+            <!-- 当前版本已经是最新版本的页面 -->
+            <VerticalLayout name="lasted_tab" width="660" height="417">
+                <HorizontalLayout name="already_new_systemupdate_list" visible="true" bkcolor="#FFFFFFFF" >
+                    <VerticalLayout >
+                        <Control height="112" />
+                        <HorizontalLayout  height="52">
+                            <HorizontalLayout />
+                            <Label  bkimage="sysup_shengji.png" width="52" />
+                            <HorizontalLayout />
+                        </HorizontalLayout>
+                        <Control height="12" />
+                        <HorizontalLayout height="30" width="660">
+                            <HorizontalLayout />
+                            <Label  name="label_sysupdate_alreadyversion" text="" textcolor="#ff000000" align="center" width="660" font="9"/>
+                            <HorizontalLayout />
+                        </HorizontalLayout>
+                        <Control height="3" />
+                        <HorizontalLayout height="20">
+                            <HorizontalLayout />
+                            <Label name="sysupdate_cur_ver_already" text="" textcolor="#ff808080" align="center" width="660" font="3"/>
+                            <HorizontalLayout />
+                        </HorizontalLayout>
+
+                        <Control height="22" />
+                        <HorizontalLayout >
+                            <Control />
+                            <Button name="sysupdate_switchversion_alreadypage" text="切换到其他版本" textid="IDS_SYSTEMUPDATE_SWITCHVERSIONALREADYPAGE" visible="false" textcolor="#ff007DFF" font="3" align="center" width="560" height="14" />
+                            <Control />
+                        </HorizontalLayout>
+                    </VerticalLayout>
+                </HorizontalLayout>
+                <HorizontalLayout height="61" bkcolor="#FFffffff">
+                    <HorizontalLayout />
+                    <Button  name="sys_iknow_btn" visible="true" text="知道了" textid="IDS_COMMON_UNDERSTOOD" width="135" height="32" font="23" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+                    <HorizontalLayout />
+                </HorizontalLayout>
+            </VerticalLayout>
+
+            <!-- 显示最新版本页面-->
+            <VerticalLayout name="newversion_tab" width="660" height="455">
+                <VerticalLayout name="show_sysupdate_list" visible="true" bkcolor="#FFFFFFFF">
+                    <HorizontalLayout  height="180" bkcolor="#FF4AA3FF" >
+                        <Control width="50" />
+                        <VerticalLayout width="140" height="180">
+                            <Control height="20"/>
+                            <Label  name="version_image" bkimage="sysup_emui.png" width="140" height="140" />
+                            <Label name="emui_version" text="" pos="50, 108, 90, 123" float="true" textcolor="#FFffffff" font="3"/>
+                            <Control height="20"/>
+                        </VerticalLayout>
+
+                        <Control width="18" />
+                        <VerticalLayout height="180" bkcolor="#FF4AA3FF">
+                            <HorizontalLayout height="47"/>
+
+                            <Label text="发现新版本" textid="IDS_UPDATE_DISCOVERINGNEWVERSION" textcolor="#FFFFFFFF" font="13"  height="40"/>
+                            <Control height="6" />
+                            <Label name="sysupdate_new_version" text="" textcolor="#ffffffff" autoadaptwidth="true" font="3"/>
+                        </VerticalLayout>
+
+                        <Button name="minbtn" tooltip = "最小化" tooltipid="IDS_COMMON_MINIMIZE" pos="606,8,0,0" width="22" height="21" float="true" foreimage="file='min_normal.png' " hotimage="file='min_press.png' source='0,0,22,21'" pushedimage="file='min_press.png' source='0,0,22,21'" selectedimage="file='min_press.png' source='0,0,22,21'"/>
+                        <Button name="closebtn" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" pos ="630,8,0,0"  width="22" height="21" float="true" foreimage="file='close_normal.png' " hotimage="file='close_press.png' source='0,0,22,21'" pushedimage="file='close_press.png' source='0,0,22,21'" selectedimage="file='close_press.png' source='0,0,22,21'"/>
+                        <HorizontalLayout width="10"/>
+
+                    </HorizontalLayout>
+
+                    <VerticalLayout height="203" >
+                        <HorizontalLayout height="12"/>
+                        <HorizontalLayout height="22">
+                            <HorizontalLayout width="30"/>
+                            <Label text="更新详情" textid="IDS_SYSTEMUPDATE_UPDATEDETAILS" textcolor="#ff808080" autoadaptwidth="true" height="22" font="3"/>
+                        </HorizontalLayout>
+                        <HorizontalLayout height="18"/>
+                        <HorizontalLayout height="22">
+                            <HorizontalLayout width="50"/>
+                            <Label text="特色内容" textid="IDS_SYSTEMUPDATE_FEATUREDCONTENT" textcolor="#ff808080" autoadaptwidth="true" font="3" height="22"/>
+                        </HorizontalLayout>
+                        <Control height="7" />
+                        <HorizontalLayout height="132">
+                            <HorizontalLayout width="50"/>
+                            <RichEdit readonly="true" name="changelogInfo" mouse="true" padding="0,0,25,0" height="122" font="1" vscrollbar="true" textcolor="#ff808080" text=""   />
+                        </HorizontalLayout>
+                    </VerticalLayout>
+                    <Control height="10" />
+                    <HorizontalLayout height="32">
+                        <Control />
+                        <Button  name="sys_up_btn" text="升级" textid="IDS_COMMON_UPGRADE" visible="true" width="135" height="32" font="23" hotimage="file='common_btn_blue_hover.png' corner='14,14,14,14'"  normalimage="file='common_btn_blue_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_blue_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_blue_desable.png' corner='14,14,14,14'" textcolor="#FFffffff" hottextcolor="0xffffffff" />
+                        <Control />
+                        <Button name="sysupdate_switchnext_newpage" text="切换到其他版本" textid="IDS_SYSTEMUPDATE_SWITCHVERSIONALREADYPAGE" visible="false" textcolor="#ff007DFF" pos="433,6,0,0" height="21" width="214" float="true" font="3" align="right"/>
+                    </HorizontalLayout>
+                </VerticalLayout>
+            </VerticalLayout>
+
+            <!-- 用户点击切换其他版本时展示的页面-->
+            <VerticalLayout name="switch_tab" width="660" height="455">
+                <VerticalLayout name="show_otherversion_page" visible="true" bkcolor="#FFFFFFFF" height="455">
+                    <VerticalLayout  height="180" bkcolor="#FF4AA3FF" >
+                        <HorizontalLayout >
+                            <Label name="sysupdate_curversion" text="" float="true" pos="12,7,550,30" textcolor="#ffc6eaec" font="3" autoadaptwidth="true"/>
+
+                            <Button name="minbtn" tooltip = "最小化" tooltipid="IDS_COMMON_MINIMIZE" pos="606,8,0,0" width="22" height="21" float="true" foreimage="file='min_normal.png' " hotimage="file='min_press.png' source='0,0,22,21'" pushedimage="file='min_press.png' source='0,0,22,21'" selectedimage="file='min_press.png' source='0,0,22,21'"/>
+                            <Button name="closebtn" tooltip = "关闭" tooltipid="IDS_COMMON_CLOSE" pos ="630,8,0,0"  width="22" height="21" float="true" foreimage="file='close_normal.png' " hotimage="file='close_press.png' source='0,0,22,21'" pushedimage="file='close_press.png' source='0,0,22,21'" selectedimage="file='close_press.png' source='0,0,22,21'"/>
+                            <HorizontalLayout width="10"/>
+                        </HorizontalLayout>
+
+                        <Label text="切换到其他版本" textid="IDS_SYSTEMUPDATE_SWITCHVERSIONALREADYPAGE" font="21" textcolor="#ffe8f6f7" align="center" height="51" />
+
+
+                        <HorizontalLayout inset="0,10,0,16">
+                            <HorizontalLayout />
+                            <!-- 显示切换版本或是回退版本 -->
+                            <HorizontalLayout  name="sysupdate_switch_version_tab_layout" inset="0,0,0,0" height="32" width="350" bkimage="file='rom_tab_disable.png' source='1,1,32,30' corner='10,10,10,10'">
+                                <Option name="sysupdate_version_tab_one" width="175" height="32" text="" hottextcolor="#FFd8f2f3" selectedtextcolor="#ff007DFF" textcolor="#ffffffff" font="3" bkimage="file='sysup_tab_bkimg.png' source='1,1,21,31' corner='15,16,1,16'" selectedimage="file='sysup_tab_left.png' source='1,1,18,31' corner='15,16,1,16'"  group="rom_list_tab" />
+                                <Container width="1" height="32" enabled="false" bkimage="file='rom_tab_line_disable.png' source='1,1,2,2' corner='0,0,0,0'"/>
+                                <Option name="sysupdate_version_tab_two" width="175" height="32" text="更早版本" textid="IDS_SYSTEMUPDATE_PREVIOUSVERSION" hottextcolor="#FFd8f2f3" selectedtextcolor="#ff007DFF" textcolor="#ffffffff" font="3" bkimage="file='sysup_tab_bkimg.png' source='22,1,42,31' corner='1,16,15,16' " selectedimage="file='sysup_tab_right.png' source='1,1,18,31' corner='1,16,15,16'" group="rom_list_tab"/>
+                            </HorizontalLayout>
+                            <HorizontalLayout />
+                        </HorizontalLayout>
+
+                    </VerticalLayout>
+
+                    <VerticalLayout height="210" >
+                        <HorizontalLayout height="40" >
+                            <HorizontalLayout width="30" />
+                            <VerticalLayout>
+                                <Control />
+                                <Label name="sysupdate_display_otherver" text="" align="left" font="3" textcolor="#ff000000" autoadaptwidth="true" />
+                                <Control />
+                            </VerticalLayout>
+                        </HorizontalLayout>
+
+                        <Container width="660" height="1" enabled="false" bkimage="file='rom_tab_line_disable.png' source='1,1,2,2' corner='0,0,0,0'"/>
+                        <Control height="12" />
+
+                        <HorizontalLayout height="22">
+                            <HorizontalLayout width="30"/>
+                            <Label text="特色内容" textid="IDS_SYSTEMUPDATE_FEATUREDCONTENT" textcolor="#ff808080" font="3" />
+                        </HorizontalLayout>
+
+                        <Control height="5" />
+
+                        <HorizontalLayout>
+                            <HorizontalLayout width="50"/>
+                            <RichEdit readonly="true" mouse="true" name="sysupdate_display_otherver_changelog" font="1" textcolor="#ff808080" vscrollbar="true" padding="0,0,25,0" height="122" text="" />
+                        </HorizontalLayout>
+
+                    </VerticalLayout>
+
+
+
+
+                    <Control height="10" />
+                    <HorizontalLayout height="32">
+                        <Control />
+                        <Button  name="sysupdate_switch_update_btn" text="升级" textid="IDS_COMMON_UPGRADE" width="135" height="32" font="23" hottextcolor="0xffffffff" hotimage="file='common_btn_blue_hover.png' corner='14,14,14,14'"  normalimage="file='common_btn_blue_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_blue_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_blue_desable.png' corner='14,14,14,14'" textcolor="#FFffffff"/>
+                        <Control />
+                        <Button name="sysupdate_previous_btn" text="返回" textid="IDS_COMMON_RETURN" textcolor="#ff007DFF" pos="30,6,0,0" height="30" width="200" float="true" font="4" align="left"/>
+                    </HorizontalLayout>
+
+
+                </VerticalLayout>
+            </VerticalLayout>
+
+            <!-- 显示下载，安装页面-->
+            <VerticalLayout name="download_tab" width="660" height="417">
+                <HorizontalLayout name="show_sysupdate_down_install" visible="true" bkcolor="#FFFFFFFF">
+                    <VerticalLayout>
+                        <Control height="149"/>
+
+                        <!-- 设置进度百分比 -->
+                        <HorizontalLayout width="660" height="24">
+                            <HorizontalLayout width="98"/>
+                            <Label name="sysup_progress_download_label" text="" textcolor="#FF007DFF" align="center"  font="13"/>
+                            <Label name="sysup_progress_install_label"  text="" textcolor="#FF007DFF" align="center"  font="13"/>
+                            <Label name="sysup_progress_update_label" visible="false" text="" textcolor="#FF007DFF" align="center"  font="13"/>
+                            <HorizontalLayout width="98"/>
+                        </HorizontalLayout>
+                        <!--Control height="2" /-->
+
+                        <!-- 设置进度条 -->
+                        <HorizontalLayout width="660" height="16">
+                            <HorizontalLayout width="90"/>
+                            <Control name="sysup_progress_download_stage" height="16" width="16" bkimage="rom_progress_stage_normal.png" />
+                            <Progress name="sysup_progress_download" padding="0,5,0,5" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='3,3,3,3'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='3,3,3,3'" height="6"  min="0" max="100" value="0" />
+
+                            <Control name="sysup_progress_install_stage" height="16" width="16" bkimage="rom_progress_stage_normal.png" />
+                            <Progress name="sysup_progress_install" padding="0,5,0,5" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='3,3,3,3'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='3,3,3,3'" height="6"  min="0" max="100" value="0" />
+
+                            <Control name="sysup_progress_update_stage" visible="false" height="16" width="16" bkimage="rom_progress_stage_normal.png" />
+                            <Progress name="sysup_progress_update" visible="false" padding="0,5,0,5" foreimage="file='rom_progress_value.png' source='1,1,20,6' corner='3,3,3,3'" bkimage="file='rom_progress_bk.png' source='1,1,20,6' corner='3,3,3,3'" height="6"  min="0" max="100" value="0" />
+
+                            <Control name="sysup_progress_finish_stage" height="16" width="16"  bkimage="rom_progress_stage_normal.png" />
+                            <HorizontalLayout width="90"/>
+                        </HorizontalLayout>
+                        <Control height="8" />
+
+                        <!-- 文字描述 下载，安装，完成-->
+                        <HorizontalLayout width="660" height="20" >
+                            <Label  text="下载" name="sysup_download_label" textid="IDS_COMMON_DOWNLOAD" textcolor="#FFc1c1c1" align="center"  font="3"/>
+                            <HorizontalLayout name="sysup_for_ab1" width="36"/>
+                            <Label  text="安装" name="sysup_install_label" textid="IDS_ROMUPDATE_INSTALLATION" textcolor="#FFc1c1c1" align="center"  font="3"/>
+                            <HorizontalLayout name="sysup_for_ab2" visible="false" width="36"/>
+                            <Label  name="sysup_update_label_desc" text="升级" visible="false" textid="IDS_COMMON_UPGRADE" textcolor="#FFc1c1c1" align="center"  font="3"/>
+                            <HorizontalLayout name="sysup_for_ab3" width="36"/>
+                            <Label  text="完成" name="sysup_done_label" textid="IDS_COMMON_FULFIL" textcolor="#FFc1c1c1" align="center"  font="3"/>
+                        </HorizontalLayout>
+
+                        <Control height="100" />
+
+                        <!-- 设置当前版本号 -->
+                        <HorizontalLayout  height="22" align="center">
+                            <HorizontalLayout />
+                            <Label name="sysupdate_new_version_down" text="" textcolor="#ff808080" align="center" width="660" font="3"/>
+                            <HorizontalLayout />
+                        </HorizontalLayout>  
+                    </VerticalLayout>
+                </HorizontalLayout>
+                <HorizontalLayout height="61" bkcolor="#FFffffff">
+                    <HorizontalLayout />
+                    <Button  name="sys_download_cancel_btn" text="取消" textid="IDS_COMMON_CANCEL" width="135" height="32" font="23" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+                    <HorizontalLayout />
+                </HorizontalLayout>
+            </VerticalLayout>
+
+            <!-- 升级异常 -->
+            <VerticalLayout name="err_tab" width="660" height="417">
+                <HorizontalLayout name="show_sysupdate_exception" visible="true" height="356" bkcolor="#FFFFFFFF">
+                    <VerticalLayout height="330">
+
+                        <Control height="112" />
+                        <HorizontalLayout  height="52">
+                            <HorizontalLayout />
+                            <Label  bkimage="sysup_gantanhao.png" width="52" />
+                            <HorizontalLayout />
+                        </HorizontalLayout>
+                        <Control height="7"/>
+                        <HorizontalLayout height="160" >
+                            <HorizontalLayout />
+                            <Text name="sysupexception_name" text="无法连接网络，请检查网络设置" textid="IDS_UPDATE_UNABLETOCONNECTNETWORKCHECKSETTING" textcolor="#ff000000" align="center" width="660" font="9"/>
+                            <HorizontalLayout />
+                        </HorizontalLayout>
+                        <Control  />
+
+                    </VerticalLayout>
+                </HorizontalLayout>
+                <HorizontalLayout name="systemupdate_install_bottom" height="61" bkcolor="#FFffffff">
+                    <HorizontalLayout />
+                    <Button  name="sys_confirm_btn_download" visible="true" text="确定" textid="IDS_COMMON_OK" width="135" height="32" font="23" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>		  
+                    <Button  name="sys_try_btn" visible="false" text="重试" textid="IDS_COMMON_RETRY" width="135" height="32" font="23" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'"/>
+                    <HorizontalLayout />
+                </HorizontalLayout>
+            </VerticalLayout>
+
+            <!-- 升级完成 -->
+            <VerticalLayout name="done_tab" width="660" height="417">
+                <HorizontalLayout name="show_sysupdate_done" visible="true" bkcolor="#FFFFFFFF" >
+                    <VerticalLayout >
+                        <Control height="107" />
+                        <HorizontalLayout  height="52">
+                            <HorizontalLayout />
+                            <Label  bkimage="rom_send_finish.png" width="52" />
+                            <HorizontalLayout />
+                        </HorizontalLayout>
+                        <Control height="12" />
+                        <HorizontalLayout height="30">
+                            <HorizontalLayout />
+                            <Label  text="完成" textid="IDS_COMMON_FULFIL" textcolor="#ff000000" autoadaptwidth="true" font="9"/>
+                            <HorizontalLayout />
+                        </HorizontalLayout>
+                        <Control height="8" />
+                        <HorizontalLayout height="18">
+                            <HorizontalLayout />
+                            <Label name="sysupdate_cur_ver" text="" textcolor="#ff808080" width="660" align="center" font="3"/>
+                            <HorizontalLayout />
+                        </HorizontalLayout>
+                        <Control height="18" />
+                        <HorizontalLayout height="22">
+                            <HorizontalLayout />
+                            <Label  name="devicerebooting" text="设备正在重启..." textid="IDS_SYSTEMUPDATE_DEVICEISRESTARTED" textcolor="#ff808080" autoadaptwidth="true" font="3"/>
+                            <HorizontalLayout />
+                        </HorizontalLayout>
+                        <Control height="8"/>
+                        <HorizontalLayout height="56" name="multiline_download_close_tip" visible="false" padding="50,0,35,0">
+                            <Text name="download_close_tip" text="回退成功后，手机可能会自动下载更新至新版本。若暂不更新，请确保WLAN自动下载和夜间安装已关闭"  align="left" textid="IDS_SYSTEM_VERSIONBACK_CLOSE_TIP" textcolor="#ff999999"  font="3"/>
+                        </HorizontalLayout>
+                        <Control height="24"/>
+                        <HorizontalLayout height="40" padding="0,0,0,24">
+                            <HorizontalLayout />
+                            <Button  name="sys_confirm_btn" text="确定" textid="IDS_COMMON_OK" width="135" height="32" font="23" textcolor="0xFF000000" hottextcolor="0xFF2E94FF" pushedtextcolor="0xFF0070E5" hotimage="file='common_btn_hover.png' corner='14,14,14,14'" normalimage="file='common_btn_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_disable.png' corner='14,14,14,14'" />
+                            <HorizontalLayout />
+                        </HorizontalLayout>
+                    </VerticalLayout>
+                </HorizontalLayout>
+            </VerticalLayout>
+        <!-- 回退提示 -->
+            <VerticalLayout name="rollback_tip_tab" width="660" height="417">
+                <VerticalLayout name="show_rollback_tip_tab" visible="true" bkcolor="#FFFFFFFF">
+                    <VerticalLayout vscrollbar="true" >
+                        <Text  text="此操作将彻底删除内部存储空间中的数据，包括：" padding="34,34,34,20" textid="OS_VERSIONBACK_TEXT01" textcolor="#ff000000" showhtml="true" font="5"/>
+                        <Text  text="·您的帐户" padding= "34,0,34,8" textid="OS_VERSIONBACK_TEXT02" textcolor="#ff000000" showhtml="true" font="5"/>
+                        <Text  text="·系统及应用数据和设置" padding="34,0,34,8" textid="OS_VERSIONBACK_TEXT03" textcolor="#ff000000" showhtml="true" font="5"/>
+                        <Text  text="·安装的应用" padding="34,0,34,8" textid="OS_VERSIONBACK_TEXT04" textcolor="#ff000000" showhtml="true" font="5"/>
+                        <Text  text="·音乐" padding="34,0,34,8" textid="OS_VERSIONBACK_TEXT05" textcolor="#ff000000" showhtml="true" font="5"/>
+                        <Text  text="·图片" padding="34,0,34,8" textid="OS_VERSIONBACK_TEXT06" textcolor="#ff000000" showhtml="true" font="5"/>
+                        <Text  text="·文件" padding="34,0,34,8" textid="OS_VERSIONBACK_TEXT07" textcolor="#ff000000" showhtml="true" font="5"/>
+                        <Text  text="·安全芯片中的信息" padding= "34,0,34,8" textid="OS_VERSIONBACK_TEXT08" textcolor="#ff000000" showhtml="true" font="5"/>
+                        <Text  text="·与帐号关联并存储在本设备上的系统、应用和个人数据" padding= "34,0,34,20" textid="OS_VERSIONBACK_TEXT09" textcolor="#ff000000" showhtml="true" font="5"/>
+                        <Text  text="为防止数据丢失，建议：" padding="34,0,34,8" textid="OS_VERSIONBACK_TEXT11" textcolor="#ff000000" showhtml="true" font="5"/>
+                        <Text  text="·先备份设备中的数据。" padding="34,0,34,8" textid="OS_VERSIONBACK_TEXT12" textcolor="#ff000000" showhtml="true" font="5"/>
+                        <Text  text="·已加密的存储卡请先解密" padding="34,0,34,10"  textid="OS_VERSIONBACK_TEXT13" textcolor="#ff000000" showhtml="true" font="5"/>
+                    </VerticalLayout>
+                    <HorizontalLayout height="32">
+                        <HorizontalLayout />
+                            <Button  name="rollback_btn" text="版本回退" endellipsis="true" tooltipid="OS_VERSIONBACK_TITLE" textid="OS_VERSIONBACK_TITLE" visible="true" width="135" height="32" font="23" hotimage="file='common_btn_blue_hover.png' corner='14,14,14,14'"  normalimage="file='common_btn_blue_normal.png' corner='14,14,14,14'"  pushedimage="file='common_btn_blue_press.png' corner='14,14,14,14'" disabledimage="file='common_btn_blue_desable.png' corner='14,14,14,14'" textcolor="#FFffffff" hottextcolor="0xffffffff" />
+                        <HorizontalLayout />
+                        </HorizontalLayout>
+                        <Control height="30" />
+                    </VerticalLayout>
+            </VerticalLayout>
+        </TabLayout>
+    </VerticalLayout>
+</Window>
