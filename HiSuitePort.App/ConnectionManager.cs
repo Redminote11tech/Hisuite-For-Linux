@@ -190,6 +190,12 @@ public sealed class ConnectionManager
         return Task.Run(() => client.Session!.DeleteContacts(ids));
     }
 
+    public Task<byte[]?> GetAppIconAsync(string package, int expectedVersion)
+    {
+        var client = ConnectedClient(expectedVersion);
+        return Task.Run(() => client.Session!.GetAppIcon(package));
+    }
+
     public Task<List<AppEntry>> GetAppsAsync()
     {
         var client = ConnectedClient();

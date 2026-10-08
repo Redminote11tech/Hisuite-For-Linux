@@ -6,6 +6,7 @@ using HiSuitePort.App.DuiLib;
 using HiSuitePort.Core;
 using System.Xml.Linq;
 using Avalonia;
+using Avalonia.Media.Imaging;
 
 namespace HiSuitePort.App;
 
@@ -109,6 +110,12 @@ public sealed class MessagesView : ListPage
 
 public sealed class AppsView : ListPage
 {
+    public event Action<int>? CountChanged;
+    private readonly Dictionary<string, Bitmap> _icons = new();
+    private readonly Dictionary<string, Image> _iconViews = new();
+    private readonly DuiRenderer _buttons = new(SkinPages.Root);
+    private readonly CheckBox _selectAll = new() { Content = "Select all", FontSize = 12 };
+    private readonly TextBlock _selectedCount = new() { Text = "Selected 0", FontSize = 12 };
     private List<AppEntry> _all = new();
     private readonly Button _refresh;
     private readonly Button _install;
@@ -116,7 +123,7 @@ public sealed class AppsView : ListPage
 
     public AppsView()
     {
-        var renderer = new DuiRenderer(SkinPages.Root);
+        var renderer = _buttons;
         renderer.LoadDocument("filemanager.xml");
         Button Toolbar(string source, string label)
         {
@@ -135,26 +142,37 @@ public sealed class AppsView : ListPage
         Search = new TextBox { Watermark = "Search apps", Width = 224, Height = 26,
             FontSize = 12, Margin = new(0, 6, 20, 5), HorizontalAlignment = HorizontalAlignment.Right };
         Search.TextChanged += (_, _) => Render();
-        var layout = new Grid { RowDefinitions = new RowDefinitions("37,38,*,50,24"), Background = Brushes.White };
-        layout.Children.Add(Search);
-        var header = new Grid { ColumnDefinitions = new ColumnDefinitions("*,150,150"), Background = new SolidColorBrush(Color.Parse("#F2F2F2")) };
+        var layout = new Grid { RowDefinitions = new RowDefinitions("38,*,50,24"), Background = Brushes.White };
+        Search.IsVisible = false;
+        var header = new Grid { ColumnDefinitions = new ColumnDefinitions("*,180,150"), Background = new SolidColorBrush(Color.Parse("#F2F2F2")) };
         int col = 0;
-        foreach (var title in new[] { "Name", "Version", "Size" })
+        foreach (var title in new[] { "Name ↑", "Size", "" })
         {
             var text = new TextBlock { Text = title, FontSize = 14, Foreground = Brushes.Gray, Margin = new(20, 9, 0, 0) };
             Grid.SetColumn(text, col++); header.Children.Add(text);
         }
-        Grid.SetRow(header, 1); layout.Children.Add(header);
+        Grid.SetRow(header, 0); layout.Children.Add(header);
         Rows.Spacing = 0;
         var rows = new ScrollViewer { Content = Rows };
-        Grid.SetRow(rows, 2); layout.Children.Add(rows);
+        Grid.SetRow(rows, 1); layout.Children.Add(rows);
         var toolbar = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right,
-            Margin = new(0, 0, 20, 0), Spacing = 5, Children = { _install, _uninstall, _refresh } };
+            Margin = new(0, 0, 20, 0), Spacing = 5, Children = { _uninstall, _refresh } };
+        _selectAll.IsCheckedChanged += (_, _) =>
+        {
+            _selectedApps.Clear(); if (_selectAll.IsChecked == true) foreach (var app in _all) _selectedApps.Add(app.Package);
+            Render();
+        };
+        var selection = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10,
+            VerticalAlignment = VerticalAlignment.Center, Margin = new(12, 0), Children = { _selectAll, _selectedCount } };
+        var bar = new Grid { Children = { selection, toolbar } };
+        var installMenu = new ContextMenu { Items = { new MenuItem { Header = "Install APK…" } } };
+        ((MenuItem)installMenu.Items[0]!).Click += async (_, _) => await Install();
+        ContextMenu = installMenu;
         var footer = new Border { Background = new SolidColorBrush(Color.Parse("#FCFCFC")),
-            BorderBrush = new SolidColorBrush(Color.Parse("#EAEAEA")), BorderThickness = new(0, 1, 0, 0), Child = toolbar };
-        Grid.SetRow(footer, 3); layout.Children.Add(footer);
+            BorderBrush = new SolidColorBrush(Color.Parse("#EAEAEA")), BorderThickness = new(0, 1, 0, 0), Child = bar };
+        Grid.SetRow(footer, 2); layout.Children.Add(footer);
         StatusBlock.FontSize = 12; StatusBlock.Margin = new(12, 3);
-        Grid.SetRow(StatusBlock, 4); layout.Children.Add(StatusBlock); Content = layout;
+        Grid.SetRow(StatusBlock, 3); layout.Children.Add(StatusBlock); Content = layout;
         AttachedToVisualTree += async (_, _) => { if (ConnectionManager.Instance.IsConnected && LoadedConnectionVersion != CurrentVersion) await Load(); };
     }
 
@@ -163,7 +181,7 @@ public sealed class AppsView : ListPage
         if (App.RenderSkinPath == null) throw new InvalidOperationException("Preview is only available in render mode.");
         _all = new() { new("HiSuite", "com.huawei.hisuite", "14.0", "32 MB", "", ""),
             new("Example application", "com.example.app", "1.0", "12 MB", "", "") };
-        Render(); Status("2 apps · render preview");
+        Render(); CountChanged?.Invoke(_all.Count); Status("2 apps · render preview");
     }
 
     private async System.Threading.Tasks.Task Install()
@@ -214,9 +232,26 @@ public sealed class AppsView : ListPage
             var items = await ConnectionManager.Instance.GetAppsAsync();
             if (!IsCurrent(version)) return;
             _all = items;
+            _selectedApps.IntersectWith(_all.Select(app => app.Package));
             LoadedConnectionVersion = version;
             Status($"{_all.Count} apps");
+            CountChanged?.Invoke(_all.Count);
             Render();
+            foreach (var app in _all.Take(40))
+            {
+                if (!IsCurrent(version)) break;
+                try
+                {
+                    var bytes = await ConnectionManager.Instance.GetAppIconAsync(app.Package, version);
+                    if (bytes == null || !IsCurrent(version)) continue;
+                    using var stream = new MemoryStream(bytes);
+                    var icon = Bitmap.DecodeToWidth(stream, 32);
+                    if (_icons.Remove(app.Package, out var previous)) previous.Dispose();
+                    _icons[app.Package] = icon;
+                    if (_iconViews.TryGetValue(app.Package, out var view)) view.Source = icon;
+                }
+                catch (Exception e) { if (!IsCurrent(version)) break; PortLog.Warn("App icon unavailable: " + e.Message); }
+            }
         }
         catch (Exception e) { Status($"failed: {e.Message}"); }
         finally { _refresh.IsEnabled = true; }
@@ -226,7 +261,9 @@ public sealed class AppsView : ListPage
 
     private void Render()
     {
-        Rows.Children.Clear();
+        Rows.Children.Clear(); _iconViews.Clear();
+        _selectedCount.Text = $"Selected {_selectedApps.Count}";
+        _uninstall.IsEnabled = _selectedApps.Count > 0;
         string filter = Search.Text?.Trim() ?? "";
         foreach (var a in _all.OrderBy(a => a.Label, StringComparer.OrdinalIgnoreCase))
         {
@@ -234,22 +271,45 @@ public sealed class AppsView : ListPage
                 !(a.Label.Contains(filter, StringComparison.OrdinalIgnoreCase) ||
                   a.Package.Contains(filter, StringComparison.OrdinalIgnoreCase)))
                 continue;
-            var cells = new Grid { ColumnDefinitions = new ColumnDefinitions("*,150,150"), Margin = new(20, 8) };
+            var cells = new Grid { ColumnDefinitions = new ColumnDefinitions("*,180,150"), Margin = new(20, 8) };
             var selected = new CheckBox { IsChecked = _selectedApps.Contains(a.Package), VerticalAlignment = VerticalAlignment.Center };
+            var icon = new Image { Width = 32, Height = 32,
+                Source = _icons.GetValueOrDefault(a.Package) ?? DuiNinePatch.LoadBitmap("app_module_icon.png", SkinPages.Root) };
+            _iconViews[a.Package] = icon;
             var label = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, Children =
-            { selected, new StackPanel { Children = { new TextBlock { Text = a.Label, FontSize = 14 },
-                new TextBlock { Text = a.Package, FontSize = 12, Foreground = Brushes.Gray } } } } };
+            { selected, icon, new StackPanel { Children = { new TextBlock { Text = a.Label, FontSize = 14 },
+                new TextBlock { Text = a.Version, FontSize = 12, Foreground = Brushes.Gray } } } } };
             cells.Children.Add(label);
-            var version = new TextBlock { Text = a.Version, FontSize = 12, Foreground = Brushes.Gray, VerticalAlignment = VerticalAlignment.Center };
-            Grid.SetColumn(version, 1); cells.Children.Add(version);
             var size = new TextBlock { Text = a.Size, FontSize = 12, Foreground = Brushes.Gray, VerticalAlignment = VerticalAlignment.Center };
-            Grid.SetColumn(size, 2); cells.Children.Add(size);
+            Grid.SetColumn(size, 1); cells.Children.Add(size);
+            var actionXml = new XElement(_buttons.NamedXml["file_storein_import_btn"]);
+            actionXml.SetAttributeValue("name", "uninstall_" + a.Package);
+            foreach (string attribute in new[] { "textid", "normalimage", "hotimage", "pushedimage", "disabledimage", "textpadding" }) actionXml.Attribute(attribute)?.Remove();
+            actionXml.SetAttributeValue("text", "Uninstall"); actionXml.SetAttributeValue("font", "1");
+            actionXml.SetAttributeValue("normalimage", "file='common_btn_normal.png' corner='14,14,14,14'");
+            actionXml.SetAttributeValue("hotimage", "file='common_btn_hover.png' corner='14,14,14,14'");
+            var uninstall = (Button)_buttons.BuildElement(actionXml);
+            uninstall.Width = 135; uninstall.Height = 28; uninstall.VerticalAlignment = VerticalAlignment.Center;
+            uninstall.Click += async (_, _) =>
+            {
+                int version = LoadedConnectionVersion ?? -1;
+                uninstall.IsEnabled = false;
+                try
+                {
+                    long result = await ConnectionManager.Instance.UninstallAppAsync(a.Package, version);
+                    Status(StatusText.DescribeInstall(result)); if (IsCurrent(version)) await Load();
+                }
+                catch (Exception e) { Status("Uninstall failed: " + e.Message); }
+                finally { uninstall.IsEnabled = true; }
+            };
+            Grid.SetColumn(uninstall, 2); cells.Children.Add(uninstall);
             var row = new Border { Child = cells, MinHeight = 60, Background = selected.IsChecked == true ? new SolidColorBrush(Color.Parse("#CCE5FF")) : Brushes.White,
                 BorderBrush = new SolidColorBrush(Color.Parse("#EAEAEA")), BorderThickness = new(0, 0, 0, 1) };
             selected.IsCheckedChanged += (_, _) =>
             {
                 if (selected.IsChecked == true) _selectedApps.Add(a.Package); else _selectedApps.Remove(a.Package);
                 row.Background = selected.IsChecked == true ? new SolidColorBrush(Color.Parse("#CCE5FF")) : Brushes.White;
+                _selectedCount.Text = $"Selected {_selectedApps.Count}"; _uninstall.IsEnabled = _selectedApps.Count > 0;
             };
             Rows.Children.Add(row);
         }
@@ -258,7 +318,8 @@ public sealed class AppsView : ListPage
     protected override void ResetDeviceData()
     {
         _all.Clear();
-        _selectedApps.Clear();
+        _selectedApps.Clear(); _iconViews.Clear();
+        foreach (var icon in _icons.Values) icon.Dispose(); _icons.Clear(); CountChanged?.Invoke(0);
     }
 
     protected override void ApplyFilter() => Render();

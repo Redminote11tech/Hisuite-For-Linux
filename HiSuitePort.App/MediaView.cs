@@ -38,7 +38,7 @@ public sealed class MediaView : UserControl
                 _deviceVersion = -1;
                 _selected.Clear();
                 _list = new(_mediaType, Array.Empty<MediaEntry>(), Array.Empty<MediaThumb>());
-                ClearItems();
+                ClearItems(); UpdateCount();
                 Status(connected ? "Connected. Select Refresh to load media." : "Phone disconnected. Select USB on Home to reconnect.");
             });
         };
@@ -285,6 +285,10 @@ public sealed class MediaView : UserControl
 
     private void UpdateCount()
     {
+        bool current = ConnectionManager.Instance.IsConnected && _deviceVersion == ConnectionManager.Instance.ConnectionVersion;
+        foreach (string action in _mediaType == Media.Images ? new[] { "export_pircture", "delete_pircture" } : new[] { "export_video", "delete_video" })
+            if (_r.Named.TryGetValue(action, out var button)) button.IsEnabled = current && _selected.Count > 0 && _refresh.IsEnabled;
+
         string name = _mediaType == Media.Images ? "pircture_selectcount" : "video_selectcount";
         if (_r.Named.GetValueOrDefault(name) is TextBlock count) count.Text = $"{_selected.Count} selected";
     }

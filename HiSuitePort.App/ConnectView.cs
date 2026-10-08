@@ -21,6 +21,12 @@ public sealed class ConnectView : UserControl
     private readonly Button _connectBtn = new() { Content = "Connect", Classes = { "primary" } };
     private readonly Button _usbBtn = new() { Content = "Re-run agent setup", Padding = new(14, 8) };
     private readonly TextBlock _status = new() { Foreground = Brushes.Gray, TextWrapping = TextWrapping.Wrap };
+    private readonly Border _page = new();
+    private Control _codePage = null!;
+    private Control _progressPage = null!;
+    private DuiProgress? _progress;
+    private bool _authenticating;
+    private readonly Avalonia.Threading.DispatcherTimer _animation = new() { Interval = TimeSpan.FromMilliseconds(60) };
     private bool _prepared;
     private bool _busy;
     private string? _preparedSerial;
@@ -39,26 +45,41 @@ public sealed class ConnectView : UserControl
             new XElement(header), new XElement(tabs.Elements().Last()));
         var codeRow = layout.Descendants().First(e => (string?)e.Attribute("name") == "connect_code_edit").Parent!;
         var instructions = codeRow.Parent!.Elements().First();
-        instructions.SetAttributeValue("height", "60");
+
+        var instruction = instructions.Descendants("Text").First(); instruction.SetAttributeValue("name", "code_instructions");
+        var phoneArt = layout.Descendants("Control").First(e => (string?)e.Attribute("bkimage") == "connect_wizard_wifi_connect_step.png");
+        phoneArt.SetAttributeValue("pos", "62,22,198,280"); // Float canvas starts after the right panel's 42px inset.
+        var codeColumn = codeRow.Parent!; codeColumn.SetAttributeValue("height", "420");
         var original = renderer.BuildElement(layout);
+        if (renderer.Named.GetValueOrDefault("code_instructions") is TextBlock instructionsText)
+        { instructionsText.TextWrapping = TextWrapping.Wrap; instructionsText.LineHeight = 18; instructionsText.MaxWidth = 335; }
+        _codePage = original;
+        var connecting = tabs.Elements().First(e => e.Descendants().Any(c => (string?)c.Attribute("name") == "usb_connecting_progress"));
+        _progressPage = renderer.BuildElement(new XElement("VerticalLayout", new XElement(header), new XElement(connecting)));
+        _progress = renderer.Named["usb_connecting_progress"] as DuiProgress;
+        _animation.Tick += (_, _) => { if (_progress != null) _progress.Value = (_progress.Value + 2) % 100; };
+        DetachedFromVisualTree += (_, _) => _animation.Stop();
         _codeBox = (TextBox)renderer.Named["connect_code_edit"];
         _codeBox.MaxLength = 8;
+        _codeBox.PasswordChar = '\0';
         _codeBox.Watermark = "8-digit code";
         _connectBtn = (Button)renderer.Named["verify_connect_btn"];
         if (renderer.Named["usbverify_tip"] is TextBlock tip) _status = tip;
         _status.Text = "";
         renderer.Clicked += (name, _) => { if (name == "connect_wizard_close_btn" && !_busy) GoHome?.Invoke(); };
-        Content = new StackPanel
-        {
-            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Spacing = 12,
-            Children =
-            {
-                new Border { Width = 662, Height = 452, Background = Brushes.White,
-                    BorderBrush = Brushes.LightGray, BorderThickness = new Thickness(1), Child = original },
-                new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8,
-                    Children = { _serialBox, _refreshBtn, _usbBtn } }
-            }
-        };
+        _page.Width = 662; _page.Height = 452; _page.Background = Brushes.White;
+        _page.BorderBrush = Brushes.LightGray; _page.BorderThickness = new(1); _page.Child = original;
+        _page.HorizontalAlignment = HorizontalAlignment.Center; _page.VerticalAlignment = VerticalAlignment.Center;
+        Content = _page;
+        // Device selection is only needed when several phones are attached.
+        // Keep transport/setup controls out of the stock code-entry dialog.
+        _serialBox.IsVisible = false;
+        _page.Child = null;
+        _serialBox.HorizontalAlignment = HorizontalAlignment.Left;
+        _serialBox.VerticalAlignment = VerticalAlignment.Bottom;
+        _serialBox.Margin = new(32, 0, 0, 20);
+        _codePage = new Grid { Children = { original, _serialBox } };
+        _page.Child = _codePage;
 
         _serialBox.SelectionChanged += (_, _) =>
         {
@@ -82,6 +103,7 @@ public sealed class ConnectView : UserControl
                 await DoConnect();
         };
 
+        _codeBox.TextChanged += (_, _) => UpdateConnectEnabled();
         _connectBtn.IsEnabled = false;
         if (ConnectionManager.Instance.IsConnected)
         {
@@ -117,6 +139,7 @@ public sealed class ConnectView : UserControl
         {
             var devices = await ConnectionManager.Instance.ListDevicesAsync();
             var selected = _serialBox.SelectedItem as string;
+            _serialBox.IsVisible = devices.Count > 1;
             _serialBox.ItemsSource = devices;
             _serialBox.SelectedItem = selected != null && devices.Contains(selected) ? selected : devices.FirstOrDefault();
             if (devices.Count == 0)
@@ -156,6 +179,7 @@ public sealed class ConnectView : UserControl
         var code = _codeBox.Text?.Trim() ?? "";
         if (code.Length != 8 || code.Any(c => c < '0' || c > '9'))
         { Status("enter the 8-digit code"); return; }
+        _authenticating = true;
         SetBusy(true);
         Status("connecting…");
         try
@@ -165,6 +189,8 @@ public sealed class ConnectView : UserControl
                 code,
                 string.IsNullOrWhiteSpace(_captureBox.Text) ? null : _captureBox.Text!.Trim());
             Status("connected");
+            _codeBox.Text = "";
+            GoHome?.Invoke();
         }
         catch (AuthRejected)
         {
@@ -175,13 +201,24 @@ public sealed class ConnectView : UserControl
         {
             Status($"failed: {e.Message}");
         }
-        finally { SetBusy(false); }
+        finally { _authenticating = false; SetBusy(false); }
     }
+
+    internal void PreviewConnecting()
+    {
+        if (App.RenderSkinPath == null) throw new InvalidOperationException("Render mode required.");
+        _page.Child = _progressPage; if (_progress != null) _progress.Value = 33;
+    }
+
+    private void UpdateConnectEnabled() => _connectBtn.IsEnabled = !_busy && _prepared &&
+        _codeBox.Text?.Length == 8 && _codeBox.Text.All(c => c >= '0' && c <= '9');
 
     private void SetBusy(bool busy)
     {
         _busy = busy;
-        _connectBtn.IsEnabled = !busy;
+        UpdateConnectEnabled();
+        _page.Child = busy && _authenticating ? _progressPage : _codePage;
+        if (busy && _authenticating) _animation.Start(); else _animation.Stop();
         _refreshBtn.IsEnabled = !busy;
         _usbBtn.IsEnabled = !busy;
         _serialBox.IsEnabled = !busy;

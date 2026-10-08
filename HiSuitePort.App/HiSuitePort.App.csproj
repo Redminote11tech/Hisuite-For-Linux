@@ -16,8 +16,8 @@
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>0.8.7</Version>
-    <InformationalVersion>0.8.7</InformationalVersion>
+    <Version>0.8.8</Version>
+    <InformationalVersion>0.8.8</InformationalVersion>
   </PropertyGroup>
 
   <ItemGroup>

@@ -248,6 +248,7 @@ public sealed class DuiRenderer
             "Window" => Build(e.Elements().First()),
             _ => new Decorator(),
         };
+        if (A(e, "enabled") == "false") result.IsEnabled = false;
         // DuiLib padding is the outer control margin; textpadding and inset
         // are separate. Ignoring it shifts nearly every original dialog.
         if (A(e, "padding") is { } paddingText)
@@ -466,7 +467,16 @@ public sealed class DuiRenderer
             {
                 var bmp = DuiNinePatch.LoadBitmap(bkImage.File, _skinRoot);
                 if (bmp != null)
-                    border.Background = new ImageBrush(bmp) { Stretch = Stretch.Fill };
+                {
+                    var brush = new ImageBrush(bmp) { Stretch = Stretch.Fill };
+                    if (bkImage.Source is string source)
+                    {
+                        var values = source.Split(',').Select(double.Parse).ToArray();
+                        if (values.Length == 4 && values[2] > values[0] && values[3] > values[1])
+                            brush.SourceRect = new RelativeRect(values[0], values[1], values[2] - values[0], values[3] - values[1], RelativeUnit.Absolute);
+                    }
+                    border.Background = brush;
+                }
             }
             var bs = (int?)e.Attribute("bordersize");
             var bc = ColorAttr(e, "bordercolor");
@@ -938,16 +948,34 @@ public sealed class DuiRenderer
         };
         var normal = ParseImage(A(e, "normalimage"));
         var selected = ParseImage(A(e, "selectedimage"));
+        var disabled = ParseImage(A(e, "disabledimage"));
         if (normal?.File != null && selected?.File != null)
         {
             cb.Template = new FuncControlTemplate<CheckBox>((control, _) =>
             {
-                var image = new Image { Width = normal.Dest?.Width ?? 16, Height = normal.Dest?.Height ?? 16,
-                    Stretch = Stretch.Fill, VerticalAlignment = VerticalAlignment.Center,
-                    HorizontalAlignment = HorizontalAlignment.Left };
-                void Update() => image.Source = DuiNinePatch.LoadBitmap(control.IsChecked == true ? selected.File : normal.File, _skinRoot);
-                control.IsCheckedChanged += (_, _) => Update(); Update();
-                return image;
+                var bitmap = DuiNinePatch.LoadBitmap(normal.File, _skinRoot);
+                var image = new Image { Width = normal.Dest?.Width ?? bitmap?.PixelSize.Width ?? 16,
+                    Height = normal.Dest?.Height ?? bitmap?.PixelSize.Height ?? 16,
+                    Stretch = Stretch.Fill, VerticalAlignment = normal.Dest != null ? VerticalAlignment.Top : VerticalAlignment.Center,
+                    Margin = new(normal.Dest?.X ?? 0, normal.Dest?.Y ?? 0, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
+                var caption = new TextBlock { Text = TextOf(e), TextWrapping = TextWrapping.NoWrap };
+                StyleText(caption, e);
+                caption.IsVisible = !string.IsNullOrWhiteSpace(caption.Text);
+                caption.HorizontalAlignment = HorizontalAlignment.Left; caption.VerticalAlignment = VerticalAlignment.Center;
+                if (A(e, "textpadding") is string textPadding)
+                {
+                    var values = textPadding.Split(',').Select(double.Parse).ToArray();
+                    if (values.Length == 4) { caption.Margin = new(values[0], values[1], values[2], values[3]); caption.VerticalAlignment = VerticalAlignment.Top; }
+                }
+                else caption.Margin = new(image.Width + 6, 0, 0, 0);
+                void Update()
+                {
+                    string file = !control.IsEnabled && disabled?.File != null ? disabled.File : control.IsChecked == true ? selected.File : normal.File;
+                    image.Source = DuiNinePatch.LoadBitmap(file, _skinRoot);
+                }
+                control.IsCheckedChanged += (_, _) => Update();
+                control.PropertyChanged += (_, change) => { if (change.Property == Control.IsEnabledProperty) Update(); };
+                Update(); return new Grid { Children = { image, caption } };
             });
             cb.MinHeight = 0; cb.MinWidth = 0; cb.Padding = new(0);
         }

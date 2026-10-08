@@ -23,6 +23,7 @@ public sealed class DeviceInfoView : UserControl
     private readonly Dictionary<string, Control> _treePages = new();
     private Control _devicePage = null!;
     private readonly List<(string Key, Button Btn)> _menuBtns = new();
+    private readonly TextBlock _installed = new() { Text = "Installed", FontSize = 12, Margin = new(42, 6, 0, 6), Foreground = new SolidColorBrush(Color.Parse("#007DFF")), IsVisible = false };
     public string SelectedModule { get; private set; } = "contacts";
 
     private static readonly (string Key, string Label)[] MenuEntries =
@@ -89,7 +90,14 @@ public sealed class DeviceInfoView : UserControl
             btn.Click += (_, _) => ShowTree(key);
             _menuBtns.Add((key, btn));
             menu.Children.Add(btn);
+            if (key == "apps") menu.Children.Add(_installed);
         }
+        var outlook = (Button)_r.BuildElement(new XElement("Button", new XAttribute("name", "outlook_unavailable"),
+            new XAttribute("text", "Outlook ›"), new XAttribute("font", "3"), new XAttribute("height", "38"),
+            new XAttribute("align", "left"), new XAttribute("textpadding", "42,0,0,0"),
+            new XAttribute("textcolor", "#ff666666"), new XAttribute("normalimage", "file='contact_email_normal.png' dest='15,11,31,27'")));
+        outlook.IsEnabled = false; outlook.Height = 38; outlook.HorizontalAlignment = HorizontalAlignment.Stretch;
+        ToolTip.SetTip(outlook, "Outlook synchronization is not available in this Linux build."); menu.Children.Add(outlook);
         menu.Children.Add(new Border { Height = 1, Margin = new Thickness(15, 14, 15, 10), Background = new SolidColorBrush(Color.Parse("#EAEAEA")) });
         var info = new Button { Content = "Device information", FontSize = 12, Background = Brushes.Transparent,
             HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left, Padding = new Thickness(15, 8) };
@@ -101,6 +109,7 @@ public sealed class DeviceInfoView : UserControl
 
     private void MarkSelected(string key)
     {
+        _installed.IsVisible = key == "apps";
         foreach (var (k, btn) in _menuBtns)
         {
             bool sel = k == key;
@@ -121,7 +130,10 @@ public sealed class DeviceInfoView : UserControl
         "pictures" => GetOrCreate(key, () => new MediaView(Media.Images)),
         "videos" => GetOrCreate(key, () => new MediaView(Media.Video)),
         "files" => GetOrCreate(key, () => new FilesView()),
-        "apps" => GetOrCreate(key, () => new AppsView()),
+        "apps" => GetOrCreate(key, () =>
+        {
+            var apps = new AppsView(); apps.CountChanged += count => _installed.Text = $"Installed ({count})"; return apps;
+        }),
         _ => _devicePage,
     };
 

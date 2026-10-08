@@ -36,7 +36,7 @@ public sealed class OriginalSkinUiTests
         {
             device.PreviewModule(key); device.Measure(new Size(1000, 588)); device.Arrange(new Rect(0, 0, 1000, 588));
         }
-        foreach (Window dialog in new Window[] { new SettingsDialog(), new AboutDialog() })
+        foreach (Window dialog in new Window[] { new SettingsDialog(), new AboutDialog(), new BackupDialog() })
         {
             Assert.True(dialog.Content is Control);
             var content = (Control)dialog.Content!;
@@ -90,7 +90,15 @@ public sealed class OriginalSkinUiTests
         var connect = new ConnectView();
         connect.Measure(new Size(1000, 588));
         connect.Arrange(new Rect(0, 0, 1000, 588));
-        Assert.Contains(Descendants(connect).OfType<TextBox>(), t => t.MaxLength == 8);
+        var code = Descendants(connect).OfType<TextBox>().Single(t => t.MaxLength == 8);
+        Assert.Equal('\0', code.PasswordChar);
+        code.Text = "12345678"; Dispatcher.UIThread.RunJobs();
+        var submit = Descendants(connect).OfType<Button>().Single(b => Descendants(b).OfType<TextBlock>().Any(t => t.Text == "connect"));
+        Assert.False(submit.IsEnabled); // A valid-looking code cannot connect an unprepared device.
+        connect.PreviewConnecting(); connect.Measure(new Size(1000, 588)); connect.Arrange(new Rect(0, 0, 1000, 588));
+        Assert.Contains(Descendants(connect).OfType<DuiProgress>(), p => p.Value == 33);
+        var backup = new BackupDialog();
+        Assert.All(Descendants((Control)backup.Content!).OfType<CheckBox>(), checkbox => Assert.False(checkbox.IsEnabled));
     }
 
     private static IEnumerable<Control> Descendants(Control c)

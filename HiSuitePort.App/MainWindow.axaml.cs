@@ -18,11 +18,12 @@ public partial class MainWindow : Window
     private Bitmap? _screenBitmap;
     private bool _capturing;
     private ConnectView? _connectView;
+    private Window? _connectWindow;
     private ConnectView ConnectionPage
     {
         get
         {
-            if (_connectView == null) { _connectView = new ConnectView(); _connectView.GoHome += SwitchToHome; }
+            if (_connectView == null) { _connectView = new ConnectView(); _connectView.GoHome += () => { _connectWindow?.Close(); SwitchToHome(); }; }
             return _connectView;
         }
     }
@@ -66,9 +67,9 @@ public partial class MainWindow : Window
         }
         else if (App.RenderPageName == "update")
             ShowPage(_updateView);
-        else if (App.RenderPageName is "settings" or "about")
+        else if (App.RenderPageName is "settings" or "about" or "backup")
         {
-            Window dialog = App.RenderPageName == "settings" ? new SettingsDialog() : new AboutDialog();
+            Window dialog = App.RenderPageName == "settings" ? new SettingsDialog() : App.RenderPageName == "backup" ? new BackupDialog() : new AboutDialog();
             var content = dialog.Content; dialog.Content = null; Content = content; MinWidth = dialog.Width; MinHeight = dialog.Height; Width = dialog.Width; Height = dialog.Height;
         }
         else if (App.RenderPageName == "contacts") ShowPage(_contactsView);
@@ -85,8 +86,13 @@ public partial class MainWindow : Window
             var content = dialog.Content; dialog.Content = null; Content = content;
             MinWidth = dialog.Width; MinHeight = dialog.Height; Width = dialog.Width; Height = dialog.Height;
         }
-        else if (App.RenderPageName == "connect")
-            ShowPage(ConnectionPage);
+        else if (App.RenderPageName is "connect" or "connect-progress")
+        { if (App.RenderPageName == "connect-progress") ConnectionPage.PreviewConnecting(); ShowPage(ConnectionPage); }
+        else if (App.RenderPageName == "home-tools")
+        {
+            SwitchToHome();
+            if (_renderer!.Named.GetValueOrDefault("screen_function_btn_layout") is Control tools) tools.IsVisible = true;
+        }
         else if (!ConnectionManager.Instance.IsConnected)
             SwitchToHome();   // its ctor auto-runs AutoBegin()
         Closed += (_, _) =>
@@ -130,6 +136,10 @@ public partial class MainWindow : Window
 
         if (_renderer.Named.GetValueOrDefault("screen_function_btn_layout") is Control previewTools)
         {
+            // The stock float rectangle has a zero right edge: DuiLib stretches
+            // it across the phone, whereas an Avalonia Canvas needs a width.
+            previewTools.Width = 208;
+            if (_renderer.Named.GetValueOrDefault("btn_screenshot_option") is Control arrow) arrow.Width = 12;
             previewTools.IsVisible = false;
             if (previewTools.Parent is Control previewArea)
             {
@@ -199,7 +209,7 @@ public partial class MainWindow : Window
             case "myphone": SwitchToDevice(); break;
             case "device_Click_Connect_Btn":
                 if (_cm.IsConnected) _ = RefreshPreview();
-                else ShowPage(ConnectionPage);
+                else ShowConnectionDialog();
                 break;
             case "refresh_screen": _ = RefreshPreview(); break;
             case "btn_screenshot": _ = SaveScreenshot(); break;
@@ -219,8 +229,7 @@ public partial class MainWindow : Window
             case "video_link_Btn": SwitchToDevice(); _deviceView.OpenModule("videos"); break;
             case "sys_update_btn":
             case "xxxxxxxxxxxxxx": ShowPage(_updateView); break;
-            case "backup_btn": ShowPage(new PlaceholderView("Back Up",
-                "Backup is not available in this Linux build yet.")); break;
+            case "backup_btn": new BackupDialog().Show(this); break;
             case "restore_btn": ShowPage(new PlaceholderView("Restore",
                 "Restoring a HiSuite backup is not available in this Linux build yet.")); break;
             case "sotfware_version": new AboutDialog().Show(this); break;
@@ -235,6 +244,17 @@ public partial class MainWindow : Window
                 break;
             }
         }
+    }
+
+    private void ShowConnectionDialog()
+    {
+        if (_connectWindow != null) { _connectWindow.Activate(); return; }
+        _connectWindow = new Window { Width = 662, Height = 452, CanResize = false,
+            SystemDecorations = SystemDecorations.None, Title = "Connect to Device", Content = ConnectionPage,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner };
+        _connectWindow.Closed += (_, _) => { if (_connectWindow != null) _connectWindow.Content = null; _connectWindow = null; };
+        _connectWindow.Opened += async (_, _) => { if (!_cm.IsConnected) await ConnectionPage.AutoBegin(); };
+        _connectWindow.Show(this);
     }
 
     private void OpenScreenshotFolder()
