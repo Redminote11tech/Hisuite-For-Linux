@@ -117,7 +117,7 @@ try
               catch (OperationCanceledException) { }
               catch (Exception e) { Console.Error.WriteLine("heartbeat failed: " + e.Message); stop.Cancel(); }
           });
-          Console.WriteLine("Persistent session ready. Commands: info, ota-info, ota-versions, ota-check [profile.json], ota-target-check <target.json>, ota-recovery-check <target.json>, ota-recovery-current, ota-rollback-current, ota-recovery-authorize <target.json>, ota-recovery-details, ota-recovery-export <file.json>, ota-recovery-save, ota-recovery-save-target <target.json>, apps, contacts, sms, images, videos, ping, ota-authorize <plan.json>, ota-stage <plan.json>, ota-install, quit. Listings print counts only.");
+          Console.WriteLine("Persistent session ready. Commands: info, ota-info, ota-versions, ota-check [profile.json], ota-target-check <target.json>, ota-custom-check <selection.json>, ota-recovery-check <target.json>, ota-recovery-current, ota-rollback-current, ota-recovery-authorize <target.json>, ota-recovery-details, ota-recovery-export <file.json>, ota-recovery-save, ota-recovery-save-target <target.json>, apps, contacts, sms, images, videos, ping, ota-authorize <plan.json>, ota-stage <plan.json>, ota-install, quit. Listings print counts only.");
           try
           {
               while (!stop.IsCancellationRequested)
@@ -197,6 +197,17 @@ try
                                       Console.WriteLine($"package type={package.PackageType} status={package.Status} checkEnd={package.CheckEnd}");
                                   foreach (var component in result.Components)
                                       Console.WriteLine($"type={component.PackageType} status={component.Status} id={component.VersionId} version={component.Version} url={component.Url}");
+                              }
+                              else if (command.Trim().StartsWith("ota-custom-check ", StringComparison.Ordinal))
+                              {
+                                  string json = await File.ReadAllTextAsync(command.Trim()[17..].Trim());
+                                  if (json.Length > 65536) throw new ProtocolException("Custom selection exceeds the size limit.");
+                                  var selection = System.Text.Json.JsonSerializer.Deserialize<CustomFirmwareQuery>(json)
+                                      ?? throw new ProtocolException("Invalid custom firmware selection.");
+                                  recoveryQuery = null; stagedOta = null;
+                                  var offer = await CustomFirmware.Query(cl, selection);
+                                  Console.WriteLine("Custom package set accepted by the native verifier. No firmware transfer or reboot.");
+                                  foreach (var package in offer.Packages) Console.WriteLine($"id={package.VersionId} version={package.VersionNumber}");
                               }
                               else if (command.Trim().StartsWith("ota-recovery-export ", StringComparison.Ordinal))
                               {

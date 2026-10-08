@@ -31,6 +31,7 @@ public sealed class OtaBundleTests
         public int Calls;
         public bool RejectRefresh;
         public bool Rollback;
+        public bool Custom;
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
         {
             Calls++;
@@ -39,7 +40,7 @@ public sealed class OtaBundleTests
             Assert.Equal("MOCK-TEST", body.RootElement.GetProperty("commonRules").GetProperty("devModel").GetString());
             Assert.Equal(Rollback ? "rollback" : "recovery", body.RootElement.GetProperty("commonRules").GetProperty("updateAction").GetString());
             Assert.Equal(Rollback ? "MOCK-LGRP 0.1" : "", body.RootElement.GetProperty("commonRules").GetProperty("factoryProductVersion").GetString());
-            Assert.Equal("MOCK-LGRP 1.0", body.RootElement.GetProperty("versionPackageRules")[0].GetProperty("versionNumber").GetString());
+            Assert.Equal(Custom ? Rollback ? "MOCK-LGRP 0.5" : "MOCK-LGRP 2.0" : "MOCK-LGRP 1.0", body.RootElement.GetProperty("versionPackageRules")[0].GetProperty("versionNumber").GetString());
             if (Calls == 1)
             {
                 Assert.Empty(device.ReceivedPush);
@@ -49,13 +50,17 @@ public sealed class OtaBundleTests
             return new(System.Net.HttpStatusCode.OK)
             {
                 Content = new StringContent(JsonSerializer.Serialize(new
-                { status = "0", authorizeResult = RejectRefresh && Calls > 1 ? "data=&sign=&cert=" : envelope }))
+                { status = "0", authorizeResult = RejectRefresh && Calls > 1 ? "data=&sign=&cert=" : envelope,
+                  versionList = Custom ? OtaAuthorization.ReadApprovalSummary(envelope).Select((a,i) => new { versionNumber = a.VersionNumber, versionId = (1000+i).ToString(), url = "https://update.dbankcdn.com/test/" + i + "/full/" }).ToArray() : [] }))
             };
         }
     }
 
     [Theory]
     [InlineData("valid")]
+    [InlineData("custom-valid")]
+    [InlineData("custom-valid-rollback")]
+    [InlineData("custom-refresh-rejected")]
     [InlineData("wrong-package-version")]
     [InlineData("wrong-version-id")]
     [InlineData("missing-version-id")]
@@ -66,7 +71,8 @@ public sealed class OtaBundleTests
     [InlineData("rollback-no-factory-version")]
     public async Task OfficialRecoveryAuthorizesExactPackagesBeforePushAndRefreshesBeforeInstall(string scenario)
     {
-        bool rollback = scenario.StartsWith("rollback-", StringComparison.Ordinal) || scenario == "valid-rollback";
+        bool custom = scenario.StartsWith("custom-", StringComparison.Ordinal);
+        bool rollback = scenario == "custom-valid-rollback" || scenario.StartsWith("rollback-", StringComparison.Ordinal) || scenario == "valid-rollback";
         using var device = new MockAgent
         {
             FactoryProductVersion = scenario == "rollback-no-factory-version" ? "" : "0000MOCK-LGRP 0.1",
@@ -109,13 +115,14 @@ public sealed class OtaBundleTests
                 { versionNumber = v, versionId = (scenario == "wrong-version-id" && i == 0 ? 2000 : 1000 + i).ToString(), status = "0" })
             });
             string envelope = "data=" + Convert.ToBase64String(Encoding.UTF8.GetBytes(approved)) + "&sign=FAKE&cert=FAKE";
-            using var handler = new RecoveryHandler(device, envelope) { RejectRefresh = scenario == "refresh-rejected", Rollback = rollback };
+            using var handler = new RecoveryHandler(device, envelope) { RejectRefresh = scenario.EndsWith("refresh-rejected"), Rollback = rollback, Custom = custom };
             using var http = new HttpClient(handler);
             string planPath = Path.Combine(dir, "plan.json");
             File.WriteAllText(planPath, JsonSerializer.Serialize(new OtaBundlePlan("MOCK-TEST", "MOCK 1.0", packages,
-                scenario == "rollback-no-offer" ? null : offer, rollback)));
+                scenario == "rollback-no-offer" ? null : offer, rollback)
+                { CustomQuery = custom ? new(offer, versions, 2, rollback) : null }));
             if (scenario == "native-rejected") device.SaveAuthStatus = 7;
-            if (scenario is "valid" or "valid-rollback" or "refresh-rejected")
+            if (custom || scenario is "valid" or "valid-rollback" or "refresh-rejected")
             {
                 var staged = await OtaBundle.Stage(client, planPath, http);
                 Assert.Equal(offer, staged.RecoveryOffer);
@@ -123,7 +130,7 @@ public sealed class OtaBundleTests
                 Assert.Equal(envelope, device.SavedAuthEnvelope);
                 Assert.Equal("/data/update/", device.SavedAuthPath);
                 Assert.Equal(1, handler.Calls);
-                if (scenario is "valid" or "valid-rollback")
+                if (scenario is "valid" or "valid-rollback" or "custom-valid" or "custom-valid-rollback")
                 {
                     await OtaBundle.Install(client, staged, http);
                     Assert.Equal(1, device.OtaInstallRequests);

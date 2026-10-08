@@ -8,7 +8,9 @@ namespace HiSuitePort.Core;
 
 public sealed record UserSubmissionRow(string Model, string CustVendor,
     IReadOnlyList<(string Name, string FilelistUrl)> Packages,
-    IReadOnlyList<IReadOnlyList<string>> Compatibility);
+    IReadOnlyList<IReadOnlyList<string>> Compatibility)
+{ public int RequestType { get; init; }
+  public int QueryMode { get; init; } = -1; }
 
 /// <summary>User-submitted firmware database (ffusersubmission.byethost17.com,
 /// the Firm Finder v2 submission service). Format: same LZW compression as
@@ -79,7 +81,9 @@ public static class UserSubmissions
                 if (a.GetArrayLength() > 3 && a[3].ValueKind == System.Text.Json.JsonValueKind.Array)
                     foreach (var c in a[3].EnumerateArray())
                         compat.Add(c.EnumerateArray().Select(x => x.GetString() ?? "").ToList());
-                rows.Add(new UserSubmissionRow(model, custVendor, packages, compat));
+                rows.Add(new UserSubmissionRow(model, custVendor, packages, compat)
+                { RequestType = a.GetArrayLength() > 4 && a[4].TryGetInt32(out int route) ? route : 0,
+                  QueryMode = a.GetArrayLength() > 5 && a[5].TryGetInt32(out int mode) ? mode : -1 });
             }
             catch (System.Text.Json.JsonException) { /* skip malformed row */ }
         }

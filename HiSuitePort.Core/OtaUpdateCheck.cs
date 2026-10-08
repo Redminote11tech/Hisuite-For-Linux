@@ -14,6 +14,7 @@ public sealed record OtaCheckResult(string Status, IReadOnlyList<OtaOfferedCompo
 {
     public IReadOnlyList<OtaPackageCheckStatus> PackageResults { get; init; } = [];
     public IReadOnlyList<string> ResponseFields { get; init; } = [];
+    internal UpdateAuthInfo? QueryIdentity { get; init; }
 }
 public sealed record OtaPackageCheckStatus(int PackageType, string Status, string CheckEnd);
 
@@ -133,7 +134,7 @@ public static class OtaUpdateCheck
                     throw new ProtocolException("Combined update response exceeds the size limit.");
                 data.Write(buffer, 0, count);
             }
-            return ParseResponse(new UTF8Encoding(false, true).GetString(data.ToArray()));
+            return ParseResponse(new UTF8Encoding(false, true).GetString(data.ToArray())) with { QueryIdentity = identity };
         }
         finally { if (ownsClient) http.Dispose(); }
     }

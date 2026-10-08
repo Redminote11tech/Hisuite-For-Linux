@@ -246,6 +246,23 @@ public sealed class ConnectionManager
         finally { _firmwareGate.Release(); }
     }
 
+    public async Task<CustomFirmwareContext> GetCustomFirmwareContextAsync(int expectedVersion)
+    {
+        var client = ConnectedClient(expectedVersion);
+        await _firmwareGate.WaitAsync();
+        try { return await Task.Run(() => CustomFirmware.Context(client)); }
+        finally { _firmwareGate.Release(); }
+    }
+
+    public async Task<OfficialOtaOffer> QueryCustomFirmwareAsync(CustomFirmwareQuery query,
+        CancellationToken ct, int expectedVersion)
+    {
+        var client = ConnectedClient(expectedVersion);
+        await _firmwareGate.WaitAsync(ct);
+        try { return await Task.Run(() => CustomFirmware.Query(client, query, ct), ct); }
+        finally { _firmwareGate.Release(); }
+    }
+
     public async Task<OfficialOtaOffer?> QueryOfficialOtaAsync(bool rollback = false,
         CancellationToken ct = default, int? expectedVersion = null)
     {

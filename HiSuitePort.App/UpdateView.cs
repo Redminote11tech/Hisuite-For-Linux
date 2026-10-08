@@ -63,12 +63,16 @@ public sealed class UpdateView : UserControl
             DuiRenderer.Fill(_renderer.Named["show_rollback_tip_tab"], grid);
         }
         _renderer.Clicked += OnClick;
-        Content = new Border
+        var wrapper = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        var custom = new Button { Content = "Custom firmware…", HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 8, 0, 0), IsEnabled = !_installRequested && _staged == null };
+        custom.Click += async (_, _) => { if (!_busy) await OpenCustom(); };
+        var frame = new Border
         {
             Background = Brushes.White, BorderBrush = new SolidColorBrush(Color.Parse("#CFCFCF")), BorderThickness = new Thickness(1),
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             Width = 662, Height = 457, Child = body
         };
+        wrapper.Children.Add(frame); wrapper.Children.Add(custom); Content = wrapper;
         Set("label_sysupdate_alreadyversion", _message);
         Set("sysupdate_cur_ver_already", _current);
         Set("sys_iknow_btn", "Check for updates");
@@ -164,6 +168,43 @@ public sealed class UpdateView : UserControl
         finally { _busy = false; _cancel.Dispose(); _cancel = null; }
     }
 
+    private async Task OpenCustom()
+    {
+        if (!_cm.IsConnected) { Error(new ProtocolException("Connect your phone before selecting custom firmware.")); return; }
+        _version = _cm.ConnectionVersion; _offer = null; _staged = null;
+        _busy = true;
+        try
+        {
+            var context = await _cm.GetCustomFirmwareContextAsync(_version);
+            if (_version != _cm.ConnectionVersion) throw new ProtocolException("Device connection changed.");
+            _current = context.Build;
+            ShowCustom(context);
+        }
+        catch (Exception e) { Error(e); }
+        finally { _busy = false; }
+    }
+    private void ShowCustom(CustomFirmwareContext context)
+    {
+        var view = new CustomFirmwareView(context);
+        view.Back += () => { _message = "Check for updates or select custom firmware."; Show("lasted_tab"); };
+        view.Check += async query =>
+        {
+            if (_busy) return;
+            _busy = true; _cancel = new(); Show("query_tab");
+            try
+            {
+                _offer = await _cm.QueryCustomFirmwareAsync(query, _cancel.Token, _version);
+                if (_version != _cm.ConnectionVersion) throw new ProtocolException("Device connection changed.");
+                _message = "Custom firmware authorization accepted by the phone.";
+                Show(query.Rollback ? "switch_tab" : "newversion_tab");
+            }
+            catch (OperationCanceledException) { ShowCustom(context); }
+            catch (Exception e) { Error(e); }
+            finally { _busy = false; _cancel.Dispose(); _cancel = null; }
+        };
+        Content = view;
+    }
+
     private static string CacheRoot => OfficialOta.CacheRoot;
 
     private async Task Stage()
@@ -231,6 +272,8 @@ public sealed class UpdateView : UserControl
         var versions = new OtaInstalledVersions("NAM-LGRP1-CHN 103.0.0.163", "NAM-AL00-CUST 103.0.0.160(C00)", "NAM-AL00-PRELOAD 103.0.0.7(C00R2)");
         _offer = new("NAM-AL00", _current, state == "rollback", new("NAM-AL00", "all-cn", "C00", versions),
             [new(versions.Base, "preview", ""), new(versions.Cust, "preview", ""), new(versions.Preload, "preview", "")]);
+        if (state == "custom")
+        { ShowCustom(new("NAM-AL00", _current, _offer.Target)); return; }
         Show(state switch { "offer" => "newversion_tab", "rollback" => "rollback_tip_tab", "switch" => "switch_tab", "progress" => "download_tab", _ => "lasted_tab" });
         if (state == "progress") Progress(new("Downloading update_full_base.zip", 55, 100));
     }

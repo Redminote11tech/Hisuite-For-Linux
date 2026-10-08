@@ -80,7 +80,7 @@ public static class FirmwareSearch
     /// <summary>LZW decode: URL-safe base64 alphabet, 18-bit codes (3 chars
     /// per code), literal chars &lt; 256 carry a +24 offset. Faithful port of
     /// the Firm Finder worker (js/jquery.js).</summary>
-    public static string LzwDecode(string data)
+    public static string LzwDecode(string data, int maxDecodedCharacters = 32 * 1024 * 1024)
     {
         var outp = new StringBuilder();
         int Code(int i) =>
@@ -103,9 +103,12 @@ public static class FirmwareSearch
             else if (dict.TryGetValue(code, out var e)) entry = e;
             else if (code == dictSize) entry = last + last[0];
             else break;
+            if (outp.Length + entry.Length > maxDecodedCharacters) throw new ProtocolException("Firmware catalogue exceeds the decoded size limit.");
             outp.Append(entry);
             dict[dictSize] = last + entry[0];
             dictSize++;
+            // The website worker resets before the maximum 18-bit code.
+            if (dictSize == (1 << 18) - 1) { dict.Clear(); dictSize = 256; }
             last = entry;
             i += 3;
         }

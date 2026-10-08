@@ -6,9 +6,11 @@ namespace HiSuitePort.Core;
 
 public sealed record OtaProgress(string Step, long? Done = null, long? Total = null);
 
-public sealed record OtaBundlePlan(string Model, string CurrentBuild, OtaBundlePackage[] Packages, OtaProxyTarget? RecoveryOffer = null, bool Rollback = false);
+public sealed record OtaBundlePlan(string Model, string CurrentBuild, OtaBundlePackage[] Packages, OtaProxyTarget? RecoveryOffer = null, bool Rollback = false)
+{ public CustomFirmwareQuery? CustomQuery { get; init; } }
 public sealed record OtaBundlePackage(string Path, long Size, string Sha256, string? VersionId = null);
-public sealed record StagedOtaBundle(string Model, string CurrentBuild, string[] RemotePaths, OtaAuthorizationTarget[] Targets, string Directory, OtaProxyTarget? RecoveryOffer = null, bool Rollback = false);
+public sealed record StagedOtaBundle(string Model, string CurrentBuild, string[] RemotePaths, OtaAuthorizationTarget[] Targets, string Directory, OtaProxyTarget? RecoveryOffer = null, bool Rollback = false)
+{ public CustomFirmwareQuery? CustomQuery { get; init; } }
 
 public static class OtaBundle
 {
@@ -18,6 +20,7 @@ public static class OtaBundle
             ?? throw new ArgumentException("Invalid OTA plan.");
         CheckDevice(client, plan.Model, plan.CurrentBuild);
         RequireRecoveryOfferForRollback(plan.Rollback, plan.RecoveryOffer);
+        if (plan.CustomQuery != null && plan.RecoveryOffer == null) throw new ProtocolException("Custom firmware requires an explicit approved package set.");
         if (plan.Packages is not { Length: > 0 } ||
             plan.Packages.Select(p => System.IO.Path.GetFileName(p.Path)).Distinct(StringComparer.OrdinalIgnoreCase).Count() != plan.Packages.Length)
             throw new ArgumentException("OTA packages must have unique names.");
@@ -38,7 +41,7 @@ public static class OtaBundle
         if (status != 1 || string.IsNullOrWhiteSpace(directory))
             throw new ProtocolException($"The phone refused the OTA directory (status={status}).");
         Report(progress, "Agent OTA directory: " + directory);
-        await Provision(client, plan.Model, targets, directory, plan.RecoveryOffer, authorizationHttp, plan.Rollback);
+        await Provision(client, plan.Model, targets, directory, plan.RecoveryOffer, authorizationHttp, plan.Rollback, plan.CustomQuery);
         Report(progress, "Huawei authorization accepted and provisioned by the phone.");
         var paths = new List<string>();
         // Test the smallest package first, then stage the large files. Preserve install order below.
@@ -89,14 +92,14 @@ public static class OtaBundle
         }
         foreach (var package in plan.Packages)
             paths.Add(directory.TrimEnd('/') + "/" + System.IO.Path.GetFileName(package.Path));
-        return new(plan.Model, plan.CurrentBuild, paths.ToArray(), targets, directory, plan.RecoveryOffer, plan.Rollback);
+        return new(plan.Model, plan.CurrentBuild, paths.ToArray(), targets, directory, plan.RecoveryOffer, plan.Rollback) { CustomQuery = plan.CustomQuery };
     }
 
     public static async Task Install(HiSuiteClient client, StagedOtaBundle staged, HttpClient? authorizationHttp = null, Action<OtaProgress>? progress = null)
     {
         CheckDevice(client, staged.Model, staged.CurrentBuild);
         // Refresh immediately before installation: another identity query can rotate the native token.
-        await Provision(client, staged.Model, staged.Targets, staged.Directory, staged.RecoveryOffer, authorizationHttp, staged.Rollback);
+        await Provision(client, staged.Model, staged.Targets, staged.Directory, staged.RecoveryOffer, authorizationHttp, staged.Rollback, staged.CustomQuery);
         var response = client.OtaInstall(staged.RemotePaths, reboot: true, rollback: staged.Rollback);
         long status = (long)response["status"];
         Report(progress, $"cmd 451: {status} — {ProtocolConsts.DescribeOta451(status)}");
@@ -110,25 +113,33 @@ public static class OtaBundle
             ?? throw new ArgumentException("Invalid OTA plan.");
         CheckDevice(client, plan.Model, plan.CurrentBuild);
         RequireRecoveryOfferForRollback(plan.Rollback, plan.RecoveryOffer);
+        if (plan.CustomQuery != null && plan.RecoveryOffer == null) throw new ProtocolException("Custom firmware requires an explicit approved package set.");
         var targets = plan.Packages.Select(p => OtaAuthorization.ReadTarget(p.Path, p.VersionId)).ToArray();
         if (plan.RecoveryOffer != null) ValidateRecoveryTargets(plan.RecoveryOffer, targets);
         var (status, directory) = client.ModuleRomDir(ProtocolConsts.RomDirOta, 0);
         if (status != 1 || string.IsNullOrWhiteSpace(directory))
             throw new ProtocolException("Phone refused its OTA directory.");
-        await Provision(client, plan.Model, targets, directory, plan.RecoveryOffer, rollback: plan.Rollback);
+        await Provision(client, plan.Model, targets, directory, plan.RecoveryOffer, rollback: plan.Rollback, customQuery: plan.CustomQuery);
         Report(progress, "Huawei authorization accepted and provisioned. No firmware transferred or recovery requested.");
     }
 
     private static async Task Provision(HiSuiteClient client, string model,
-        OtaAuthorizationTarget[] targets, string directory, OtaProxyTarget? offer, HttpClient? http = null, bool rollback = false)
+        OtaAuthorizationTarget[] targets, string directory, OtaProxyTarget? offer, HttpClient? http = null, bool rollback = false, CustomFirmwareQuery? customQuery = null)
     {
         RequireRecoveryOfferForRollback(rollback, offer);
+        if (customQuery != null && offer == null) throw new ProtocolException("Custom firmware requires an explicit approved package set.");
         if (offer == null)
         {
             await OtaAuthorization.ProvisionAsync(client.Session!, model, targets, directory, http: http);
             return;
         }
         ValidateRecoveryTargets(offer, targets);
+        if (customQuery != null)
+        {
+            if (customQuery.Rollback != rollback) throw new ProtocolException("Custom rollback mode differs from the staged plan.");
+            await CustomFirmware.Provision(client, customQuery, offer, targets, directory, http);
+            return;
+        }
         var phone = OtaDeviceProfile.Collect(client, "Hisuite_14.0.0.370-Linux", "en-us");
         offer.Apply(phone);
         // Stock recovery queries select using installed versions. The signed

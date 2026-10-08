@@ -5,7 +5,8 @@ namespace HiSuitePort.Core;
 
 public sealed record OtaOfferedPackage(string VersionNumber, string VersionId, string Url);
 public sealed record OfficialOtaOffer(string Model, string CurrentBuild, bool Rollback,
-    OtaProxyTarget Target, OtaOfferedPackage[] Packages);
+    OtaProxyTarget Target, OtaOfferedPackage[] Packages)
+{ public CustomFirmwareQuery? CustomQuery { get; init; } }
 
 /// <summary>Official offer selection, download and the same native-gated bundle workflow used by the CLI.</summary>
 public static class OfficialOta
@@ -93,7 +94,7 @@ public static class OfficialOta
                 throw new ProtocolException("Package VERSION.mbn differs from Huawei's selected offer.");
             files.Add(new(path, info.Size, hash, package.VersionId));
         }
-        var plan = new OtaBundlePlan(offer.Model, offer.CurrentBuild, files.ToArray(), offer.Target, offer.Rollback);
+        var plan = new OtaBundlePlan(offer.Model, offer.CurrentBuild, files.ToArray(), offer.Target, offer.Rollback) { CustomQuery = offer.CustomQuery };
         string planPath = Path.Combine(directory, "install-plan.json");
         await File.WriteAllTextAsync(planPath, JsonSerializer.Serialize(plan, new JsonSerializerOptions { WriteIndented = true }), ct);
         return planPath;

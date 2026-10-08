@@ -45,7 +45,7 @@ public sealed class OriginalSkinUiTests
         progress.Value = 55;
         Assert.False(progress.IsArrangeValid);
 
-        foreach (string state in new[] { "offer", "switch", "rollback", "progress" })
+        foreach (string state in new[] { "offer", "switch", "rollback", "progress", "custom" })
         {
             var view = new UpdateView();
             view.Preview(state);

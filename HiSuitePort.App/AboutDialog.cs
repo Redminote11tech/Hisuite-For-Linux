@@ -8,7 +8,7 @@ public sealed class AboutDialog : StockDialog
     {
         foreach (var e in root.Descendants().Where(e => (string?)e.Attribute("textid") == "IDS_ABOUT_HUAWEIMOBILEASSISTANT"))
         { e.Attribute("textid")?.Remove(); e.SetAttributeValue("text", "Hisuite-For-Linux"); }
-        SetText(root, "HiSuiteShownVersion", "0.8.2 · Unofficial Linux implementation");
+        SetText(root, "HiSuiteShownVersion", "0.8.3 · Unofficial Linux implementation");
         SetText(root, "Copyright_About_Label", "Made by RedmiNote11Tech");
         SetText(root, "OfficialWebSite_About", "RedmiNote11Tech on GitHub");
         SetText(root, "OfficialWebSiteBBS_About", "MIT license");
