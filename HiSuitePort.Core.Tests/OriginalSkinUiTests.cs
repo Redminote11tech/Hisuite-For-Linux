@@ -45,13 +45,22 @@ public sealed class OriginalSkinUiTests
         progress.Value = 55;
         Assert.False(progress.IsArrangeValid);
 
-        foreach (string state in new[] { "offer", "switch", "rollback", "progress", "custom", "custom-advanced" })
+        foreach (string state in new[] { "offer", "switch", "rollback", "progress", "custom", "custom-advanced", "local" })
         {
             var view = new UpdateView();
             view.Preview(state);
             view.Measure(new Size(1000, 588));
             view.Arrange(new Rect(0, 0, 1000, 588));
             Assert.True(double.IsFinite(view.DesiredSize.Height));
+            if (state == "local")
+            {
+                var save = Descendants(view).OfType<Button>().Single(b => Descendants(b).OfType<TextBlock>().Any(t => t.Text == "Save base.UPDATE.APP…"));
+                Assert.False(save.IsEnabled);
+                Descendants(view).OfType<TextBox>().Single(t => t.Watermark!.StartsWith("Exact base version")).Text = "NOH-LGRP1-CHN 104.2.0.196";
+                Descendants(view).OfType<TextBox>().Single(t => t.Watermark!.StartsWith("Huawei CDN")).Text = "https://update.dbankcdn.com/full/";
+                Dispatcher.UIThread.RunJobs(); // TextBox.TextChanged is dispatched asynchronously.
+                Assert.True(save.IsEnabled);
+            }
             if (state is "custom" or "custom-advanced")
             {
                 var authorize = Descendants(view).OfType<Button>().Single(b => Descendants(b).OfType<TextBlock>().Any(t => t.Text == "Check authorization"));

@@ -26,3 +26,7 @@
 # Shipped FAQ/help documents stay local too.
 /HiSuitePort.App/Assets/skin/hisuite/FAQ.html
 /HiSuitePort.App/Assets/skin/hisuite/FAQ.files/
+
+# Downloaded firmware containers are not source.
+*.APP
+*.app

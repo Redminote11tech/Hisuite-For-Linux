@@ -40,15 +40,15 @@ public static class UserSubmissions
     }
 
     public static async Task<List<UserSubmissionRow>> LoadAsync(string cachePath,
-        Action<string>? log = null, CancellationToken ct = default)
+        Action<string>? log = null, CancellationToken ct = default, bool refresh = false)
     {
         lock (Gate)
         {
-            if (_rows != null) return _rows;
+            if (_rows != null && !refresh) return _rows;
         }
         Directory.CreateDirectory(Path.GetDirectoryName(cachePath)!);
         string raw;
-        if (File.Exists(cachePath))
+        if (File.Exists(cachePath) && !refresh)
         {
             raw = Encoding.ASCII.GetString(File.ReadAllBytes(cachePath)).Trim();
         }

@@ -22,11 +22,11 @@ public static class FirmwareSearch
     /// <summary>Download (with caching) and decode the database, grouping rows
     /// by the model part of "MODEL - CUST".</summary>
     public static async Task<Dictionary<string, List<FirmwareRow>>> LoadDatabaseAsync(
-        string cachePath, Action<string>? log = null, CancellationToken ct = default)
+        string cachePath, Action<string>? log = null, CancellationToken ct = default, bool refresh = false)
     {
-        if (_byModel != null) return _byModel;
+        if (_byModel != null && !refresh) return _byModel;
         Directory.CreateDirectory(Path.GetDirectoryName(cachePath)!);
-        if (!File.Exists(cachePath))
+        if (!File.Exists(cachePath) || refresh)
         {
             log?.Invoke("downloading firmware database (2.5 MB)…");
             using var client = FirmwareNetwork.CreateClient(TimeSpan.FromMinutes(5));
@@ -67,9 +67,9 @@ public static class FirmwareSearch
     }
 
     public static async Task<List<FirmwareRow>> SearchAsync(string model,
-        string cachePath, Action<string>? log = null, CancellationToken ct = default)
+        string cachePath, Action<string>? log = null, CancellationToken ct = default, bool refresh = false)
     {
-        var db = await LoadDatabaseAsync(cachePath, log, ct);
+        var db = await LoadDatabaseAsync(cachePath, log, ct, refresh);
         var hits = new List<FirmwareRow>();
         foreach (var (key, rows) in db)
             if (key.Contains(model.Trim(), StringComparison.OrdinalIgnoreCase))

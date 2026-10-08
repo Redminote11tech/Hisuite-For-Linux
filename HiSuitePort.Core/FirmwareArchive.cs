@@ -11,17 +11,22 @@ public static class FirmwareArchive
     public static async Task<FirmwareArchiveResult> Download(OfficialOtaOffer offer, string destination,
         bool extractUpdateApp = false, Action<OtaProgress>? progress = null, CancellationToken ct = default)
     {
+        ValidateDestination(destination);
+        string planPath = await OfficialOta.Download(offer, destination, progress, ct);
+        var plan = JsonSerializer.Deserialize<OtaBundlePlan>(await File.ReadAllTextAsync(planPath, ct))
+            ?? throw new ProtocolException("Invalid downloaded package manifest.");
+        var apps = extractUpdateApp ? await ExtractUpdateApps(plan, progress, ct) : [];
+        return new(Path.GetDirectoryName(planPath)!, plan.Packages.Select(p => p.Path).ToArray(), apps);
+    }
+
+    internal static void ValidateDestination(string destination)
+    {
         if (string.IsNullOrWhiteSpace(destination) || !Path.IsPathRooted(destination))
             throw new ArgumentException("Choose an absolute firmware archive directory.");
         string fullDestination = Path.GetFullPath(destination).TrimEnd(Path.DirectorySeparatorChar);
         string cache = Path.GetFullPath(OfficialOta.CacheRoot).TrimEnd(Path.DirectorySeparatorChar);
         if (fullDestination == cache || fullDestination.StartsWith(cache + Path.DirectorySeparatorChar, StringComparison.Ordinal))
             throw new ArgumentException("Choose a folder outside the managed firmware cache to keep this archive.");
-        string planPath = await OfficialOta.Download(offer, destination, progress, ct);
-        var plan = JsonSerializer.Deserialize<OtaBundlePlan>(await File.ReadAllTextAsync(planPath, ct))
-            ?? throw new ProtocolException("Invalid downloaded package manifest.");
-        var apps = extractUpdateApp ? await ExtractUpdateApps(plan, progress, ct) : [];
-        return new(Path.GetDirectoryName(planPath)!, plan.Packages.Select(p => p.Path).ToArray(), apps);
     }
 
     internal static async Task<string[]> ExtractUpdateApps(OtaBundlePlan plan,

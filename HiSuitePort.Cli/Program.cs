@@ -3,6 +3,8 @@ using HiSuitePort.Core;
 if (args.Length == 0)
 {
     Console.WriteLine("usage: huiteport doctor                          — diagnose USB/adb/agent/forward\n" +
+                      "                 huiteport archive-search <model> [version] [CUST] — fresh base listings\n" +
+                      "                 huiteport archive-base <url> <exact-version> <dir> [--keep-zip] — PC only\n" +
                       "                 huiteport search <model>            — both firmware databases\n" +
                       "                 huiteport verify <url>              — resolve package + approval\n" +
                       "                 huiteport download <url> [dir]      — download + hash check\n" +
@@ -27,6 +29,8 @@ for (int i = 0; i < args.Length; i++)
 if (rest.FirstOrDefault() is "--help" or "-h" or "help")
 {
     Console.WriteLine("usage: huiteport doctor                          — diagnose USB/adb/agent/forward\n" +
+                      "                 huiteport archive-search <model> [version] [CUST] — fresh base listings\n" +
+                      "                 huiteport archive-base <url> <exact-version> <dir> [--keep-zip] — PC only\n" +
                       "                 huiteport search <model>            — both firmware databases\n" +
                       "                 huiteport verify <url>              — resolve package + approval\n" +
                       "                 huiteport download <url> [dir]      — download + hash check\n" +
@@ -42,7 +46,7 @@ if (rest.FirstOrDefault() is "--help" or "-h" or "help")
 
 // doctor/search/verify/download/inspect/scan/extract are pure local/HTTP — the rest need the phone
 var phoneFree = rest.FirstOrDefault() is
-    "doctor" or "search" or "fw" or "verify" or "download" or "inspect" or "scan" or "extract";
+    "archive-search" or "archive-base" or "doctor" or "search" or "fw" or "verify" or "download" or "inspect" or "scan" or "extract";
 var needsDevice = !phoneFree;
 
 static (int Code, string Out, string Err) RunTool(string file, string args)
@@ -60,6 +64,8 @@ try
         "doctor" => 1,
         "push" or "pull" => 4,
         "ota" => 3,
+        "archive-search" => 2,
+        "archive-base" => 4,
         "search" or "fw" or "verify" or "download" or "inspect" or "scan" or "extract" or
         "session" or "info" or "sms" or "contacts" or "apps" or "debug-apps" or "media" or "shot" or "identity" => 2,
         _ => throw new ArgumentException("Unknown command. Run huiteport --help."),
@@ -377,6 +383,27 @@ try
           Console.WriteLine(state == "device"
               ? "device is adb-ready — next: huiteport -s " + (adbSerial ?? "") + " info <8-digit code>"
               : "fix the phone-side step indicated above, then rerun: huiteport doctor");
+          break;
+      }
+      case "archive-search":
+      {
+          var matches = await LocalFirmwareArchive.Search(rest[1], rest.Count > 2 ? rest[2] : "", rest.Count > 3 ? rest[3] : "");
+          if (matches.Length == 0) Console.WriteLine("No matching full base package listed. An exact CDN URL is needed; no older version substituted.");
+          foreach (var p in matches)
+              Console.WriteLine($"{p.Version} ({p.Model}, {p.Region})\n    {p.Url}");
+          break;
+      }
+      case "archive-base":
+      {
+          long tick = 0;
+          var result = await LocalFirmwareArchive.DownloadBase(new(rest[2], rest[1], "", ""), Path.GetFullPath(rest[3]),
+              rest.Contains("--keep-zip"), p =>
+              {
+                  long now = System.Diagnostics.Stopwatch.GetTimestamp();
+                  if (p.Done != p.Total && now - tick < System.Diagnostics.Stopwatch.Frequency / 4) return;
+                  tick = now; Console.WriteLine($"{p.Step}: {p.Done}/{p.Total}");
+              });
+          Console.WriteLine("Computer only: " + result.UpdateApps.Single());
           break;
       }
       case "search" or "fw":

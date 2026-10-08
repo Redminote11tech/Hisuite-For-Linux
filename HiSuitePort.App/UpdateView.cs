@@ -90,9 +90,16 @@ public sealed class UpdateView : UserControl
         app.Click += async (_, _) => { if (!_busy) await DownloadToComputer(true); };
         archive.ContextMenu = new ContextMenu { ItemsSource = new[] { zip, app } };
         archive.Click += (_, _) => archive.ContextMenu.Open(archive);
+        var local = SkinPages.Button(_renderer, "Local firmware…");
+        local.Click += (_, _) =>
+        {
+            if (_busy) return;
+            var view = new LocalFirmwareView(_device?.Model ?? "");
+            view.Back += () => Show(_page); Content = view;
+        };
         var footer = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 16,
             HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(24, 8),
-            Children = { archive, custom } };
+            Children = { local, archive, custom } };
         footer.IsVisible = page is "lasted_tab" or "newversion_tab" or "switch_tab";
         var shell = new StackPanel();
         shell.Children.Add(body);
@@ -338,6 +345,7 @@ public sealed class UpdateView : UserControl
         var versions = new OtaInstalledVersions("NAM-LGRP1-CHN 103.0.0.163", "NAM-AL00-CUST 103.0.0.160(C00)", "NAM-AL00-PRELOAD 103.0.0.7(C00R2)");
         _offer = new("NAM-AL00", _current, state == "rollback", new("NAM-AL00", "all-cn", "C00", versions),
             [new(versions.Base, "preview", ""), new(versions.Cust, "preview", ""), new(versions.Preload, "preview", "")]);
+        if (state == "local") { Content = new LocalFirmwareView("NOH-AN00", "4.2.0.196", "C00"); return; }
         if (state.StartsWith("custom"))
         { ShowCustom(new("NAM-AL00", _current, _offer.Target));
           if (state == "custom-advanced" && Content is CustomFirmwareView custom) custom.PreviewAdvanced();
