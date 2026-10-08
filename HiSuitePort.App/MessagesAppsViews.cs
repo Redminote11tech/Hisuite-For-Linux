@@ -14,55 +14,82 @@ public sealed class MessagesView : ListPage
 {
     private readonly DuiRenderer _r = new(SkinPages.Root);
     private List<SmsEntry> _all = new();
-    private readonly Button _refresh = new() { Content = "Refresh", Classes = { "primary" } };
+    private long? _thread;
+    private bool _loading;
+    private readonly StackPanel _messages = new() { Spacing = 12, Margin = new(16) };
 
     public MessagesView()
     {
-        _refresh.Click += async (_, _) => await Load();
-
-        Content = BuildShell("Messages", _refresh);
+        var skin = _r.LoadDocument("sms.xml");
+        Search = (TextBox)_r.Named["sms_search_edit"];
+        Search.Watermark = "Search messages";
+        Search.PropertyChanged += (_, e) => { if (e.Property == TextBox.TextProperty) Render(); };
+        DuiRenderer.Fill(_r.Named["conversionList"], new ScrollViewer { Content = Rows });
+        DuiRenderer.Fill(_r.Named["smsList"], new ScrollViewer { Content = _messages });
+        _r.Named["sms_loading_label"].IsVisible = false;
+        foreach (string name in new[] { "createsms", "deletesms", "importsms", "exportsms", "card_send_btn", "smsedit", "selectAllsms", "sms_look_contact_btn" })
+            if (_r.Named.TryGetValue(name, out var control))
+            { control.IsEnabled = false; ToolTip.SetTip(control, "This action is not implemented in the Linux client yet."); }
+        _r.Clicked += async (name, _) => { if (name == "refreshsms") await Load(); };
+        var dock = new DockPanel();
+        var status = new Border { Padding = new(12, 4), Child = StatusBlock };
+        DockPanel.SetDock(status, Dock.Bottom); dock.Children.Add(status); dock.Children.Add(skin);
+        Content = dock;
+        AttachedToVisualTree += async (_, _) =>
+        { if (ConnectionManager.Instance.IsConnected && LoadedConnectionVersion != CurrentVersion) await Load(); };
     }
-
-    private async System.Threading.Tasks.Task Load()
+    private async Task Load()
     {
-        if (!_refresh.IsEnabled) return;
+        if (_loading) return;
         int version = CurrentVersion;
-        Status("loading SMS (cmd 422) — the phone will prompt for permissions…");
-        _refresh.IsEnabled = false;
+        _loading = true; _r.Named["sms_loading_label"].IsVisible = true;
+        Status("Loading messages… Allow message access on the phone if prompted.");
         try
         {
             var items = await ConnectionManager.Instance.GetSmsAsync();
             if (!IsCurrent(version)) return;
-            _all = items;
-            LoadedConnectionVersion = version;
-            Status($"{_all.Count} messages");
-            Render();
+            _all = items; LoadedConnectionVersion = version;
+            Status($"{_all.Count} messages"); Render();
         }
-        catch (Exception e) { Status($"failed: {e.Message}"); }
-        finally { _refresh.IsEnabled = true; }
+        catch (Exception e) { if (CurrentVersion == version) Status(e.Message); }
+        finally { _loading = false; _r.Named["sms_loading_label"].IsVisible = false; }
     }
-
     private void Render()
     {
         Rows.Children.Clear();
         string filter = Search.Text?.Trim() ?? "";
-        foreach (var m in _all.OrderByDescending(m => m.Date))
+        var threads = _all.GroupBy(m => m.ThreadId).Where(g => filter.Length == 0 ||
+            g.Any(m => m.Address.Contains(filter, StringComparison.OrdinalIgnoreCase) || m.Body.Contains(filter, StringComparison.OrdinalIgnoreCase)))
+            .OrderByDescending(g => g.Max(m => m.Date)).ToList();
+        if (!threads.Any(g => g.Key == _thread)) _thread = threads.FirstOrDefault()?.Key;
+        foreach (var group in threads)
         {
-            if (filter.Length > 0 &&
-                !(m.Address.Contains(filter, StringComparison.OrdinalIgnoreCase) ||
-                  m.Body.Contains(filter, StringComparison.OrdinalIgnoreCase)))
-                continue;
-            Rows.Children.Add(Row(
-                Cell(DateTimeOffset.FromUnixTimeMilliseconds(m.Date).LocalDateTime
-                    .ToString("yyyy-MM-dd HH:mm"), 150),
-                Cell(m.Address, 160, bold: true),
-                Cell(m.Body, 480),
-                Cell(m.SmsType == 1 ? "inbox" : m.SmsType == 2 ? "sent" : "other", 60)));
+            var last = group.MaxBy(m => m.Date)!;
+            var row = new Border { Padding = new(12), MinHeight = 66,
+                BorderThickness = new(0, 0, 0, 1), BorderBrush = new SolidColorBrush(Color.Parse("#EAEAEA")),
+                Background = group.Key == _thread ? new SolidColorBrush(Color.Parse("#CCE5FF")) : Brushes.White,
+                Child = new StackPanel { Spacing = 6, Children = { new TextBlock { Text = last.Address, FontSize = 13 },
+                    new TextBlock { Text = last.Body, FontSize = 12, Foreground = Brushes.Gray, TextTrimming = TextTrimming.CharacterEllipsis } } } };
+            long id = group.Key;
+            row.PointerReleased += (_, _) => { _thread = id; Render(); };
+            Rows.Children.Add(row);
+        }
+        _messages.Children.Clear();
+        var entries = _all.Where(m => m.ThreadId == _thread).OrderBy(m => m.Date).ToList();
+        if (_r.Named["sms_contact_name"] is TextBlock title) title.Text = entries.FirstOrDefault()?.Address ?? "";
+        if (_r.Named["sms_contact_number"] is TextBlock number) number.Text = entries.Count == 0 ? "" : $"{entries.Count} messages";
+        if (_r.Named["sms_total_count"] is TextBlock count) count.Text = threads.Count.ToString();
+        foreach (var m in entries)
+        {
+            _messages.Children.Add(new TextBlock { Text = DateTimeOffset.FromUnixTimeMilliseconds(m.Date).LocalDateTime.ToString("yyyy-MM-dd HH:mm"),
+                HorizontalAlignment = HorizontalAlignment.Center, Foreground = Brushes.Gray, FontSize = 11 });
+            _messages.Children.Add(new Border { Padding = new(12), CornerRadius = new(8), MaxWidth = 360,
+                HorizontalAlignment = m.SmsType == 2 ? HorizontalAlignment.Right : HorizontalAlignment.Left,
+                Background = new SolidColorBrush(Color.Parse(m.SmsType == 2 ? "#CCE5FF" : "#EAEAEA")),
+                Child = new TextBlock { Text = m.Body, TextWrapping = TextWrapping.Wrap, Foreground = Brushes.Black } });
         }
     }
-
-    protected override void ResetDeviceData() => _all.Clear();
-
+    protected override void ResetDeviceData() { _all.Clear(); _thread = null; Render(); }
     protected override void ApplyFilter() => Render();
 }
 

@@ -1,13 +1,13 @@
-# Maintainer: jade <jade@local>
+# Maintainer: RedmiNote11Tech
 # Hisuite-For-Linux — native Linux port of Huawei HiSuite (C# / Avalonia)
 # Built from the local source tree at ../ (HiSuitePort solution).
 
 pkgname=hisuite-port
-pkgver=0.8.1
+pkgver=0.8.2
 pkgrel=1
 pkgdesc="Native Linux port of Huawei HiSuite — device manager GUI (C#/Avalonia), no Wine"
 arch=(x86_64)
-license=('LicenseRef-HiSuitePort' 'LicenseRef-HuaweiAssets')
+license=('MIT' 'LicenseRef-HuaweiAssets' 'LicenseRef-UpstreamDerived')
 depends=(android-tools fontconfig freetype2 libx11 libice libsm libxcb libxext libxrender libxi)
 makedepends=(dotnet-sdk)
 optdepends=('android-tools: adb/HDB forwarding to the device agent')
@@ -76,5 +76,6 @@ Icon=hisuite-port
 DESKTOP
 
   # license
-  install -Dm644 "$srcdir/$pkgname/README.md" "$pkgdir/usr/share/licenses/$pkgname/README.md"
+  install -Dm644 "$srcdir/$pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$srcdir/$pkgname/THIRD_PARTY_NOTICES" "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_NOTICES"
 }

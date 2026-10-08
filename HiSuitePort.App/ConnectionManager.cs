@@ -70,7 +70,7 @@ public sealed class ConnectionManager
                     if (!AgentDeploy.EnsureRunning(serial, port, log: Log))
                         throw new ProtocolException("The HiSuite agent is unreachable. Check the phone and retry setup.");
                     transport = Transport.Connect("127.0.0.1", port, capturePath);
-                    var client = new HiSuiteClient(transport);
+                    var client = new HiSuiteClient(transport, serial);
                     client.Connect(code);
                     client.Session!.ConnectionLost += error =>
                     {
@@ -268,7 +268,7 @@ public sealed class ConnectionManager
                 throw new ProtocolException("Device connection changed; query this phone again.");
             ct.ThrowIfCancellationRequested();
             // Transfers run to completion once begun. Never dispose a stream midway as UI cancellation.
-            return await Task.Run(() => OtaBundle.Stage(client, plan, progress: progress));
+            return await Task.Run(() => OtaBundle.Stage(client, plan, progress: progress, fullReadBackVerification: PortSettings.Load().FullReadBackVerification));
         }
         finally { _firmwareGate.Release(); }
     }

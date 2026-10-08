@@ -16,13 +16,15 @@
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>0.8.1</Version>
-    <InformationalVersion>0.8.1</InformationalVersion>
+    <Version>0.8.2</Version>
+    <InformationalVersion>0.8.2</InformationalVersion>
   </PropertyGroup>
 
   <ItemGroup>
     <Content Include="Assets/skin/**" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets/HiSuite.apk" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="Assets/icon.png" />
+    <Content Include="../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../THIRD_PARTY_NOTICES" Link="THIRD_PARTY_NOTICES" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

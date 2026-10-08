@@ -4,6 +4,20 @@
              RequestedThemeVariant="Light">
   <Application.Styles>
     <FluentTheme />
+    <!-- Original skin artwork owns all button backgrounds and disabled states. -->
+    <Style Selector="Button.duiSkin /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Button.duiSkin:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.duiSkin:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.duiSkin:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
     <!-- palette lifted verbatim from the original DuiLib skin:
          toptitle.xml bkcolor 0xFF4AA3FF · statusbar #FFF2F2F2 · body white
          hot text 0xff2E94FF · pushed 0xff0070E5 · hover bk 0xffedf6ff

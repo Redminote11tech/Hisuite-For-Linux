@@ -1,66 +1,64 @@
 using Avalonia.Controls;
-using Avalonia.Layout;
 using Avalonia.Media;
+using HiSuitePort.App.DuiLib;
 using HiSuitePort.Core;
+using System.Xml.Linq;
 
 namespace HiSuitePort.App;
 
-/// <summary>Add/Edit contact dialog — fields map to the d1 contact message
-/// (name y5, phones a6, emails q1, organisation n4, note).</summary>
-public sealed class ContactDialog : Window
+/// <summary>Inline editor from contact.xml and its shipped field components.</summary>
+public sealed class ContactDialog : UserControl
 {
-    private readonly TextBox _given = new() { Watermark = "Given name" };
-    private readonly TextBox _family = new() { Watermark = "Family name" };
-    private readonly TextBox _phones = new() { Watermark = "Phone numbers, comma-separated" };
-    private readonly TextBox _emails = new() { Watermark = "Emails, comma-separated" };
-    private readonly TextBox _org = new() { Watermark = "Organisation (optional)" };
-    private readonly TextBox _note = new() { Watermark = "Note (optional)" };
-
-    public NewContact? Result { get; private set; }
+    private readonly DuiRenderer _r = new(SkinPages.Root);
+    private readonly TaskCompletionSource<NewContact?> _completion = new();
+    private readonly TextBox _given;
+    private readonly TextBox _family;
+    private readonly TextBox _phones;
+    private readonly TextBox _emails;
+    private readonly TextBox _org;
+    private readonly TextBox _note;
+    public Task<NewContact?> Completion => _completion.Task;
+    public void Cancel() => _completion.TrySetResult(null);
 
     public ContactDialog(ContactEntry? existing)
     {
-        Title = existing == null ? "Add contact" : $"Edit contact {existing.Id}";
-        Width = 460;
-        SizeToContent = SizeToContent.Height;
-        WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        if (existing != null)
+        _r.LoadDocument("contact.xml"); // initialize fonts, language and original templates
+        Content = _r.BuildElement(new XElement(_r.NamedXml["contact_edit_main_vlayout"]));
+        _given = (TextBox)_r.Named["contact_edit_name_edt"];
+        _org = (TextBox)_r.Named["contact_edit_company_edt"];
+        _given.Foreground = _org.Foreground = Brushes.Black;
+        _given.Watermark = "Given name"; _org.Watermark = "Company";
+        _given.Text = existing?.GivenName ?? ""; _org.Text = existing?.Organisation ?? "";
+        var fields = new StackPanel();
+        _family = Field("Family name", existing?.FamilyName);
+        _phones = Field("Mobile", existing == null ? "" : string.Join(", ", existing.Phones));
+        _emails = Field("Email", existing == null ? "" : string.Join(", ", existing.Emails));
+        _note = Field("Note", existing?.Note);
+        DuiRenderer.Fill(_r.Named["contact_edit_vlayout"], new ScrollViewer { Content = fields });
+        foreach (string name in new[] { "contact_edit_add_other_btn", "contact_edit_account", "contact_edit_company_check" })
+            if (_r.Named.TryGetValue(name, out var control)) { control.IsEnabled = false; ToolTip.SetTip(control, "Not implemented yet."); }
+        _r.Clicked += (name, _) =>
         {
-            _given.Text = existing.GivenName;
-            _family.Text = existing.FamilyName;
-            _org.Text = existing.Organisation;
-            _note.Text = existing.Note;
-            _phones.Text = string.Join(", ", existing.Phones);
-            _emails.Text = string.Join(", ", existing.Emails);
-        }
-        var ok = new Button { Content = "Save", Classes = { "primary" } };
-        var cancel = new Button { Content = "Cancel" };
-        ok.Click += (_, _) =>
-        {
-            Result = new NewContact(_given.Text?.Trim() ?? "", _family.Text?.Trim() ?? "",
-                Split(_phones.Text), Split(_emails.Text),
-                NullIfEmpty(_org.Text), NullIfEmpty(_note.Text), existing?.OriginalData);
-            Close();
+            if (name == "contact_eidt_cancel") Cancel();
+            else if (name == "contact_edit_ok")
+                _completion.TrySetResult(new NewContact(_given.Text?.Trim() ?? "", _family.Text?.Trim() ?? "",
+                    Split(_phones.Text), Split(_emails.Text), EmptyToNull(_org.Text), EmptyToNull(_note.Text), existing?.OriginalData));
         };
-        cancel.Click += (_, _) => Close();
-
-        Content = new StackPanel
+        TextBox Field(string label, string? value)
         {
-            Margin = new(16),
-            Spacing = 8,
-            Children =
+            var renderer = new DuiRenderer(SkinPages.Root);
+            var field = renderer.LoadDocument("contact_edit_phone_component.xml", root =>
             {
-                _given, _family, _phones, _emails, _org, _note,
-                new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8,
-                    HorizontalAlignment = HorizontalAlignment.Right,
-                    Children = { cancel, ok } },
-            }
-        };
+                var type = root.Descendants().First(e => (string?)e.Attribute("name") == "contact_edit_phonetype_btn");
+                type.Attribute("textid")?.Remove(); type.SetAttributeValue("text", label); type.SetAttributeValue("normalimage", ""); type.SetAttributeValue("enabled", "false");
+                foreach (var button in root.Descendants().Where(e => ((string?)e.Attribute("name"))?.Contains("_delete_btn") == true)) button.SetAttributeValue("visible", "false");
+            });
+            var edit = (TextBox)renderer.Named["contact_edit_phone_edt"];
+            edit.Text = value ?? "";
+            edit.Watermark = label is "Mobile" or "Email" ? "Separate multiple values with commas" : label;
+            fields.Children.Add(field); return edit;
+        }
     }
-
-    private static string[] Split(string? text) =>
-        (text ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-
-    private static string? NullIfEmpty(string? s) =>
-        string.IsNullOrWhiteSpace(s) ? null : s!.Trim();
+    private static string[] Split(string? value) => (value ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    private static string? EmptyToNull(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 }

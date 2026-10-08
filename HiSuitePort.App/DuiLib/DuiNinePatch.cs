@@ -74,6 +74,17 @@ public sealed class DuiNinePatch : Grid
         return (p[0], p.Length > 1 ? p[1] : 0, p.Length > 2 ? p[2] : 0, p.Length > 3 ? p[3] : 0);
     }
 
+    internal static IImage? LoadImage(string? file, string skinRoot, string? source)
+    {
+        var bitmap = LoadBitmap(file, skinRoot);
+        if (bitmap == null) return null;
+        var rect = ParseRect(source);
+        if (rect is { } r && r.Width > 0 && r.Height > 0 && r.X >= 0 && r.Y >= 0 &&
+            r.Right <= bitmap.PixelSize.Width && r.Bottom <= bitmap.PixelSize.Height)
+            return new CroppedBitmap(bitmap, new Avalonia.PixelRect((int)r.X, (int)r.Y, (int)r.Width, (int)r.Height));
+        return bitmap;
+    }
+
     internal static Bitmap? LoadBitmap(string? file, string skinRoot)
     {
         if (string.IsNullOrEmpty(file)) return null;

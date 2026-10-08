@@ -1,0 +1,34 @@
+Hisuite-For-Linux
+Made by RedmiNote11Tech (https://github.com/RedmiNote11Tech)
+
+This is an unofficial Linux implementation. It is not issued or endorsed by Huawei.
+
+Huawei HiSuite resources and Android agent
+------------------------------------------
+Assets/skin/hisuite contains XML layouts, artwork, animation and localization
+extracted from Huawei HiSuite. Assets/HiSuite.apk is Huawei's Android companion
+agent. Those materials retain Huawei's ownership and any original terms.
+They are excluded from the project's MIT license. HiSuite and Huawei names
+and marks belong to their respective owners. The repository does not contain
+a grant allowing these materials to be relicensed as MIT. Public distribution
+rights for the bundled Huawei materials have not been established by this work.
+
+Protocol and firmware research credits
+--------------------------------------
+ProfessorJTJ/HISuite-Proxy: firmware CDN/version and authorization research;
+HiSuitePort.Core/Firmware.cs adapts concepts/helpers described in RomDetails.cs.
+No project-wide upstream license was found in the local HISuite-Proxy checkout;
+upstream-derived material is excluded from the new MIT grant. Establish its
+applicable terms or replace that material before a public source release.
+irsl and RealityNet: backup cryptography research.
+huite: local reference client used during protocol investigation.
+The reverse-engineered protocol descriptions are not a license to upstream code.
+
+Runtime dependencies
+--------------------
+Avalonia: https://github.com/AvaloniaUI/Avalonia (MIT).
+SkiaSharp: https://github.com/mono/SkiaSharp (MIT), with native Skia components
+under their own BSD-style and third-party terms.
+.NET runtime: https://github.com/dotnet/runtime (MIT); bundled runtime license
+and ThirdPartyNotices files retain their original notices.
+Additional dependency notices distributed by those projects remain applicable.

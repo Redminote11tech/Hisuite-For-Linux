@@ -1,88 +1,98 @@
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using HiSuitePort.App;
+using HiSuitePort.App.DuiLib;
 using HiSuitePort.Core;
+using System.Xml.Linq;
 
-/// <summary>Settings dialog (mirrors the original setting.xml spirit):
-/// verbose raw-frame logging toggle + where the exported log goes.</summary>
-public sealed class SettingsDialog : Window
+/// <summary>The shipped setting.xml layout; firmware verification is a Linux extension.</summary>
+public sealed class SettingsDialog : StockDialog
 {
-    public SettingsDialog()
+    private PortSettings _settings = PortSettings.Load();
+    private readonly CheckBox _readBack = new() { Content = "Full read-back verification over USB" };
+    private readonly CheckBox _verbose = new() { Content = "Verbose diagnostic logging" };
+    private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap };
+    public SettingsDialog() : base("setting.xml", 700, 500, root =>
+    {
+        var firmware = root.Descendants().First(e => (string?)e.Attribute("name") == "upgrade_firmware_setting");
+        firmware.SetAttributeValue("visible", "true");
+        SetText(root, "upgrade_firmware_setting", "Firmware");
+        foreach (var e in root.Descendants().Where(e => new[] { "autolaunch", "autolaunchBtn", "mintotray", "mintotrayBtn", "playsound", "playsoundBtn", "exit", "exitBtn" }.Contains((string?)e.Attribute("name"))))
+        { e.SetAttributeValue("enabled", "false"); e.SetAttributeValue("selected", "false"); e.SetAttributeValue("tooltip", "Not implemented in this Linux build"); }
+        root.Descendants().First(e => (string?)e.Attribute("name") == "exit").SetAttributeValue("selected", "true");
+        SetText(root, "connect_wizard_otherways_btn", "Connect using USB on the Home page.");
+        SetText(root, "connect_faq_btn", "Hisuite-For-Linux · Linux implementation of the original layouts");
+    })
     {
         Title = "Settings";
-        Width = 560;
-        SizeToContent = SizeToContent.Height;
-        CanResize = false;
-
-        var verbose = new CheckBox
+        _readBack.IsChecked = _settings.FullReadBackVerification;
+        _verbose.IsChecked = PortLog.VerboseEnabled;
+        if (Renderer.Named.GetValueOrDefault("backup_setting") is Control backup)
+        { backup.IsEnabled = false; ToolTip.SetTip(backup, "HiSuite backup is not implemented yet."); }
+        _readBack.Margin = new(0, 12, 0, 0);
+        var clear = new Button { Content = "Clear downloaded firmware", Margin = new(0, 10, 0, 0) };
+        clear.Click += async (_, _) =>
         {
-            Content = "Verbose logging (record raw frames in the log)",
-            IsChecked = PortLog.VerboseEnabled,
+            clear.IsEnabled = false;
+            try { long bytes = await ConnectionManager.Instance.ClearFirmwareCacheAsync(); _status.Text = $"Removed {bytes / (1024d * 1024 * 1024):0.00} GiB from the desktop cache."; }
+            catch (Exception e) { _status.Text = e.Message; }
+            finally { clear.IsEnabled = true; }
         };
-        verbose.IsCheckedChanged += (_, _) => PortLog.VerboseEnabled = verbose.IsChecked == true;
-
-        var saveDir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
-
-        var proxy = new TextBox { Text = FirmwareNetwork.ProxyUrl,
-            Watermark = "http://127.0.0.1:7777" };
-        var status = new TextBlock { TextWrapping = TextWrapping.Wrap };
-        var save = new Button { Content = "Save proxy settings", Classes = { "primary" } };
-        save.Click += (_, _) =>
+        var firmwarePanel = new StackPanel { Margin = new(30), Spacing = 12, Children =
         {
-            try
+            new TextBlock { Text = "Firmware verification", FontSize = 14, Foreground = Brushes.Black },
+            new TextBlock { Text = "By default, the phone computes SHA-256 and returns the digest. ADB hashing is tried if the agent cannot access the file. Missing hashes or mismatches block installation.", TextWrapping = TextWrapping.Wrap },
+            _readBack,
+            new TextBlock { Text = "Full read-back transfers every staged byte back to the computer and hashes it as a stream. It needs no second firmware-sized local file, but adds a full USB transfer.", TextWrapping = TextWrapping.Wrap },
+            clear, _verbose, _status,
+        } };
+        Renderer.Clicked += (name, _) =>
+        {
+            if (name == "OK")
             {
-                FirmwareNetwork.Save(proxy.Text);
-                status.Text = "Saved. New firmware requests use this proxy. Restart to apply to cached search sessions.";
+                try { (_settings with { FullReadBackVerification = _readBack.IsChecked == true }).Save(); PortLog.VerboseEnabled = _verbose.IsChecked == true; Close(); }
+                catch (Exception e) { _status.Text = e.Message; SelectFirmware(); }
             }
-            catch (Exception e) { status.Text = e.Message; }
+            else if (name == "regular_setting") SelectPage(0, name);
+            else if (name == "screenshot_setting") SelectScreenshot();
+            else if (name == "upgrade_firmware_setting") SelectFirmware();
         };
-        var clearCache = new Button { Content = "Clear downloaded firmware" };
-        clearCache.Click += async (_, _) =>
+        void SelectFirmware() { DuiRenderer.Fill(Renderer.Named["tabs"], firmwarePanel); SelectOption("upgrade_firmware_setting"); }
+        void SelectScreenshot()
         {
-            try
+            SelectPage(2, "screenshot_setting");
+            if (Renderer.Named.GetValueOrDefault("shotDir") is TextBox dir)
+                dir.Text = _settings.ScreenshotDirectory ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "HiSuite");
+        }
+        Renderer.Clicked += async (name, _) =>
+        {
+            if (name == "shotDirEditBtn")
             {
-                long bytes = await HiSuitePort.App.ConnectionManager.Instance.ClearFirmwareCacheAsync();
-                status.Text = $"Removed {bytes / (1024d * 1024 * 1024):0.00} GiB of downloaded firmware. Manifests retained.";
+                var folders = await StorageProvider.OpenFolderPickerAsync(new() { Title = "Screenshot directory" });
+                if (folders.Count > 0 && Avalonia.Platform.Storage.StorageProviderExtensions.TryGetLocalPath(folders[0]) is string dir)
+                { _settings = _settings with { ScreenshotDirectory = dir }; if (Renderer.Named["shotDir"] is TextBox edit) edit.Text = dir; }
             }
-            catch (Exception e) { status.Text = e.Message; }
-        };
-        var ok = new Button { Content = "Close", Classes = { "primary" } };
-        ok.Click += (_, _) => Close();
-
-        Content = new StackPanel
-        {
-            Margin = new(16),
-            Spacing = 10,
-            Children =
+            else if (name == "shotDirOpenBtn")
             {
-                new TextBlock { Text = "Settings", FontWeight = FontWeight.SemiBold, FontSize = 16 },
-                new TextBlock { Text = "Firmware verification", FontWeight = FontWeight.SemiBold },
-                new TextBlock { Text = "Full SHA-256 read-back verification is always enabled. Every staged package is read back from the phone and hashed without creating a second local firmware copy. Clearing downloads does not disable verification.", TextWrapping = TextWrapping.Wrap },
-                new TextBlock { Text = "Firmware proxy", FontWeight = FontWeight.SemiBold },
-                proxy,
-                new TextBlock { Text = "Enter your HISuite-Proxy HTTP address, or leave blank for system proxy settings. HTTPS interception requires its certificate to be trusted by Linux.", TextWrapping = TextWrapping.Wrap },
-                save,
-                status,
-                clearCache,
-                verbose,
-                new TextBlock
-                {
-                    TextWrapping = TextWrapping.Wrap,
-                    Foreground = Brushes.DimGray,
-                    Text = "Verbose logging records every raw frame (hex, first 96 bytes) into the " +
-                           "diagnostics log. Enable it, reproduce the problem, then open Diagnostics " +
-                           "and press \"Save log file…\".",
-                },
-                new TextBlock
-                {
-                    TextWrapping = TextWrapping.Wrap,
-                    Foreground = Brushes.Gray,
-                    Text = $"Log files are exported to: {saveDir}",
-                },
-                new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right,
-                    Children = { ok } },
+                string dir = _settings.ScreenshotDirectory ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "HiSuite");
+                if (Directory.Exists(dir)) await Launcher.LaunchUriAsync(new Uri(dir));
             }
         };
+        SelectOption("regular_setting");
+    }
+    private void SelectPage(int index, string name)
+    {
+        var page = new XElement(Renderer.NamedXml["tabs"].Elements().ElementAt(index));
+        DuiRenderer.Fill(Renderer.Named["tabs"], Renderer.BuildElement(page));
+        SelectOption(name);
+    }
+    private void SelectOption(string selected)
+    {
+        foreach (string name in new[] { "regular_setting", "screenshot_setting", "upgrade_firmware_setting" })
+            if (Renderer.Named.GetValueOrDefault(name) is Button button)
+            { button.Foreground = name == selected ? new SolidColorBrush(Color.Parse("#007DFF")) : Brushes.DimGray; button.Background = name == selected ? Brushes.White : Brushes.Transparent;
+              if (button.Content is Panel panel)
+                  foreach (var text in panel.Children.OfType<TextBlock>()) text.Foreground = button.Foreground; }
     }
 }

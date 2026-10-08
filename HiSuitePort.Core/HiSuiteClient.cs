@@ -7,7 +7,9 @@ public sealed class HiSuiteClient
     private readonly Transport _t;
     public Session? Session { get; private set; }
 
-    public HiSuiteClient(Transport t) { _t = t; }
+    public string? DeviceSerial { get; }
+
+    public HiSuiteClient(Transport t, string? deviceSerial = null) { _t = t; DeviceSerial = deviceSerial; }
 
     public void Connect(string code, bool oaepSha256 = true)
     {

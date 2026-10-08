@@ -66,6 +66,11 @@ public partial class MainWindow : Window
         }
         else if (App.RenderPageName == "update")
             ShowPage(_updateView);
+        else if (App.RenderPageName is "settings" or "about")
+        {
+            Window dialog = App.RenderPageName == "settings" ? new SettingsDialog() : new AboutDialog();
+            var content = dialog.Content; dialog.Content = null; Content = content; MinWidth = dialog.Width; MinHeight = dialog.Height; Width = dialog.Width; Height = dialog.Height;
+        }
         else if (App.RenderPageName == "contacts") ShowPage(_contactsView);
         else if (App.RenderPageName == "messages") ShowPage(_messagesView);
         else if (App.RenderPageName == "pictures") ShowPage(_picturesView);
@@ -178,7 +183,8 @@ public partial class MainWindow : Window
                 if (_cm.IsConnected) _ = RefreshPreview();
                 else ShowPage(ConnectionPage);
                 break;
-            case "refresh_screen": case "btn_screenshot": _ = RefreshPreview(); break;
+            case "refresh_screen": _ = RefreshPreview(); break;
+            case "btn_screenshot": _ = SaveScreenshot(); break;
             case "play_screen":
                 if (_cm.IsConnected) new PhoneScreenWindow().Show(this);
                 break;
@@ -192,9 +198,7 @@ public partial class MainWindow : Window
                 "Backup is not available in this Linux build yet.")); break;
             case "restore_btn": ShowPage(new PlaceholderView("数据恢复 / Restore",
                 "Restoring a HiSuite backup is not available in this Linux build yet.")); break;
-            case "sotfware_version": ShowPage(new PlaceholderView("About / 关于",
-                "Hisuite-For-Linux — a native Linux port of HiSuite, running the " +
-                "original skin.")); break;
+            case "sotfware_version": new AboutDialog().Show(this); break;
             default:
             {
                 // unnamed group buttons (repair icon/text) matched by label
@@ -206,6 +210,23 @@ public partial class MainWindow : Window
                 break;
             }
         }
+    }
+
+    private async Task SaveScreenshot()
+    {
+        if (!_cm.IsConnected) return;
+        try
+        {
+            int version = _cm.ConnectionVersion;
+            byte[] bytes = await _cm.ScreenshotAsync();
+            if (_cm.ConnectionVersion != version || !_cm.IsConnected) return;
+            string dir = PortSettings.Load().ScreenshotDirectory ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "HiSuite");
+            Directory.CreateDirectory(dir);
+            string path = Path.Combine(dir, $"Screenshot_{DateTime.Now:yyyyMMdd_HHmmss_fff}.jpg");
+            await File.WriteAllBytesAsync(path, bytes);
+            PortLog.Info("Screenshot saved: " + path);
+        }
+        catch (Exception e) { PortLog.Warn("Screenshot failed: " + e.Message); }
     }
 
     private static string? FindText(Control c)
@@ -232,6 +253,7 @@ public partial class MainWindow : Window
                 MenuItem("System Update / 系统更新", () => ShowPage(_updateView)),
                 MenuItem("Diagnostics", () => ShowPage(_diagView)),
                 MenuItem("Settings…", () => new SettingsDialog().Show(this)),
+                MenuItem("About…", () => new AboutDialog().Show(this)),
             }
         };
         menu.Open(anchor);

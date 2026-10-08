@@ -29,6 +29,10 @@ public sealed class MockAgent : IDisposable
     public string PushPath = "";
     public int? TruncatePullAfter;
     public byte[]? PullData;
+    public string? HashReplyOverride;
+    public string? HashEchoOverride;
+    public int HashRequests;
+    public int PullRequests;
     public int OtaInstallRequests;
     public bool OtaInstallRollbackRequested;
     public long SaveAuthStatus;
@@ -185,6 +189,12 @@ public sealed class MockAgent : IDisposable
                 return;
             switch (type)
             {
+                case 578:
+                    HashRequests++;
+                    WriteFrame(s, 579, PbWriter.Concat(PbWriter.Varint(1, 579),
+                        PbWriter.String(2, HashReplyOverride ?? Convert.ToHexString(SHA256.HashData(PullData ?? ReceivedPush))),
+                        PbWriter.String(3, HashEchoOverride ?? System.Text.Encoding.UTF8.GetString(PbReader.GetBytes(body, 3) ?? []))), ProtocolConsts.FlagEncrypted);
+                    break;
                 case 57:
                     PropertyRequest = body;
                     byte[] propertyResponse = PropertyReply;
@@ -522,6 +532,7 @@ public sealed class MockAgent : IDisposable
             }
             else if (task == 1)
             {
+                PullRequests++;
                 byte[] data = PullData ?? (ReceivedPush.Length > 0 ? ReceivedPush : RandomNumberGenerator.GetBytes(4096));
                 WriteFrame(s, ProtocolConsts.CmdStreamRequestAck,
                     PbWriter.Concat(

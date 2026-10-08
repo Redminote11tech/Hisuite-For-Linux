@@ -69,7 +69,7 @@ try
     {
         // inside the try: a missing phone must print the error, not abort
         t = Transport.ConnectForwarded(serial, capture);
-        cl = new HiSuiteClient(t);
+        cl = new HiSuiteClient(t, serial);
     }
     switch (rest.FirstOrDefault())
     {
@@ -88,7 +88,7 @@ try
               if (code.Length != 8 || code.Any(c => c < '0' || c > '9'))
               { Console.WriteLine("Expected eight digits."); code = null; continue; }
               t = Transport.ConnectForwarded(serial, capture);
-              cl = new HiSuiteClient(t);
+              cl = new HiSuiteClient(t, serial);
               try { cl.Connect(code); break; }
               catch (AuthRejected)
               {
@@ -102,7 +102,7 @@ try
           StagedOtaBundle? stagedOta = null;
           OtaRecoveryResult? recoveryQuery = null;
           using var desktopState = Transport.Connect(t!.Host, t.Port);
-          desktopState.AtCommand("AT^SETAPKPUSH");
+          var desktopSession = cl.AttachDesktopState(desktopState);
           using var stop = new CancellationTokenSource();
           var heartbeat = Task.Run(async () =>
           {
@@ -111,7 +111,7 @@ try
                   while (!stop.IsCancellationRequested)
                   {
                       await Task.Delay(5000, stop.Token);
-                      cl.Session!.Heartbeat();
+                      desktopSession.Heartbeat();
                   }
               }
               catch (OperationCanceledException) { }
@@ -128,7 +128,7 @@ try
                   {
                       switch (command.Trim())
                       {
-                          case "ping": cl.Session!.Heartbeat(); Console.WriteLine("heartbeat OK"); break;
+                          case "ping": desktopSession.Heartbeat(); Console.WriteLine("heartbeat OK"); break;
                           case "info":
                               var info = DeviceSummary.FromFields(cl.DeviceInfo());
                               foreach (var item in info.Details().Where(x => x.Value.Length > 0))
@@ -256,7 +256,7 @@ try
                               {
                                   recoveryQuery = null;
                                   stagedOta = null;
-                                  stagedOta = await OtaBundle.Stage(cl, command.Trim()[10..].Trim());
+                                  stagedOta = await OtaBundle.Stage(cl, command.Trim()[10..].Trim(), fullReadBackVerification: PortSettings.Load().FullReadBackVerification);
                                   Console.WriteLine("OTA bundle staged and read-back hashes verified. Ready for ota-install.");
                               }
                               else Console.WriteLine("Unknown command.");

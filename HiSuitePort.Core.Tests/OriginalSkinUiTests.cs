@@ -19,11 +19,22 @@ public sealed class OriginalSkinUiTests
         var skin = Path.Combine(AppContext.BaseDirectory, "Assets", "skin", "hisuite");
         var animated = new DuiAnimatedImage(Path.Combine(skin, "loading.gif"));
         Assert.True(animated.FrameCount > 1, "The original loading asset must decode as an animation.");
-        foreach (Control page in new Control[] { new ContactsView(), new MediaView(Media.Images), new DeviceInfoView() })
+        foreach (Control page in new Control[] { new ContactsView(), new MessagesView(), new MediaView(Media.Images), new MediaView(Media.Video), new ContactDialog(null), new DeviceInfoView() })
         {
             page.Measure(new Size(1000, 588));
             page.Arrange(new Rect(0, 0, 1000, 588));
             Assert.True(double.IsFinite(page.DesiredSize.Height));
+        }
+        foreach (Window dialog in new Window[] { new SettingsDialog(), new AboutDialog() })
+        {
+            Assert.True(dialog.Content is Control);
+            var content = (Control)dialog.Content!;
+            content.Measure(new Size(dialog.Width, dialog.Height));
+            content.Arrange(new Rect(0, 0, dialog.Width, dialog.Height));
+            Assert.True(double.IsFinite(content.DesiredSize.Height));
+            Assert.DoesNotContain(Descendants(content).OfType<TextBox>(), t => t.Watermark == "http://127.0.0.1:7777");
+            if (dialog is AboutDialog)
+                Assert.Contains(Descendants(content).OfType<TextBlock>(), t => t.Text == "Made by RedmiNote11Tech");
         }
         var progress = new DuiProgress(skin, "rom_progress_bk.png", "1,1,20,6", "3,3,3,3",
             "rom_progress_value.png", "1,1,20,6", "3,3,3,3");

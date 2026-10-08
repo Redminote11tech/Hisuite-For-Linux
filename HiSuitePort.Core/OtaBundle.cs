@@ -12,7 +12,7 @@ public sealed record StagedOtaBundle(string Model, string CurrentBuild, string[]
 
 public static class OtaBundle
 {
-    public static async Task<StagedOtaBundle> Stage(HiSuiteClient client, string planPath, HttpClient? authorizationHttp = null, Action<OtaProgress>? progress = null)
+    public static async Task<StagedOtaBundle> Stage(HiSuiteClient client, string planPath, HttpClient? authorizationHttp = null, Action<OtaProgress>? progress = null, bool fullReadBackVerification = false)
     {
         var plan = JsonSerializer.Deserialize<OtaBundlePlan>(File.ReadAllText(planPath))
             ?? throw new ArgumentException("Invalid OTA plan.");
@@ -55,21 +55,35 @@ public static class OtaBundle
                     reportAt = done + 256L * 1024 * 1024;
                 }
             });
-            Report(progress, "Reading back for SHA-256: " + remote);
-            using var sha = SHA256.Create();
-            using var sink = new CryptoStream(Stream.Null, sha, CryptoStreamMode.Write);
-            long readReportAt = 0;
-            long readBack = client.PullToStream(remote, sink, (done, total) =>
+            string? hash;
+            if (!fullReadBackVerification)
             {
-                if (done >= readReportAt || done == total)
+                Report(progress, "Hashing on the phone: " + remote);
+                hash = client.Session!.GetSha256(remote);
+                if (hash == null) hash = DeviceFileHash.GetAdbSha256(client.DeviceSerial, remote);
+                if (hash == null)
+                    throw new IOException("The phone could not hash the staged package. Enable full read-back verification in Settings and stage again. Installation is blocked.");
+            }
+            else
+            {
+                Report(progress, "Reading back for SHA-256: " + remote);
+                using var sha = SHA256.Create();
+                using var sink = new CryptoStream(Stream.Null, sha, CryptoStreamMode.Write);
+                long readReportAt = 0;
+                long readBack = client.PullToStream(remote, sink, (done, total) =>
                 {
-                    progress?.Invoke(new("Reading back " + System.IO.Path.GetFileName(package.Path), done, total));
-                    readReportAt = done + 16L * 1024 * 1024;
-                }
-            });
-            sink.FlushFinalBlock();
-            string hash = Convert.ToHexString(sha.Hash!);
-            if (readBack != package.Size || !hash.Equals(package.Sha256, StringComparison.OrdinalIgnoreCase))
+                    if (done >= readReportAt || done == total)
+                    {
+                        progress?.Invoke(new("Reading back " + System.IO.Path.GetFileName(package.Path), done, total));
+                        readReportAt = done + 16L * 1024 * 1024;
+                    }
+                });
+                sink.FlushFinalBlock();
+                hash = Convert.ToHexString(sha.Hash!);
+                if (readBack != package.Size)
+                    throw new IOException("Device package SHA-256 mismatch: " + remote);
+            }
+            if (!hash.Equals(package.Sha256, StringComparison.OrdinalIgnoreCase))
                 throw new IOException("Device package SHA-256 mismatch: " + remote);
             Report(progress, "Device SHA-256 verified: " + remote);
         }

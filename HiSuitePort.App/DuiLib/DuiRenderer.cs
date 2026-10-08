@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
@@ -51,7 +52,7 @@ public sealed class DuiRenderer
 
     public DuiRenderer(string skinRoot) => _skinRoot = skinRoot;
 
-    public Control LoadDocument(string xmlFile)
+    public Control LoadDocument(string xmlFile, Action<XElement>? configure = null)
     {
         if (_language == null)
         {
@@ -70,6 +71,7 @@ public sealed class DuiRenderer
         }
         var doc = XDocument.Load(Path.Combine(_skinRoot, xmlFile));
         var root = doc.Root ?? throw new InvalidDataException(xmlFile);
+        configure?.Invoke(root);
         var children = root.Elements().ToList();
         if (children.Count == 1) return Build(children[0]);
         // multiple roots → vertical layout
@@ -182,7 +184,7 @@ public sealed class DuiRenderer
                 }
             }
             else if (kv[0] == "corner") corner = kv[1];
-            else if (kv[0] == "source") source = kv[1];
+            else if (kv[0] is "source" or "src") source = kv[1];
         }
         if (file == null && dest == null) return null;
         return new ImageSpec(file, dest, corner, source);
@@ -197,10 +199,10 @@ public sealed class DuiRenderer
         {
             img.Width = spec.Dest.Value.Width;
             img.Height = spec.Dest.Value.Height;
-            if (spec.File != null) img.Source = DuiNinePatch.LoadBitmap(spec.File, _skinRoot);
+            if (spec.File != null) img.Source = DuiNinePatch.LoadImage(spec.File, _skinRoot, spec.Source);
             return CanvasWrap(img, spec.Dest.Value);
         }
-        if (spec.File != null) img.Source = DuiNinePatch.LoadBitmap(spec.File, _skinRoot);
+        if (spec.File != null) img.Source = DuiNinePatch.LoadImage(spec.File, _skinRoot, spec.Source);
         return img;
     }
 
@@ -223,14 +225,14 @@ public sealed class DuiRenderer
             "Container" or "TabLayout" or "Include" or "Default" or "GroupButton" or
             "Edit" or "RichEdit" or "CheckBox" or "ButtonGif" or "GifAnim" or "Slider" or
             "Combo") && !_listHosts.Contains(e.Name.LocalName) &&
-            e.Name.LocalName != "ListHeaderItem")
+            e.Name.LocalName is not ("ListHeaderItem" or "ListContainerElement"))
             return BuildInclude(e.Name.LocalName, e);
 
         var result = e.Name.LocalName switch
         {
             "Include" => Include(e),
             "Default" => new Decorator(),           // scrollbar defaults: ignored
-            "VerticalLayout" or "HorizontalLayout" or "ListHeader" => Layout(e),
+            "VerticalLayout" or "HorizontalLayout" or "ListHeader" or "ListContainerElement" => Layout(e),
             "Text" or "Label" or "ListHeaderItem" => TextBlockEl(e),
             "Button" or "Option" or "GroupButton" => ButtonEl(e),
             "Progress" => ProgressEl(e),
@@ -589,7 +591,7 @@ public sealed class DuiRenderer
             else
             {
                 var img = new Image { Stretch = Stretch.Fill, Tag = "img" };
-                if (normal.File != null) img.Source = DuiNinePatch.LoadBitmap(normal.File, _skinRoot);
+                if (normal.File != null) img.Source = DuiNinePatch.LoadImage(normal.File, _skinRoot, normal.Source);
                 if (normal.Dest is { } dest)
                 {
                     img.Width = dest.Width; img.Height = dest.Height;
@@ -651,16 +653,17 @@ public sealed class DuiRenderer
 
         // Option selected dot (selectedimage dest, e.g. 8x8 under Home)
         var sel = ParseImage(A(e, "selectedimage"));
-        if (sel?.File != null && sel.Dest != null)
+        if (sel?.File != null && (sel.Dest != null || A(e, "group") == "closebtn"))
         {
             var dot = new Image
             {
-                Source = DuiNinePatch.LoadBitmap(sel.File, _skinRoot),
-                Width = sel.Dest.Value.Width,
-                Height = sel.Dest.Value.Height,
+                Source = DuiNinePatch.LoadImage(sel.File, _skinRoot, sel.Source),
+                Stretch = Stretch.Fill,
+                Width = sel.Dest?.Width ?? 16,
+                Height = sel.Dest?.Height ?? 16,
                 HorizontalAlignment = HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Top,
-                Margin = new(sel.Dest.Value.X, sel.Dest.Value.Y, 0, 0),
+                Margin = new(sel.Dest?.X ?? 0, sel.Dest?.Y ?? 0, 0, 0),
                 IsVisible = A(e, "selected") == "true",
                 Tag = "dot",
             };
@@ -677,10 +680,20 @@ public sealed class DuiRenderer
             VerticalContentAlignment = VerticalAlignment.Stretch,
             Padding = new(0),
         };
+        btn.Classes.Add("duiSkin");
+        var disabled = ParseImage(A(e, "disabledimage"));
+        btn.PropertyChanged += (_, change) =>
+        {
+            if (change.Property != Control.IsEnabledProperty) return;
+            var image = grid.Children.OfType<Image>().FirstOrDefault(i => i.Tag as string == "img");
+            var spec = btn.IsEnabled ? normal : disabled ?? normal;
+            if (image != null && spec != null) image.Source = DuiNinePatch.LoadImage(spec.File, _skinRoot, spec.Source);
+            tb.Foreground = new SolidColorBrush((!btn.IsEnabled ? ColorAttr(e, "disabledtextcolor") : textColor) ?? Color.Parse("#808080"));
+        };
         btn.Click += (_, _) => Clicked?.Invoke(A(e, "name") ?? "", btn);
         btn.PropertyChanged += (_, args) =>
         {
-            if (args.Property.Name != "IsPointerOver") return;
+            if (args.Property.Name != "IsPointerOver" || !btn.IsEnabled) return;
             var over = args.NewValue is true;
             if (hotNinePatch != null)
             {
@@ -691,14 +704,17 @@ public sealed class DuiRenderer
             {
                 var spec = over ? (hot ?? normal) : normal;
                 if (spec?.File != null && spec.Corner == null)
-                    img.Source = DuiNinePatch.LoadBitmap(spec.File, _skinRoot);
+                    img.Source = DuiNinePatch.LoadImage(spec.File, _skinRoot, spec.Source);
             }
             if (tb != null)
             {
                 if (over && hotText != null)
                     tb.Foreground = new SolidColorBrush(hotText.Value);
                 else if (textColor != null)
-                    tb.Foreground = new SolidColorBrush(textColor.Value);
+                {
+                    bool selected = grid.Children.OfType<Image>().Any(i => i.Tag as string == "dot" && i.IsVisible);
+                    tb.Foreground = new SolidColorBrush(selected ? ColorAttr(e, "selectedtextcolor") ?? textColor.Value : textColor.Value);
+                }
             }
         };
         return btn;
@@ -911,7 +927,21 @@ public sealed class DuiRenderer
             IsChecked = A(e, "selected") == "true",
             VerticalContentAlignment = VerticalAlignment.Center,
         };
-        if (A(e, "height") is { } h) cb.MinHeight = int.Parse(h);
+        var normal = ParseImage(A(e, "normalimage"));
+        var selected = ParseImage(A(e, "selectedimage"));
+        if (normal?.File != null && selected?.File != null)
+        {
+            cb.Template = new FuncControlTemplate<CheckBox>((control, _) =>
+            {
+                var image = new Image { Width = normal.Dest?.Width ?? 16, Height = normal.Dest?.Height ?? 16,
+                    Stretch = Stretch.Fill, VerticalAlignment = VerticalAlignment.Center,
+                    HorizontalAlignment = HorizontalAlignment.Left };
+                void Update() => image.Source = DuiNinePatch.LoadBitmap(control.IsChecked == true ? selected.File : normal.File, _skinRoot);
+                control.IsCheckedChanged += (_, _) => Update(); Update();
+                return image;
+            });
+            cb.MinHeight = 0; cb.MinWidth = 0; cb.Padding = new(0);
+        }
         Register(e, cb);
         return cb;
     }

@@ -13,6 +13,7 @@ namespace HiSuitePort.App;
 public sealed class MediaView : UserControl
 {
     private int _loadGeneration;
+    private int _category;
     private int _deviceVersion = -1;
     private readonly Dictionary<long, Image> _images = new();
     private readonly List<Bitmap> _bitmaps = new();
@@ -55,15 +56,18 @@ public sealed class MediaView : UserControl
         string slot = mediaType == Media.Images ? "pictures" : "camera_videos";
         _r.Named[mediaType == Media.Images ? "picturelistLayout" : "videolistLayout"].IsVisible = true;
         DuiRenderer.Fill(_r.Named[slot], new ScrollViewer { Content = _grid });
-        // The original category tabs require folder-group queries; this release shows all media.
         var tabs = _r.Named.GetValueOrDefault(mediaType == Media.Images ? "picture_tab_layout" : "video_tab_layout");
-        if (tabs != null) DuiRenderer.Fill(tabs, new TextBlock { Text = _title, VerticalAlignment = VerticalAlignment.Center });
         if (tabs != null) tabs.IsVisible = true;
         foreach (string name in new[] { "add_pircture", "add_video", "picture_AllGroupShrink_layout" })
             if (_r.Named.TryGetValue(name, out var unavailable)) unavailable.IsVisible = false;
         _r.Clicked += async (name, _) =>
         {
-            if (name is "refresh_pircture" or "refresh_video") await Load();
+            if (name is "camera_picture_tab" or "shotscreen_picture_tab" or "wallpeper_picture_tab" or "other_picture_tab" or "camera_video_tab" or "other_video_tab")
+            {
+                _category = name.StartsWith("camera_") ? 0 : name.StartsWith("shotscreen_") ? 1 : name.StartsWith("wallpeper_") ? 2 : 3;
+                _selected.Clear(); ApplyCategory(); UpdateCount();
+            }
+            else if (name is "refresh_pircture" or "refresh_video") await Load();
             else if (name is "delete_pircture" or "delete_video") await DeleteSelected();
             else if (name is "export_pircture" or "export_video") await PullSelected();
         };
@@ -74,13 +78,14 @@ public sealed class MediaView : UserControl
             all.IsCheckedChanged += (_, _) =>
             {
                 _selected.Clear();
-                if (all.IsChecked == true) foreach (var item in _list.Items) _selected.Add(item.Id);
+                if (all.IsChecked == true) foreach (var item in VisibleItems()) _selected.Add(item.Id);
                 foreach (var pair in _images)
                     if (pair.Value.Parent?.Parent is Border card) card.BorderBrush = _selected.Contains(pair.Key)
                         ? new SolidColorBrush(Color.Parse("#007DFF")) : Brushes.Transparent;
                 UpdateCount();
             };
         }
+        ApplyCategory();
         UpdateCount();
         var toolbar = new Border { Padding = new(12, 4), Child = _status };
         var dock = new DockPanel { LastChildFill = true };
@@ -153,7 +158,7 @@ public sealed class MediaView : UserControl
             _selected.Clear();
             Status($"{_list.Items.Count} items");
             UpdateCount();
-            RenderRows();
+            RenderRows(); ApplyCategory();
             // Keep all items visible even when there is no thumbnail.
             foreach (var item in _list.Items.Take(40))
             {
@@ -213,6 +218,34 @@ public sealed class MediaView : UserControl
             AttachItemEvents(card, item);
             _grid.Children.Add(card);
         }
+    }
+
+    private static int Category(MediaEntry item)
+    {
+        string path = item.Path.Replace('\\', '/');
+        if (path.Contains("/DCIM/Camera/", StringComparison.OrdinalIgnoreCase)) return 0;
+        if (path.Contains("/Pictures/Screenshots/", StringComparison.OrdinalIgnoreCase)) return 1;
+        if (path.Contains("/wallpaper/", StringComparison.OrdinalIgnoreCase)) return 2;
+        return 3;
+    }
+    private IEnumerable<MediaEntry> VisibleItems() => _list.Items.Where(item =>
+        _mediaType == Media.Video ? (_category == 0 ? Category(item) == 0 : Category(item) != 0) : Category(item) == _category);
+    private void ApplyCategory()
+    {
+        var ids = VisibleItems().Select(item => item.Id).ToHashSet();
+        foreach (var pair in _images)
+            if (pair.Value.Parent?.Parent is Border card) card.IsVisible = ids.Contains(pair.Key);
+        string[] names = _mediaType == Media.Images ? ["camera_picture_tab", "shotscreen_picture_tab", "wallpeper_picture_tab", "other_picture_tab"] : ["camera_video_tab", "other_video_tab"];
+        for (int i = 0; i < names.Length; i++)
+            if (_r.Named.GetValueOrDefault(names[i]) is Button button)
+            {
+                bool selected = i == (_mediaType == Media.Video && _category != 0 ? 1 : _category);
+                button.Foreground = selected ? Brushes.Black : Brushes.Gray;
+                if (button.Content is Panel textPanel)
+                    foreach (var text in textPanel.Children.OfType<TextBlock>()) text.Foreground = button.Foreground;
+                if (button.Content is Panel panel)
+                    foreach (var image in panel.Children.OfType<Image>().Where(image => image.Tag as string == "dot")) image.IsVisible = selected;
+            }
     }
 
     private void AttachItemEvents(Control c, MediaEntry item)

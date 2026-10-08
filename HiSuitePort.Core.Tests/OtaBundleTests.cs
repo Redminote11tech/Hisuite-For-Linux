@@ -154,6 +154,10 @@ public sealed class OtaBundleTests
     [InlineData("wrong-device")]
     [InlineData("local-corrupt")]
     [InlineData("remote-corrupt")]
+    [InlineData("native-unavailable")]
+    [InlineData("hash-disconnected")]
+    [InlineData("full-readback")]
+    [InlineData("readback-corrupt")]
     [InlineData("valid")]
     [InlineData("directory-refused")]
     [InlineData("auth-rejected")]
@@ -183,10 +187,14 @@ public sealed class OtaBundleTests
             File.WriteAllText(path, JsonSerializer.Serialize(plan));
             if (scenario == "native-auth-rejected") device.SaveAuthStatus = 7;
             if (scenario == "directory-refused") device.DirectoryStatus = 2;
-            if (scenario == "remote-corrupt") device.PullData = new byte[data.Length];
-            if (scenario == "valid")
+            if (scenario is "remote-corrupt" or "readback-corrupt") device.PullData = new byte[data.Length];
+            if (scenario == "native-unavailable") device.HashReplyOverride = "";
+            if (scenario == "hash-disconnected") device.CloseOnCommand = 578;
+            if (scenario is "valid" or "full-readback")
             {
-                var staged = await OtaBundle.Stage(client, path, http);
+                var staged = await OtaBundle.Stage(client, path, http, fullReadBackVerification: scenario == "full-readback");
+                Assert.Equal(scenario == "full-readback" ? 0 : 1, device.HashRequests);
+                Assert.Equal(scenario == "full-readback" ? 1 : 0, device.PullRequests);
                 Assert.Equal(0, device.OtaInstallRequests);
                 Assert.Equal(data, device.ReceivedPush);
                 await OtaBundle.Install(client, staged, http);
@@ -194,9 +202,9 @@ public sealed class OtaBundleTests
             }
             else
             {
-                await Assert.ThrowsAnyAsync<Exception>(() => OtaBundle.Stage(client, path, http));
+                await Assert.ThrowsAnyAsync<Exception>(() => OtaBundle.Stage(client, path, http, fullReadBackVerification: scenario == "readback-corrupt"));
                 Assert.Equal(0, device.OtaInstallRequests);
-                if (scenario != "remote-corrupt") Assert.Empty(device.ReceivedPush);
+                if (scenario is not ("remote-corrupt" or "native-unavailable" or "readback-corrupt" or "hash-disconnected")) Assert.Empty(device.ReceivedPush);
             }
         }
         finally { Directory.Delete(dir, true); }
