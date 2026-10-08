@@ -19,6 +19,8 @@ public sealed class UpdateView : UserControl
     private OfficialOtaOffer? _offer;
     private StagedOtaBundle? _staged;
     private int _version;
+    private long _progressTick;
+    private string _progressStep = "";
     private bool _busy, _installRequested;
     private CancellationTokenSource? _cancel;
     private string _current = "", _message = "Connect your device to check for updates.", _page = "lasted_tab";
@@ -72,7 +74,16 @@ public sealed class UpdateView : UserControl
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             Width = 662, Height = 457, Child = body
         };
-        wrapper.Children.Add(frame); wrapper.Children.Add(custom); Content = wrapper;
+        var archive = new Button { Content = "Download to computer…", IsVisible = _offer != null && !_installRequested && _staged == null };
+        var extract = new CheckBox { Content = "Also save UPDATE.APP", IsVisible = archive.IsVisible,
+            VerticalAlignment = VerticalAlignment.Center };
+        ToolTip.SetTip(extract, "Extract UPDATE.APP if included; keeps the ZIPs too and needs extra desktop space.");
+        archive.Click += async (_, _) => { if (!_busy) await DownloadToComputer(extract.IsChecked == true); };
+        var footer = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12,
+            HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 8, 0, 0),
+            Children = { extract, archive, custom } };
+        custom.Margin = new Thickness(0);
+        wrapper.Children.Add(frame); wrapper.Children.Add(footer); Content = wrapper;
         Set("label_sysupdate_alreadyversion", _message);
         Set("sysupdate_cur_ver_already", _current);
         Set("sys_iknow_btn", "Check for updates");
@@ -207,6 +218,29 @@ public sealed class UpdateView : UserControl
 
     private static string CacheRoot => OfficialOta.CacheRoot;
 
+    private async Task DownloadToComputer(bool extractUpdateApp)
+    {
+        if (_offer == null || _staged != null || _installRequested) return;
+        try
+        {
+            var top = TopLevel.GetTopLevel(this);
+            if (top == null) return;
+            var folders = await top.StorageProvider.OpenFolderPickerAsync(new() { Title = "Keep firmware on this computer", AllowMultiple = false });
+            if (folders.Count == 0) return;
+            string? destination = Avalonia.Platform.Storage.StorageProviderExtensions.TryGetLocalPath(folders[0]);
+            if (destination == null) throw new IOException("Choose a local writable folder.");
+            _busy = true; _cancel = new(); Show("download_tab");
+            var result = await _cm.DownloadFirmwareToComputerAsync(_offer, destination, extractUpdateApp, Progress, _cancel.Token, _version);
+            _message = $"Saved {result.Packages.Length} verified ZIPs to {result.Directory}. " +
+                (extractUpdateApp ? result.UpdateApps.Length > 0 ? $"Extracted {result.UpdateApps.Length} UPDATE.APP files. " : "These ZIPs contain no UPDATE.APP. " : "") +
+                "Computer only; nothing staged or installed on the phone.";
+            Show("lasted_tab");
+        }
+        catch (OperationCanceledException) { _message = "Local download cancelled. No firmware sent to the phone."; Show("lasted_tab"); }
+        catch (Exception e) { Error(e); }
+        finally { _busy = false; _cancel?.Dispose(); _cancel = null; }
+    }
+
     private async Task Stage()
     {
         if (_offer == null) return;
@@ -225,7 +259,13 @@ public sealed class UpdateView : UserControl
         finally { _busy = false; _cancel.Dispose(); _cancel = null; }
     }
 
-    private void Progress(OtaProgress progress) => Dispatcher.UIThread.Post(() =>
+    private void Progress(OtaProgress progress)
+    {
+        long now = System.Diagnostics.Stopwatch.GetTimestamp();
+        if (progress.Done != null && progress.Done != progress.Total && progress.Step == _progressStep &&
+            now - _progressTick < System.Diagnostics.Stopwatch.Frequency / 10) return;
+        _progressTick = now; _progressStep = progress.Step;
+        Dispatcher.UIThread.Post(() =>
     {
         Set("sysupdate_new_version_down", progress.Step.StartsWith("Reading back", StringComparison.Ordinal) ? "Verifying package on the phone…" : progress.Step);
         bool transfer = progress.Step.StartsWith("Transferring", StringComparison.Ordinal) || progress.Step.StartsWith("Reading back", StringComparison.Ordinal);
@@ -242,6 +282,7 @@ public sealed class UpdateView : UserControl
             Set(barName + "_label", $"{percent:0}%");
         }
     });
+    }
 
     private async Task Install()
     {

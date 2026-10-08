@@ -272,6 +272,15 @@ public sealed class ConnectionManager
         finally { _firmwareGate.Release(); }
     }
 
+    public async Task<FirmwareArchiveResult> DownloadFirmwareToComputerAsync(OfficialOtaOffer offer,
+        string destination, bool extractUpdateApp, Action<OtaProgress>? progress, CancellationToken ct, int expectedVersion)
+    {
+        ConnectedClient(expectedVersion); // Bind selection at start; PC-only downloading can continue after unplugging.
+        await _firmwareGate.WaitAsync(ct);
+        try { return await FirmwareArchive.Download(offer, destination, extractUpdateApp, progress, ct); }
+        finally { _firmwareGate.Release(); }
+    }
+
     public async Task<StagedOtaBundle> DownloadAndStageOfficialOtaAsync(OfficialOtaOffer offer,
         string cacheRoot, Action<OtaProgress>? progress = null, CancellationToken ct = default,
         int? expectedVersion = null)
