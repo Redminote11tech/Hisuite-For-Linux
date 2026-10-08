@@ -154,9 +154,9 @@ public sealed class ConnectionManager
         return await Task.Run(() => client.DeviceInfo());
     }
 
-    public Task PushAsync(string local, string remote, Action<long, long> progress) 
+    public Task PushAsync(string local, string remote, Action<long, long> progress, int? expectedVersion = null)
     {
-        var client = ConnectedClient();
+        var client = ConnectedClient(expectedVersion);
         return Task.Run(() => client.PushFile(local, remote, progress));
     }
 

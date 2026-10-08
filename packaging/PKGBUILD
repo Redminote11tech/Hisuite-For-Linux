@@ -3,7 +3,7 @@
 # Built from the local source tree at ../ (HiSuitePort solution).
 
 pkgname=hisuite-port
-pkgver=0.8.6
+pkgver=0.8.7
 pkgrel=1
 pkgdesc="Native Linux port of Huawei HiSuite — device manager GUI (C#/Avalonia), no Wine"
 arch=(x86_64)

@@ -76,7 +76,15 @@ public partial class MainWindow : Window
         else if (App.RenderPageName == "pictures") ShowPage(_picturesView);
         else if (App.RenderPageName == "videos") ShowPage(_videosView);
         else if (App.RenderPageName == "files") ShowPage(_filesView);
+        else if (App.RenderPageName?.StartsWith("device-", StringComparison.Ordinal) == true)
+        { _deviceView.PreviewModule(App.RenderPageName[7..]); SelectTopTab(true); ShowPage(_deviceView); }
         else if (App.RenderPageName == "device") ShowPage(_deviceView);
+        else if (App.RenderPageName is "transfer" or "screen")
+        {
+            Window dialog = App.RenderPageName == "transfer" ? new FileTransferDialog() : new PhoneScreenWindow();
+            var content = dialog.Content; dialog.Content = null; Content = content;
+            MinWidth = dialog.Width; MinHeight = dialog.Height; Width = dialog.Width; Height = dialog.Height;
+        }
         else if (App.RenderPageName == "connect")
             ShowPage(ConnectionPage);
         else if (!ConnectionManager.Instance.IsConnected)
@@ -106,6 +114,7 @@ public partial class MainWindow : Window
         string skinRoot = Path.Combine(AppContext.BaseDirectory, "Assets", "skin", "hisuite");
         _renderer = new DuiRenderer(skinRoot);
         _renderer.MaterializeHidden.Add("screen_function_btn_layout");
+        _renderer.MaterializeHidden.Add("device_info_Btn");
         var root = _renderer.LoadDocument("skin.xml");
         RootHost.Content = root;
 
@@ -119,6 +128,15 @@ public partial class MainWindow : Window
             _homeBody = p.Children[0];
         }
 
+        if (_renderer.Named.GetValueOrDefault("screen_function_btn_layout") is Control previewTools)
+        {
+            previewTools.IsVisible = false;
+            if (previewTools.Parent is Control previewArea)
+            {
+                previewArea.PointerEntered += (_, _) => previewTools.IsVisible = _cm.IsConnected;
+                previewArea.PointerExited += (_, _) => previewTools.IsVisible = false;
+            }
+        }
         _renderer.Clicked += OnSkinClick;
         _updateView.GoHome += SwitchToHome;
 
@@ -185,6 +203,13 @@ public partial class MainWindow : Window
                 break;
             case "refresh_screen": _ = RefreshPreview(); break;
             case "btn_screenshot": _ = SaveScreenshot(); break;
+            case "btn_screenshot_option":
+                var clipboard = new MenuItem { Header = "Copy screenshot to clipboard", IsEnabled = false };
+                ToolTip.SetTip(clipboard, "Image clipboard export is not available in this Linux build.");
+                var captureMenu = new ContextMenu { Items = { MenuItem("Save screenshot to file", () => _ = SaveScreenshot()), clipboard } };
+                captureMenu.Open(ctl); break;
+            case "open_screenshot_folder": OpenScreenshotFolder(); break;
+            case "device_info_Btn": SwitchToDevice(); _deviceView.OpenModule("device"); break;
             case "play_screen":
                 if (_cm.IsConnected) new PhoneScreenWindow().Show(this);
                 break;
@@ -194,9 +219,9 @@ public partial class MainWindow : Window
             case "video_link_Btn": SwitchToDevice(); _deviceView.OpenModule("videos"); break;
             case "sys_update_btn":
             case "xxxxxxxxxxxxxx": ShowPage(_updateView); break;
-            case "backup_btn": ShowPage(new PlaceholderView("数据备份 / Back Up",
+            case "backup_btn": ShowPage(new PlaceholderView("Back Up",
                 "Backup is not available in this Linux build yet.")); break;
-            case "restore_btn": ShowPage(new PlaceholderView("数据恢复 / Restore",
+            case "restore_btn": ShowPage(new PlaceholderView("Restore",
                 "Restoring a HiSuite backup is not available in this Linux build yet.")); break;
             case "sotfware_version": new AboutDialog().Show(this); break;
             default:
@@ -204,12 +229,25 @@ public partial class MainWindow : Window
                 // unnamed group buttons (repair icon/text) matched by label
                 var text = FindText(ctl);
                 if (text == "系统修复" || text == "System Recovery")
-                    ShowPage(new PlaceholderView("系统修复 / System Recovery",
+                    ShowPage(new PlaceholderView("System Recovery",
                         "System recovery is not available in this Linux build yet. " +
                         "A normal firmware update does not replace recovery of a phone that cannot boot."));
                 break;
             }
         }
+    }
+
+    private void OpenScreenshotFolder()
+    {
+        try
+        {
+            string dir = PortSettings.Load().ScreenshotDirectory ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "HiSuite");
+            Directory.CreateDirectory(dir);
+            var start = new System.Diagnostics.ProcessStartInfo("xdg-open") { UseShellExecute = false };
+            start.ArgumentList.Add(dir);
+            System.Diagnostics.Process.Start(start);
+        }
+        catch (Exception e) { PortLog.Warn("Could not open screenshot folder: " + e.Message); }
     }
 
     private async Task SaveScreenshot()
@@ -248,11 +286,10 @@ public partial class MainWindow : Window
         {
             Items =
             {
-                MenuItem("Files / 文件管理", () => ShowPage(_filesView)),
-                MenuItem("Apps / 应用程序", () => ShowPage(_appsView)),
-                MenuItem("System Update / 系统更新", () => ShowPage(_updateView)),
-                MenuItem("Diagnostics", () => ShowPage(_diagView)),
                 MenuItem("Settings…", () => new SettingsDialog().Show(this)),
+                MenuItem("System Update", () => ShowPage(_updateView)),
+                new Separator(),
+                MenuItem("Diagnostics (Linux)", () => ShowPage(_diagView)),
                 MenuItem("About…", () => new AboutDialog().Show(this)),
             }
         };
@@ -339,8 +376,9 @@ public partial class MainWindow : Window
                 if (connectText != null) connectText.Text = "";
                 if (_renderer.Named.TryGetValue("screenshot_img", out var imgHost))
                     SwapSkinImage(imgHost, "connecting.png");
-                if (_renderer.Named.TryGetValue("screen_function_btn_layout", out var tools)) tools.IsVisible = true;
+                if (_renderer.Named.TryGetValue("screen_function_btn_layout", out var tools)) tools.IsVisible = false;
                 if (_renderer.Named.TryGetValue("device_Click_Connect_Btn", out var usb)) usb.IsVisible = false;
+                if (_renderer.Named.TryGetValue("device_info_Btn", out var info)) info.IsVisible = true;
                 _ = LoadStorage();
                 _ = RefreshPreview();
             }
@@ -352,6 +390,7 @@ public partial class MainWindow : Window
                     SwapSkinImage(imgHost, "disconnect_screenshot.png");
                 if (_renderer.Named.TryGetValue("screen_function_btn_layout", out var tools)) tools.IsVisible = false;
                 if (_renderer.Named.TryGetValue("device_Click_Connect_Btn", out var usb)) usb.IsVisible = true;
+                if (_renderer.Named.TryGetValue("device_info_Btn", out var info)) info.IsVisible = false;
                 if (_renderer.Named.TryGetValue("screenshot_img", out var picture)) { picture.Width = 60; picture.Height = 120; }
                 if (_renderer.Named.TryGetValue("screen_shot_tip_icon", out var row)) row.Height = 120;
                 _screenBitmap?.Dispose(); _screenBitmap = null;

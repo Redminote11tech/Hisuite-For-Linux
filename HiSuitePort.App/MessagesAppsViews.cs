@@ -4,6 +4,8 @@ using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using HiSuitePort.App.DuiLib;
 using HiSuitePort.Core;
+using System.Xml.Linq;
+using Avalonia;
 
 namespace HiSuitePort.App;
 
@@ -23,6 +25,8 @@ public sealed class MessagesView : ListPage
         var skin = _r.LoadDocument("sms.xml");
         Search = (TextBox)_r.Named["sms_search_edit"];
         Search.Watermark = "Search messages";
+        Search.FontSize = 12; Search.BorderThickness = new(0);
+        Search.Background = new SolidColorBrush(Color.Parse("#F2F2F2")); Search.Padding = new(8, 2);
         Search.PropertyChanged += (_, e) => { if (e.Property == TextBox.TextProperty) Render(); };
         DuiRenderer.Fill(_r.Named["conversionList"], new ScrollViewer { Content = Rows });
         DuiRenderer.Fill(_r.Named["smsList"], new ScrollViewer { Content = _messages });
@@ -38,6 +42,16 @@ public sealed class MessagesView : ListPage
         AttachedToVisualTree += async (_, _) =>
         { if (ConnectionManager.Instance.IsConnected && LoadedConnectionVersion != CurrentVersion) await Load(); };
     }
+    internal void Preview()
+    {
+        if (App.RenderSkinPath == null) throw new InvalidOperationException("Preview is only available in render mode.");
+        long date = new DateTimeOffset(2026, 10, 8, 12, 0, 0, TimeSpan.Zero).ToUnixTimeMilliseconds();
+        _all = new() { new(1, 1, date, "Sample contact", "This is a screen preview.", 1, 1),
+            new(2, 1, date + 60000, "Sample contact", "The original HiSuite layout on Linux.", 2, 1),
+            new(3, 2, date - 60000, "Another contact", "Example conversation", 1, 1) };
+        Render(); Status("3 messages · render preview");
+    }
+
     private async Task Load()
     {
         if (_loading) return;
@@ -96,16 +110,60 @@ public sealed class MessagesView : ListPage
 public sealed class AppsView : ListPage
 {
     private List<AppEntry> _all = new();
-    private readonly Button _refresh = new() { Content = "Refresh", Classes = { "primary" } };
-    private readonly Button _install = new() { Content = "Install APK…" };
-    private readonly Button _uninstall = new() { Content = "Uninstall selected" };
+    private readonly Button _refresh;
+    private readonly Button _install;
+    private readonly Button _uninstall;
 
     public AppsView()
     {
+        var renderer = new DuiRenderer(SkinPages.Root);
+        renderer.LoadDocument("filemanager.xml");
+        Button Toolbar(string source, string label)
+        {
+            var xml = new XElement(renderer.NamedXml[source]);
+            xml.SetAttributeValue("name", "apps_" + label); xml.Attribute("textid")?.Remove();
+            xml.Attribute("tooltipid")?.Remove(); xml.SetAttributeValue("tooltip", label);
+            xml.SetAttributeValue("text", label); xml.SetAttributeValue("enabled", "true");
+            var button = (Button)renderer.BuildElement(xml); button.Width = 65; button.Height = 50; return button;
+        }
+        _refresh = Toolbar("file_storein_fresh_btn", "Refresh");
+        _install = Toolbar("file_storein_import_btn", "Install");
+        _uninstall = Toolbar("file_storein_delete_btn", "Uninstall");
         _refresh.Click += async (_, _) => await Load();
         _install.Click += async (_, _) => await Install();
         _uninstall.Click += async (_, _) => await Uninstall();
-        Content = BuildShell("Apps", _refresh, _install, _uninstall);
+        Search = new TextBox { Watermark = "Search apps", Width = 224, Height = 26,
+            FontSize = 12, Margin = new(0, 6, 20, 5), HorizontalAlignment = HorizontalAlignment.Right };
+        Search.TextChanged += (_, _) => Render();
+        var layout = new Grid { RowDefinitions = new RowDefinitions("37,38,*,50,24"), Background = Brushes.White };
+        layout.Children.Add(Search);
+        var header = new Grid { ColumnDefinitions = new ColumnDefinitions("*,150,150"), Background = new SolidColorBrush(Color.Parse("#F2F2F2")) };
+        int col = 0;
+        foreach (var title in new[] { "Name", "Version", "Size" })
+        {
+            var text = new TextBlock { Text = title, FontSize = 14, Foreground = Brushes.Gray, Margin = new(20, 9, 0, 0) };
+            Grid.SetColumn(text, col++); header.Children.Add(text);
+        }
+        Grid.SetRow(header, 1); layout.Children.Add(header);
+        Rows.Spacing = 0;
+        var rows = new ScrollViewer { Content = Rows };
+        Grid.SetRow(rows, 2); layout.Children.Add(rows);
+        var toolbar = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right,
+            Margin = new(0, 0, 20, 0), Spacing = 5, Children = { _install, _uninstall, _refresh } };
+        var footer = new Border { Background = new SolidColorBrush(Color.Parse("#FCFCFC")),
+            BorderBrush = new SolidColorBrush(Color.Parse("#EAEAEA")), BorderThickness = new(0, 1, 0, 0), Child = toolbar };
+        Grid.SetRow(footer, 3); layout.Children.Add(footer);
+        StatusBlock.FontSize = 12; StatusBlock.Margin = new(12, 3);
+        Grid.SetRow(StatusBlock, 4); layout.Children.Add(StatusBlock); Content = layout;
+        AttachedToVisualTree += async (_, _) => { if (ConnectionManager.Instance.IsConnected && LoadedConnectionVersion != CurrentVersion) await Load(); };
+    }
+
+    internal void Preview()
+    {
+        if (App.RenderSkinPath == null) throw new InvalidOperationException("Preview is only available in render mode.");
+        _all = new() { new("HiSuite", "com.huawei.hisuite", "14.0", "32 MB", "", ""),
+            new("Example application", "com.example.app", "1.0", "12 MB", "", "") };
+        Render(); Status("2 apps · render preview");
     }
 
     private async System.Threading.Tasks.Task Install()
@@ -149,7 +207,7 @@ public sealed class AppsView : ListPage
     {
         if (!_refresh.IsEnabled) return;
         int version = CurrentVersion;
-        Status("loading installed apps (cmd 38)…");
+        Status("Loading installed apps…");
         _refresh.IsEnabled = false;
         try
         {
@@ -176,19 +234,22 @@ public sealed class AppsView : ListPage
                 !(a.Label.Contains(filter, StringComparison.OrdinalIgnoreCase) ||
                   a.Package.Contains(filter, StringComparison.OrdinalIgnoreCase)))
                 continue;
-            var row = Row(
-                Cell(a.Label, 220, bold: true),
-                Cell(a.Package, 240),
-                Cell(a.Version, 100),
-                Cell(a.Size, 110),
-                Cell(a.SourceDir, 280));
-            row.Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand);
-            row.Opacity = _selectedApps.Contains(a.Package) ? 0.55 : 1;
-            var entry = a;
-            row.PointerReleased += (_, _) =>
+            var cells = new Grid { ColumnDefinitions = new ColumnDefinitions("*,150,150"), Margin = new(20, 8) };
+            var selected = new CheckBox { IsChecked = _selectedApps.Contains(a.Package), VerticalAlignment = VerticalAlignment.Center };
+            var label = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, Children =
+            { selected, new StackPanel { Children = { new TextBlock { Text = a.Label, FontSize = 14 },
+                new TextBlock { Text = a.Package, FontSize = 12, Foreground = Brushes.Gray } } } } };
+            cells.Children.Add(label);
+            var version = new TextBlock { Text = a.Version, FontSize = 12, Foreground = Brushes.Gray, VerticalAlignment = VerticalAlignment.Center };
+            Grid.SetColumn(version, 1); cells.Children.Add(version);
+            var size = new TextBlock { Text = a.Size, FontSize = 12, Foreground = Brushes.Gray, VerticalAlignment = VerticalAlignment.Center };
+            Grid.SetColumn(size, 2); cells.Children.Add(size);
+            var row = new Border { Child = cells, MinHeight = 60, Background = selected.IsChecked == true ? new SolidColorBrush(Color.Parse("#CCE5FF")) : Brushes.White,
+                BorderBrush = new SolidColorBrush(Color.Parse("#EAEAEA")), BorderThickness = new(0, 0, 0, 1) };
+            selected.IsCheckedChanged += (_, _) =>
             {
-                if (!_selectedApps.Add(entry.Package)) _selectedApps.Remove(entry.Package);
-                row.Opacity = _selectedApps.Contains(entry.Package) ? 0.55 : 1;
+                if (selected.IsChecked == true) _selectedApps.Add(a.Package); else _selectedApps.Remove(a.Package);
+                row.Background = selected.IsChecked == true ? new SolidColorBrush(Color.Parse("#CCE5FF")) : Brushes.White;
             };
             Rows.Children.Add(row);
         }

@@ -12,7 +12,9 @@ public static class SkinPages
         xml.SetAttributeValue("width", width);
         xml.SetAttributeValue("font", "3");
         if (primary) xml.SetAttributeValue("disabledimage", "file='common_btn_disable.png' corner='14,14,14,14'");
-        return (Avalonia.Controls.Button)renderer.BuildElement(xml);
+        var button = (Avalonia.Controls.Button)renderer.BuildElement(xml);
+        button.Width = width; button.Height = 32;
+        return button;
     }
 
     public static string Root => Path.Combine(

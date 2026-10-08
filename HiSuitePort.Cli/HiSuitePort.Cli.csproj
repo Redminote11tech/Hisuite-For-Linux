@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\HiSuitePort.Core\HiSuitePort.Core.csproj" />
@@ -9,7 +9,7 @@
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>0.8.6</Version>
+    <Version>0.8.7</Version>
   </PropertyGroup>
 
 </Project>

@@ -4,6 +4,8 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using HiSuitePort.App.DuiLib;
 using HiSuitePort.Core;
+using System.Xml.Linq;
+using Avalonia.LogicalTree;
 
 namespace HiSuitePort.App;
 
@@ -21,15 +23,16 @@ public sealed class DeviceInfoView : UserControl
     private readonly Dictionary<string, Control> _treePages = new();
     private Control _devicePage = null!;
     private readonly List<(string Key, Button Btn)> _menuBtns = new();
+    public string SelectedModule { get; private set; } = "contacts";
 
     private static readonly (string Key, string Label)[] MenuEntries =
     {
-        ("device", "Device"),
         ("contacts", "Contacts"),
         ("messages", "Messages"),
         ("pictures", "Pictures"),
         ("videos", "Videos"),
-        ("files", "Files"),
+        ("files", "File Manager"),
+        ("apps", "App Manager"),
     };
 
     public DeviceInfoView()
@@ -49,7 +52,7 @@ public sealed class DeviceInfoView : UserControl
         if (_r.Named.TryGetValue("functionlist", out var fnHost))
             DuiRenderer.Fill(fnHost, BuildMenu());
         _tree = _r.Named.TryGetValue("treeswitch", out var t) ? t as Panel : null;
-        ShowTree("device");
+        ShowTree("contacts");
 
         Content = skin;
         AttachedToVisualTree += (_, _) => Refresh();
@@ -72,20 +75,27 @@ public sealed class DeviceInfoView : UserControl
         var menu = new StackPanel { Margin = new Thickness(0, 12, 0, 0) };
         foreach (var (key, label) in MenuEntries)
         {
-            var btn = new Button
-            {
-                Content = label,
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-                HorizontalContentAlignment = HorizontalAlignment.Left,
-                Padding = new Thickness(15, 9, 8, 9),
-                Background = Brushes.Transparent,
-                Foreground = new SolidColorBrush(Color.FromRgb(0x66, 0x66, 0x66)),
-            };
+            string icon = key switch { "contacts" => "contact_nor.png", "messages" => "sms_nor.png",
+                "pictures" => "photo_nor.png", "videos" => "video_nor.png", "files" => "folder_nor.png", _ => "app_nor.png" };
+            var btn = (Button)_r.BuildElement(new XElement("Button",
+                new XAttribute("name", "module_" + key), new XAttribute("text", label),
+                new XAttribute("height", "38"), new XAttribute("font", "3"),
+                new XAttribute("align", "left"), new XAttribute("textpadding", "42,0,0,0"),
+                new XAttribute("textcolor", "#ff666666"), new XAttribute("hottextcolor", "#ff333333"),
+                new XAttribute("normalimage", $"file='{icon}' dest='15,11,31,27'")));
+            btn.HorizontalAlignment = HorizontalAlignment.Stretch;
+            btn.PointerEntered += (_, _) => { if (SelectedModule != key) btn.Background = new SolidColorBrush(Color.Parse("#E5E5E5")); };
+            btn.PointerExited += (_, _) => MarkSelected(SelectedModule);
             btn.Click += (_, _) => ShowTree(key);
             _menuBtns.Add((key, btn));
             menu.Children.Add(btn);
         }
-        MarkSelected("device");
+        menu.Children.Add(new Border { Height = 1, Margin = new Thickness(15, 14, 15, 10), Background = new SolidColorBrush(Color.Parse("#EAEAEA")) });
+        var info = new Button { Content = "Device information", FontSize = 12, Background = Brushes.Transparent,
+            HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left, Padding = new Thickness(15, 8) };
+        info.Click += (_, _) => ShowTree("device");
+        menu.Children.Add(info);
+        MarkSelected("contacts");
         return menu;
     }
 
@@ -100,6 +110,7 @@ public sealed class DeviceInfoView : UserControl
             btn.Foreground = new SolidColorBrush(sel
                 ? Color.FromRgb(0x00, 0x7D, 0xFF)
                 : Color.FromRgb(0x66, 0x66, 0x66));
+            foreach (var text in btn.GetLogicalDescendants().OfType<TextBlock>()) text.Foreground = btn.Foreground;
         }
     }
 
@@ -110,6 +121,7 @@ public sealed class DeviceInfoView : UserControl
         "pictures" => GetOrCreate(key, () => new MediaView(Media.Images)),
         "videos" => GetOrCreate(key, () => new MediaView(Media.Video)),
         "files" => GetOrCreate(key, () => new FilesView()),
+        "apps" => GetOrCreate(key, () => new AppsView()),
         _ => _devicePage,
     };
 
@@ -120,11 +132,22 @@ public sealed class DeviceInfoView : UserControl
         return page;
     }
 
+    internal void PreviewModule(string key)
+    {
+        if (App.RenderSkinPath == null) throw new InvalidOperationException("Preview is only available in render mode.");
+        ShowTree(key);
+        if (ModulePage(key) is ContactsView contacts) contacts.Preview();
+        if (ModulePage(key) is MessagesView messages) messages.Preview();
+        if (ModulePage(key) is AppsView apps) apps.Preview();
+    }
+
     public void OpenModule(string key) => ShowTree(key);
 
     private void ShowTree(string key)
     {
         if (_tree == null) return;
+        if (key != "device" && !MenuEntries.Any(entry => entry.Key == key)) throw new ArgumentException("Unknown device module", nameof(key));
+        SelectedModule = key;
         var page = ModulePage(key);
         // detach any stale visual parent (singleton pages switch trees)
         switch (page.Parent)

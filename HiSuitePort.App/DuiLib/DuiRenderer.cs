@@ -355,7 +355,7 @@ public sealed class DuiRenderer
         bool Star(XElement el, Control c)
         {
             if (el.Name.LocalName is "VerticalLayout" or "HorizontalLayout"
-                or "TabLayout") return true;
+                or "TabLayout" || _listHosts.Contains(el.Name.LocalName)) return true;
             if (!vertical && el.Name.LocalName is "Progress" or "RichEdit") return true;
             if (!vertical && el.Name.LocalName is "Label" or "Text" && A(el, "autoadaptwidth") != "true") return true;
             // unsized <Control/> = DuiLib spacer sharing the leftover space

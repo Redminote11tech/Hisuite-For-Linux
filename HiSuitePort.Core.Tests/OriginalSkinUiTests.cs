@@ -19,11 +19,22 @@ public sealed class OriginalSkinUiTests
         var skin = Path.Combine(AppContext.BaseDirectory, "Assets", "skin", "hisuite");
         var animated = new DuiAnimatedImage(Path.Combine(skin, "loading.gif"));
         Assert.True(animated.FrameCount > 1, "The original loading asset must decode as an animation.");
-        foreach (Control page in new Control[] { new ContactsView(), new MessagesView(), new MediaView(Media.Images), new MediaView(Media.Video), new ContactDialog(null), new DeviceInfoView() })
+        foreach (Control page in new Control[] { new ContactsView(), new MessagesView(), new MediaView(Media.Images), new MediaView(Media.Video), new ContactDialog(null), new DeviceInfoView(), new FilesView(), new AppsView() })
         {
             page.Measure(new Size(1000, 588));
             page.Arrange(new Rect(0, 0, 1000, 588));
             Assert.True(double.IsFinite(page.DesiredSize.Height));
+        }
+        var device = new DeviceInfoView();
+        Assert.Equal("contacts", device.SelectedModule);
+        device.OpenModule("messages"); device.Refresh();
+        Assert.Equal("messages", device.SelectedModule); // Refreshing device metadata must preserve navigation.
+        device.OpenModule("files"); device.OpenModule("contacts");
+        Assert.Throws<ArgumentException>(() => device.OpenModule("unknown"));
+        Assert.Equal("contacts", device.SelectedModule);
+        foreach (string key in new[] { "contacts", "messages", "apps" })
+        {
+            device.PreviewModule(key); device.Measure(new Size(1000, 588)); device.Arrange(new Rect(0, 0, 1000, 588));
         }
         foreach (Window dialog in new Window[] { new SettingsDialog(), new AboutDialog() })
         {

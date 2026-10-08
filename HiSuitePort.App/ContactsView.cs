@@ -41,6 +41,11 @@ public sealed class ContactsView : ListPage
                     comment.ReplaceWith(XElement.Parse("<HorizontalLayout>" + comment.Value + "</HorizontalLayout>").Elements().ToArray());
         });
         Search = (TextBox)_r.Named["contact_search_edit"];
+        Search.Watermark = "Search contacts";
+        Search.FontSize = 12;
+        Search.BorderThickness = new(0);
+        Search.Background = new SolidColorBrush(Color.Parse("#F2F2F2"));
+        Search.Padding = new(8, 2, 8, 2);
         Search.PropertyChanged += (_, e) => { if (e.Property == TextBox.TextProperty) ApplyFilter(); };
         DuiRenderer.Fill(_r.Named["contactList"], new ScrollViewer { Content = Rows });
         var dock = new DockPanel();
@@ -72,6 +77,14 @@ public sealed class ContactsView : ListPage
         {
             if (ConnectionManager.Instance.IsConnected && LoadedConnectionVersion != CurrentVersion) await Load();
         };
+    }
+
+    internal void Preview()
+    {
+        if (App.RenderSkinPath == null) throw new InvalidOperationException("Preview is only available in render mode.");
+        _all = Enumerable.Range(1, 7).Select(i => new ContactEntry(i, $"Sample contact {i}",
+            new[] { $"+44 7700 90000{i}" }, new[] { $"sample{i}@example.com" }, Organisation: "Example company")).ToList();
+        ShowContact(_all[1]); Render(); Status("7 contacts · render preview");
     }
 
     private Control? LoadingGif => _r.Named.GetValueOrDefault("contact_loading_label");
@@ -179,8 +192,9 @@ public sealed class ContactsView : ListPage
                 if (cb.IsChecked == true) _selected.Add(c.Id); else _selected.Remove(c.Id);
                 if (_r.Named.GetValueOrDefault("contact_selectcount") is TextBlock count) count.Text = $"{_selected.Count} selected";
             };
-            row.PointerReleased += (_, _) => ShowContact(c);
-            Rows.Children.Add(row);
+            var selection = new Border { Child = row, Background = _focused?.Id == c.Id ? new SolidColorBrush(Color.Parse("#CCE5FF")) : Brushes.White };
+            row.PointerReleased += (_, _) => { ShowContact(c); Render(); };
+            Rows.Children.Add(selection);
         }
     }
 
@@ -189,6 +203,14 @@ public sealed class ContactsView : ListPage
     {
         _focused = c;
         var template = new XElement(_r.NamedXml["contact_detail_main_vlayout"]);
+        // The skin uses container coordinates for this floating header, including
+        // its 50,45 inset. Avalonia's canvas starts at the inset content origin.
+        foreach (var floating in template.Elements().First().Elements().Where(e => (string?)e.Attribute("float") == "true"))
+        {
+            var coordinates = ((string?)floating.Attribute("pos") ?? "").Split(',');
+            if (coordinates.Length == 4)
+                floating.SetAttributeValue("pos", $"{int.Parse(coordinates[0]) - 50},{int.Parse(coordinates[1]) - 45},0,0");
+        }
         DuiRenderer.Fill(_r.Named["contact_switch"], _r.BuildElement(template));
         if (_r.Named["contact_name"] is TextBlock name) name.Text = c.DisplayName;
         if (_r.Named["contact_company"] is TextBlock company) company.Text = c.Organisation;
