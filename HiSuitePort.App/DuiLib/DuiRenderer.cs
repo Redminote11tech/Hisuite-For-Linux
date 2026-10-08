@@ -614,6 +614,14 @@ public sealed class DuiRenderer
             grid.Children.Add(hotNinePatch);
         }
 
+        var disabled = ParseImage(A(e, "disabledimage"));
+        Control? disabledNinePatch = null;
+        if (disabled?.File != null && disabled.Corner != null)
+        {
+            disabledNinePatch = new DuiNinePatch(disabled.File, disabled.Source, disabled.Corner, _skinRoot)
+                { IsVisible = false, Tag = "disabled9" };
+            grid.Children.Add(disabledNinePatch);
+        }
         var tb = new TextBlock
         {
             Text = TextOf(e),
@@ -681,10 +689,11 @@ public sealed class DuiRenderer
             Padding = new(0),
         };
         btn.Classes.Add("duiSkin");
-        var disabled = ParseImage(A(e, "disabledimage"));
         btn.PropertyChanged += (_, change) =>
         {
             if (change.Property != Control.IsEnabledProperty) return;
+            if (disabledNinePatch != null) disabledNinePatch.IsVisible = !btn.IsEnabled;
+            if (hotNinePatch != null) hotNinePatch.IsVisible = btn.IsEnabled && btn.IsPointerOver;
             var image = grid.Children.OfType<Image>().FirstOrDefault(i => i.Tag as string == "img");
             var spec = btn.IsEnabled ? normal : disabled ?? normal;
             if (image != null && spec != null) image.Source = DuiNinePatch.LoadImage(spec.File, _skinRoot, spec.Source);

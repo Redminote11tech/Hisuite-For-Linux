@@ -45,13 +45,20 @@ public sealed class OriginalSkinUiTests
         progress.Value = 55;
         Assert.False(progress.IsArrangeValid);
 
-        foreach (string state in new[] { "offer", "switch", "rollback", "progress", "custom" })
+        foreach (string state in new[] { "offer", "switch", "rollback", "progress", "custom", "custom-advanced" })
         {
             var view = new UpdateView();
             view.Preview(state);
             view.Measure(new Size(1000, 588));
             view.Arrange(new Rect(0, 0, 1000, 588));
             Assert.True(double.IsFinite(view.DesiredSize.Height));
+            if (state is "custom" or "custom-advanced")
+            {
+                var authorize = Descendants(view).OfType<Button>().Single(b => Descendants(b).OfType<TextBlock>().Any(t => t.Text == "Check authorization"));
+                Assert.Equal(state == "custom-advanced", authorize.IsEnabled);
+                Assert.Equal(state == "custom", Descendants(authorize).Single(c => c.Tag as string == "disabled9").IsVisible);
+                Assert.Equal(state == "custom-advanced", Descendants(view).OfType<Expander>().Single().IsExpanded);
+            }
         }
         var disconnected = new UpdateView();
         var check = Descendants(disconnected).OfType<Button>()

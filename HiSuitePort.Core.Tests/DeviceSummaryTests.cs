@@ -25,4 +25,16 @@ public class DeviceSummaryTests
         Assert.Equal("", summary.Storage);
         Assert.All(summary.Details(), item => Assert.Equal("", item.Value));
     }
+    [Fact]
+    public void HarmonyBrandComesFromAgentFlagRatherThanChineseRegionOrEmuiCompatibilityProperty()
+    {
+        var fields = new Dictionary<int, object> { [2] = "NAM-AL00", [9] = "C00", [13] = "EmotionUI_12.0", [54] = "2.0.1", [56] = 1L };
+        var harmony = DeviceSummary.FromFields(fields);
+        Assert.Equal("HarmonyOS", harmony.OsName);
+        Assert.Contains(harmony.Details(), d => d.Label == "HarmonyOS version" && d.Value == "2.0.1");
+        fields.Remove(56); // Proto omits false flags. CN does not imply HarmonyOS.
+        Assert.Equal("EMUI", DeviceSummary.FromFields(fields).OsName);
+        fields[56] = "bad";
+        Assert.False(DeviceSummary.FromFields(fields).IsHarmonyOs);
+    }
 }

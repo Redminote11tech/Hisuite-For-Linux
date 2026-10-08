@@ -8,12 +8,18 @@ public sealed record DeviceSummary(string Model, string Brand, string Manufactur
     string CustId, string OperatorId, string Emui, string AndroidVersion,
     string Ram, string Storage, string UsbConfiguration)
 {
+    public bool IsHarmonyOs { get; init; }
+    public string HarmonyVersion { get; init; } = "";
+    public string OsName => IsHarmonyOs ? "HarmonyOS" : "EMUI";
+
     public static DeviceSummary FromFields(IReadOnlyDictionary<int, object> fields)
     {
         string Text(int field) => fields.TryGetValue(field, out var value) && value is string text
             && text != "null" ? text.Trim() : "";
         return new(Text(2), Text(3), Text(4), Text(5), Text(6), Text(8), Text(9),
-            Text(10), Text(11), Text(12), Text(13), Text(18), Text(24), Text(25), Text(28));
+            Text(10), Text(11), Text(12), Text(13), Text(18), Text(24), Text(25), Text(28))
+        { IsHarmonyOs = fields.TryGetValue(56, out var harmony) && harmony is true or 1L or 1 or 1UL or 1U,
+          HarmonyVersion = Text(54) };
     }
 
     public IEnumerable<(string Label, string Value)> Details()
@@ -22,7 +28,7 @@ public sealed record DeviceSummary(string Model, string Brand, string Manufactur
         yield return ("Manufacturer", Manufacturer);
         yield return ("Brand", Brand);
         yield return ("Android version", AndroidVersion);
-        yield return ("EMUI version", Emui);
+        yield return ($"{OsName} version", IsHarmonyOs ? HarmonyVersion : Emui);
         yield return ("Build number", Build);
         yield return ("RAM", Ram);
         yield return ("Storage capacity", Storage);

@@ -16,6 +16,7 @@ public sealed class UpdateView : UserControl
     private readonly string _skin = Path.Combine(AppContext.BaseDirectory, "Assets", "skin", "hisuite");
     private readonly XDocument _document;
     private DuiRenderer _renderer = null!;
+    private DeviceSummary? _device;
     private OfficialOtaOffer? _offer;
     private StagedOtaBundle? _staged;
     private int _version;
@@ -43,6 +44,19 @@ public sealed class UpdateView : UserControl
         var element = new XElement(_document.Descendants().First(e => (string?)e.Attribute("name") == page));
         foreach (string name in new[] { "sysupdate_switchversion_alreadypage", "sysupdate_switchnext_newpage", "sysupdate_otherver_changelog", "sysupdate_version_tab_one" })
             foreach (var e in element.Descendants().Where(e => (string?)e.Attribute("name") == name)) e.SetAttributeValue("visible", "true");
+        foreach (var badge in element.Descendants().Where(e => (string?)e.Attribute("name") == "version_image"))
+        {
+            if (_device == null) badge.SetAttributeValue("visible", "false");
+            else badge.SetAttributeValue("bkimage", _device.IsHarmonyOs ? "sysup_harmonyOS.png" : "sysup_emui.png");
+        }
+        foreach (var button in element.Descendants().Where(e => (string?)e.Attribute("name") == "sys_iknow_btn"))
+            button.SetAttributeValue("width", "180");
+        foreach (var heading in element.Descendants().Where(e => (string?)e.Attribute("textid") == "IDS_SYSTEMUPDATE_FEATUREDCONTENT"))
+        {
+            heading.Attribute("textid")?.Remove(); heading.SetAttributeValue("text", "Packages");
+        }
+        foreach (var label in element.Descendants().Where(e => new[] { "sysup_download_label", "sysup_install_label", "sysup_done_label" }.Contains((string?)e.Attribute("name"))))
+            label.SetAttributeValue("width", "196");
         // The banner pages include their own title bar, as in the Windows dialog.
         bool banner = page is "newversion_tab" or "switch_tab";
         var layout = new XElement("VerticalLayout", new XAttribute("width", 660), new XAttribute("height", 455));
@@ -65,25 +79,28 @@ public sealed class UpdateView : UserControl
             DuiRenderer.Fill(_renderer.Named["show_rollback_tip_tab"], grid);
         }
         _renderer.Clicked += OnClick;
-        var wrapper = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-        var custom = new Button { Content = "Custom firmware…", HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 8, 0, 0), IsEnabled = !_installRequested && _staged == null };
+        var custom = SkinPages.Button(_renderer, "Custom firmware…");
+        custom.IsEnabled = !_installRequested && _staged == null;
         custom.Click += async (_, _) => { if (!_busy) await OpenCustom(); };
-        var frame = new Border
-        {
-            Background = Brushes.White, BorderBrush = new SolidColorBrush(Color.Parse("#CFCFCF")), BorderThickness = new Thickness(1),
-            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
-            Width = 662, Height = 457, Child = body
-        };
-        var archive = new Button { Content = "Download to computer…", IsVisible = _offer != null && !_installRequested && _staged == null };
-        var extract = new CheckBox { Content = "Also save UPDATE.APP", IsVisible = archive.IsVisible,
-            VerticalAlignment = VerticalAlignment.Center };
-        ToolTip.SetTip(extract, "Extract UPDATE.APP if included; keeps the ZIPs too and needs extra desktop space.");
-        archive.Click += async (_, _) => { if (!_busy) await DownloadToComputer(extract.IsChecked == true); };
-        var footer = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12,
-            HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 8, 0, 0),
-            Children = { extract, archive, custom } };
-        custom.Margin = new Thickness(0);
-        wrapper.Children.Add(frame); wrapper.Children.Add(footer); Content = wrapper;
+        var archive = SkinPages.Button(_renderer, "Save firmware…");
+        archive.IsVisible = _offer != null && !_installRequested && _staged == null;
+        var zip = new MenuItem { Header = "Save verified ZIP packages…" };
+        var app = new MenuItem { Header = "Save ZIPs and extract UPDATE.APP…" };
+        zip.Click += async (_, _) => { if (!_busy) await DownloadToComputer(false); };
+        app.Click += async (_, _) => { if (!_busy) await DownloadToComputer(true); };
+        archive.ContextMenu = new ContextMenu { ItemsSource = new[] { zip, app } };
+        archive.Click += (_, _) => archive.ContextMenu.Open(archive);
+        var footer = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 16,
+            HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(24, 8),
+            Children = { archive, custom } };
+        footer.IsVisible = page is "lasted_tab" or "newversion_tab" or "switch_tab";
+        var shell = new StackPanel();
+        shell.Children.Add(body);
+        shell.Children.Add(new Border { BorderBrush = new SolidColorBrush(Color.Parse("#E5E5E5")),
+            BorderThickness = new Thickness(0, 1, 0, 0), Child = footer, IsVisible = footer.IsVisible });
+        Content = new Border { Width = 662, Background = Brushes.White,
+            BorderBrush = new SolidColorBrush(Color.Parse("#CFCFCF")), BorderThickness = new Thickness(1),
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Child = shell };
         Set("label_sysupdate_alreadyversion", _message);
         Set("sysupdate_cur_ver_already", _current);
         Set("sys_iknow_btn", "Check for updates");
@@ -98,8 +115,9 @@ public sealed class UpdateView : UserControl
             Set("sysupdate_new_version_down", _offer.Target.Versions.Base);
             string details = string.Join("\n", _offer.Packages.Select(p => p.VersionNumber));
             Set("changelogInfo", details);
-            Set("sysupdate_otherver_changelog", details);
+            Set("sysupdate_display_otherver_changelog", details);
         }
+        Set("sysup_download_label", "Download");
         Set("sysupexception_name", _message);
         if (page == "done_tab")
         {
@@ -167,7 +185,8 @@ public sealed class UpdateView : UserControl
         {
             var fields = await _cm.GetDeviceInfoAsync();
             if (_version != _cm.ConnectionVersion) throw new ProtocolException("Device changed; reconnect and check again.");
-            _current = DeviceSummary.FromFields(fields).Build;
+            _device = DeviceSummary.FromFields(fields);
+            _current = _device.Build;
             var offer = await _cm.QueryOfficialOtaAsync(rollback, _cancel.Token, _version);
             if (_version != _cm.ConnectionVersion) throw new ProtocolException("Device connection changed.");
             _offer = offer;
@@ -186,6 +205,7 @@ public sealed class UpdateView : UserControl
         _busy = true;
         try
         {
+            _device = DeviceSummary.FromFields(await _cm.GetDeviceInfoAsync());
             var context = await _cm.GetCustomFirmwareContextAsync(_version);
             if (_version != _cm.ConnectionVersion) throw new ProtocolException("Device connection changed.");
             _current = context.Build;
@@ -209,8 +229,12 @@ public sealed class UpdateView : UserControl
                 _message = "Custom firmware authorization accepted by the phone.";
                 Show(query.Rollback ? "switch_tab" : "newversion_tab");
             }
-            catch (OperationCanceledException) { ShowCustom(context); }
-            catch (Exception e) { Error(e); }
+            catch (OperationCanceledException) { Content = view; view.ReportError("Authorization check cancelled."); }
+            catch (Exception e)
+            {
+                if (_version == _cm.ConnectionVersion) { Content = view; view.ReportError(e.Message); }
+                else Error(e);
+            }
             finally { _busy = false; _cancel.Dispose(); _cancel = null; }
         };
         Content = view;
@@ -309,12 +333,15 @@ public sealed class UpdateView : UserControl
     internal void Preview(string state)
     {
         if (App.RenderSkinPath == null) return;
+        _device = DeviceSummary.FromFields(new Dictionary<int, object> { [56] = 1L, [54] = "2.0.1" });
         _current = "NAM-AL00 2.0.1.272(C00E260R2P2)";
         var versions = new OtaInstalledVersions("NAM-LGRP1-CHN 103.0.0.163", "NAM-AL00-CUST 103.0.0.160(C00)", "NAM-AL00-PRELOAD 103.0.0.7(C00R2)");
         _offer = new("NAM-AL00", _current, state == "rollback", new("NAM-AL00", "all-cn", "C00", versions),
             [new(versions.Base, "preview", ""), new(versions.Cust, "preview", ""), new(versions.Preload, "preview", "")]);
-        if (state == "custom")
-        { ShowCustom(new("NAM-AL00", _current, _offer.Target)); return; }
+        if (state.StartsWith("custom"))
+        { ShowCustom(new("NAM-AL00", _current, _offer.Target));
+          if (state == "custom-advanced" && Content is CustomFirmwareView custom) custom.PreviewAdvanced();
+          return; }
         Show(state switch { "offer" => "newversion_tab", "rollback" => "rollback_tip_tab", "switch" => "switch_tab", "progress" => "download_tab", _ => "lasted_tab" });
         if (state == "progress") Progress(new("Downloading update_full_base.zip", 55, 100));
     }
