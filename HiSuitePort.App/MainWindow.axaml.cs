@@ -123,6 +123,7 @@ public partial class MainWindow : Window
         _renderer.MaterializeHidden.Add("device_info_Btn");
         var root = _renderer.LoadDocument("skin.xml");
         RootHost.Content = root;
+        ConfigureHomeActions(_renderer);
 
         var icon = DuiNinePatch.LoadBitmap("hisuite_default.ico", skinRoot);
         if (icon != null) Icon = new WindowIcon(icon);
@@ -191,6 +192,19 @@ public partial class MainWindow : Window
         if (c is Border b && b.Child is Control bc) return FindTextBlock(bc);
         if (c is ContentControl cc && cc.Content is Control cc2) return FindTextBlock(cc2);
         return null;
+    }
+
+    internal static void ConfigureHomeActions(DuiRenderer renderer)
+    {
+        // Update contains a PC-only archive workflow, so its entry stays available
+        // without a phone. Device query/install controls enforce authentication.
+        foreach (var control in renderer.Groups.GetValueOrDefault("upload") ?? new())
+            control.IsEnabled = true;
+        foreach (var control in renderer.Groups.GetValueOrDefault("repair") ?? new())
+        {
+            control.IsEnabled = false;
+            ToolTip.SetTip(control, "System recovery is not available in this Linux build.");
+        }
     }
 
     private void OnSkinClick(string name, Control ctl)
@@ -393,7 +407,7 @@ public partial class MainWindow : Window
             if (connected)
             {
                 if (nameText != null) nameText.Text = _cm.DeviceName ?? "My Device";
-                if (connectText != null) connectText.Text = "";
+                if (connectText != null) { connectText.Text = ""; connectText.IsVisible = false; }
                 if (_renderer.Named.TryGetValue("screenshot_img", out var imgHost))
                     SwapSkinImage(imgHost, "connecting.png");
                 if (_renderer.Named.TryGetValue("screen_function_btn_layout", out var tools)) tools.IsVisible = false;
@@ -405,9 +419,9 @@ public partial class MainWindow : Window
             else
             {
                 if (nameText != null) nameText.Text = "Device not connected";
-                if (connectText != null) connectText.Text = "Device not connected";
+                if (connectText != null) { connectText.Text = "Device not connected"; connectText.IsVisible = true; }
                 if (_renderer.Named.TryGetValue("screenshot_img", out var imgHost))
-                    SwapSkinImage(imgHost, "disconnect_screenshot.png");
+                    { SwapSkinImage(imgHost, "disconnect_screenshot.png"); if (imgHost is Border border) border.Background = null; }
                 if (_renderer.Named.TryGetValue("screen_function_btn_layout", out var tools)) tools.IsVisible = false;
                 if (_renderer.Named.TryGetValue("device_Click_Connect_Btn", out var usb)) usb.IsVisible = true;
                 if (_renderer.Named.TryGetValue("device_info_Btn", out var info)) info.IsVisible = false;
@@ -440,8 +454,9 @@ public partial class MainWindow : Window
                 if (host is Border border) { border.Background = null; border.Child = image; }
                 else { bitmap.Dispose(); return; }
             }
-            host.Width = 190; host.Height = 300;
-            if (_renderer.Named.GetValueOrDefault("screen_shot_tip_icon") is Control row) row.Height = 300;
+            host.Width = 193; host.Height = 346;
+            if (host is Border previewBorder) previewBorder.Background = Brushes.Black;
+            if (_renderer.Named.GetValueOrDefault("screen_shot_tip_icon") is Control row) row.Height = 346;
             image.Stretch = Stretch.Uniform;
             image.Source = bitmap;
             _screenBitmap?.Dispose(); _screenBitmap = bitmap;

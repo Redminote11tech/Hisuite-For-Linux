@@ -88,6 +88,29 @@ public class SessionTests
     }
 
     [Fact]
+    public void ClosedDesktopChannelCanBeReattachedWithoutReplacingAuthentication()
+    {
+        var (device, client) = MakeClient();
+        using (device)
+        {
+            client.Connect(MockAgent.DeviceCode);
+            var original = client.Session;
+            using var first = Transport.Connect("127.0.0.1", device.Port);
+            var heartbeat = client.AttachDesktopState(first);
+            device.CloseOnCommand = ProtocolConsts.CmdHeartbeat;
+            Assert.Throws<ProtocolException>(() => heartbeat.Heartbeat());
+            device.CloseOnCommand = null;
+            Assert.NotEmpty(client.DeviceInfo());
+            using var replacement = Transport.Connect("127.0.0.1", device.Port);
+            var restored = client.AttachDesktopState(replacement);
+            restored.Heartbeat();
+            Assert.Same(original, client.Session);
+            Assert.Same(original!._seq, restored._seq);
+            Assert.NotEmpty(client.DeviceInfo());
+        }
+    }
+
+    [Fact]
     public void ReadBackHashConsumesEveryByteWithoutWritingAnotherFirmwareFile()
     {
         var (device, client) = MakeClient();

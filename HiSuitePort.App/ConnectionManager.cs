@@ -121,9 +121,45 @@ public sealed class ConnectionManager
             {
                 lock (_stateGate)
                     if (!ReferenceEquals(_client, client)) return;
-                Log($"heartbeat lost: {e.Message}");
-                DisconnectCore(client);
-                return;
+                Log($"Desktop-state channel lost: {e.Message}");
+                // Keep the authenticated command session and its generation if
+                // only the auxiliary desktop-state socket has been closed.
+                bool restored = false;
+                for (int attempt = 0; attempt < 2 && !ct.IsCancellationRequested; attempt++)
+                {
+                    Transport? replacement = null;
+                    try
+                    {
+                        await Task.Delay(500, ct);
+                        _ = client.DeviceInfo(); // Must still authenticate on the original channel.
+                        Transport active;
+                        lock (_stateGate)
+                        {
+                            if (!ReferenceEquals(_client, client) || _transport == null) return;
+                            active = _transport;
+                        }
+                        replacement = Transport.Connect(active.Host, active.Port);
+                        var replacementSession = client.AttachDesktopState(replacement);
+                        replacementSession.Heartbeat();
+                        Transport? previous;
+                        lock (_stateGate)
+                        {
+                            if (!ReferenceEquals(_client, client) || ct.IsCancellationRequested) return;
+                            previous = _desktopState;
+                            _desktopState = replacement;
+                            replacement = null;
+                        }
+                        previous?.Dispose();
+                        desktopSession = replacementSession;
+                        Log("Desktop-state channel restored on the authenticated session.");
+                        restored = true;
+                        break;
+                    }
+                    catch (OperationCanceledException) { return; }
+                    catch (Exception recoveryError) { Log("Desktop-state recovery failed: " + recoveryError.Message); }
+                    finally { replacement?.Dispose(); }
+                }
+                if (!restored) { DisconnectCore(client); return; }
             }
         }
     }

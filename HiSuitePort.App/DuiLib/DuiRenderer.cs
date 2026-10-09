@@ -23,6 +23,7 @@ public sealed class DuiRenderer
 {
     private readonly string _skinRoot;
     public HashSet<string> MaterializeHidden { get; } = new();
+    public Dictionary<string, List<Control>> Groups { get; } = new();
     private Dictionary<string, string>? _language;
 
     private static readonly HashSet<string> _knownElements = new()
@@ -249,6 +250,11 @@ public sealed class DuiRenderer
             _ => new Decorator(),
         };
         if (A(e, "enabled") == "false") result.IsEnabled = false;
+        if (A(e, "group") is { } group)
+        {
+            if (!Groups.TryGetValue(group, out var controls)) Groups[group] = controls = new();
+            controls.Add(result);
+        }
         // DuiLib padding is the outer control margin; textpadding and inset
         // are separate. Ignoring it shifts nearly every original dialog.
         if (A(e, "padding") is { } paddingText)

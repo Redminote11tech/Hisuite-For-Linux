@@ -237,9 +237,11 @@ public sealed class AppsView : ListPage
             Status($"{_all.Count} apps");
             CountChanged?.Invoke(_all.Count);
             Render();
-            foreach (var app in _all.Take(40))
+            foreach (var app in _all.OrderBy(app => app.Label, StringComparer.OrdinalIgnoreCase))
             {
                 if (!IsCurrent(version)) break;
+                if (_icons.ContainsKey(app.Package)) continue;
+                await System.Threading.Tasks.Task.Delay(25);
                 try
                 {
                     var bytes = await ConnectionManager.Instance.GetAppIconAsync(app.Package, version);

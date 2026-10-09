@@ -17,6 +17,12 @@ public sealed class OriginalSkinUiTests
         AppBuilder.Configure<HiSuitePort.App.App>()
             .UseHeadless(new AvaloniaHeadlessPlatformOptions()).SetupWithoutStarting();
         var skin = Path.Combine(AppContext.BaseDirectory, "Assets", "skin", "hisuite");
+        var home = new DuiRenderer(skin);
+        home.LoadDocument("home.xml");
+        MainWindow.ConfigureHomeActions(home);
+        Assert.Equal(2, home.Groups["upload"].Count);
+        Assert.All(home.Groups["upload"], control => Assert.True(control.IsEnabled));
+        Assert.All(home.Groups["repair"], control => Assert.False(control.IsEnabled));
         var animated = new DuiAnimatedImage(Path.Combine(skin, "loading.gif"));
         Assert.True(animated.FrameCount > 1, "The original loading asset must decode as an animation.");
         foreach (Control page in new Control[] { new ContactsView(), new MessagesView(), new MediaView(Media.Images), new MediaView(Media.Video), new ContactDialog(null), new DeviceInfoView(), new FilesView(), new AppsView() })
