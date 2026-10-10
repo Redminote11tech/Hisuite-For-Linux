@@ -387,8 +387,11 @@ try
       }
       case "archive-search":
       {
-          var matches = await LocalFirmwareArchive.Search(rest[1], rest.Count > 2 ? rest[2] : "", rest.Count > 3 ? rest[3] : "");
-          if (matches.Length == 0) Console.WriteLine("No matching full base package listed. An exact CDN URL is needed; no older version substituted.");
+          var search = await LocalFirmwareArchive.SearchDetailed(rest[1], rest.Count > 2 ? rest[2] : "", rest.Count > 3 ? rest[3] : "");
+          var matches = search.Packages;
+          if (matches.Length == 0) Console.WriteLine(search.ModelListed
+              ? "Model listed, but no base package matches these version/region filters. Check the filters or supply an exact Huawei CDN URL."
+              : "Model absent from the current public catalogues. No phone connection is needed. An exact Huawei CDN URL is required if available.");
           foreach (var p in matches)
               Console.WriteLine($"{p.Version} ({p.Model}, {p.Region})\n    {p.Url}");
           break;

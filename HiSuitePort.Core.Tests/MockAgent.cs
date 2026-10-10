@@ -45,6 +45,13 @@ public sealed class MockAgent : IDisposable
     public Dictionary<string, string>? PropertyValues;
     public string ProductName = "MOCK-TEST";
     public byte[]? DeviceInfoReply;
+    public byte[] BackupModules = [];
+    public int BackupCompatibilityStatus;
+    public bool BackupError;
+    public bool BackupResultBeforeAck;
+    public bool BackupNeedsSecondPoll;
+    public int PushPolls;
+    private bool _backupPending;
     public byte[]? PropertyRequest;
     public bool? ProtectedIdentityRequested;
     public long UdidStatus;
@@ -296,6 +303,32 @@ public sealed class MockAgent : IDisposable
                         ProtocolConsts.FlagEncrypted);
                     break;
                 case 202:   // ApkMessagePusher attach — no reply (a.java)
+                    Interlocked.Increment(ref PushPolls);
+                    if (_backupPending)
+                    {
+                        _backupPending = false;
+                        WriteFrame(s, 207, PbWriter.Bytes(2, BackupModules), ProtocolConsts.FlagEncrypted);
+                    }
+                    break;
+                case 279:
+                    WriteFrame(s, 280, PbWriter.Varint(2, (ulong)BackupCompatibilityStatus), ProtocolConsts.FlagEncrypted);
+                    break;
+                case 244:
+                    WriteFrame(s, 239, [], ProtocolConsts.FlagEncrypted);
+                    break;
+                case 257:
+                    WriteFrame(s, 258, PbWriter.Varint(2, 1), ProtocolConsts.FlagEncrypted);
+                    break;
+                case 206:
+                    if (!BackupResultBeforeAck) WriteFrame(s, 239, [], ProtocolConsts.FlagEncrypted);
+                    if (BackupError) WriteFrame(s, 256, PbWriter.Varint(2, 5), ProtocolConsts.FlagEncrypted);
+                    else if (BackupNeedsSecondPoll)
+                    {
+                        _backupPending = true;
+                        WriteFrame(s, 203, [], ProtocolConsts.FlagEncrypted);
+                    }
+                    else WriteFrame(s, 207, PbWriter.Bytes(2, BackupModules), ProtocolConsts.FlagEncrypted);
+                    if (BackupResultBeforeAck) WriteFrame(s, 239, [], ProtocolConsts.FlagEncrypted);
                     break;
                 case 353:   // media list -> z(3) type 352
                     WriteFrame(s, 352,

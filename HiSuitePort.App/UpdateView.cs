@@ -345,7 +345,13 @@ public sealed class UpdateView : UserControl
         var versions = new OtaInstalledVersions("NAM-LGRP1-CHN 103.0.0.163", "NAM-AL00-CUST 103.0.0.160(C00)", "NAM-AL00-PRELOAD 103.0.0.7(C00R2)");
         _offer = new("NAM-AL00", _current, state == "rollback", new("NAM-AL00", "all-cn", "C00", versions),
             [new(versions.Base, "preview", ""), new(versions.Cust, "preview", ""), new(versions.Preload, "preview", "")]);
-        if (state == "local") { Content = new LocalFirmwareView("NOH-AN00", "4.2.0.196", "C00"); return; }
+        if (state is "local" or "local-missing")
+        {
+            var local = new LocalFirmwareView("NOH-AN00", "4.2.0.196", "C00");
+            if (state == "local-missing") local.PreviewMissingModel();
+            Content = local;
+            return;
+        }
         if (state.StartsWith("custom"))
         { ShowCustom(new("NAM-AL00", _current, _offer.Target));
           if (state == "custom-advanced" && Content is CustomFirmwareView custom) custom.PreviewAdvanced();

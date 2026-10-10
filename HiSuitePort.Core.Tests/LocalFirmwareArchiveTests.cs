@@ -5,6 +5,32 @@ namespace HiSuitePort.Core.Tests;
 public class LocalFirmwareArchiveTests
 {
     [Theory]
+    [InlineData("P7-L10V100R001C00B133", true)]
+    [InlineData("P7-L10C432B852", true)]
+    [InlineData("NAM-LGRP1-CHN 103.0.0.163", true)]
+    [InlineData("P7-L10-CUST C432B852", false)]
+    [InlineData("NAM-AL00-PRELOAD 103.0.0.7", false)]
+    [InlineData("unknown", false)]
+    public void BaseListingSupportsLegacyNamesWithoutAcceptingOtherPackages(string name, bool expected)
+        => Assert.Equal(expected, LocalFirmwareArchive.IsBase(name));
+
+    [Fact]
+    public void CatalogueSearchDistinguishesAbsentModelFromFilteredResults()
+    {
+        LocalFirmwarePackage[] entries = [
+            new("P7-L10V100R001C00B133", "", "P7-L10", "C00"),
+            new("P7-L10C432B852", "", "P7-L10", "C432"),
+            new("P7-L10C432B852", "", "P7-L100", "C432")];
+        var match = LocalFirmwareArchive.Filter(entries, " p7-l10 ", "B852", "C432");
+        Assert.True(match.ModelListed);
+        Assert.Equal(2, match.ListedPackages);
+        Assert.Single(match.Packages);
+        var filtered = LocalFirmwareArchive.Filter(entries, "P7-L10", "B999", "");
+        Assert.True(filtered.ModelListed);
+        Assert.Empty(filtered.Packages);
+        Assert.False(LocalFirmwareArchive.Filter(entries, "P7-L09", "", "").ModelListed);
+    }
+    [Theory]
     [InlineData("app-only")]
     [InlineData("keep-zip")]
     [InlineData("missing-app")]

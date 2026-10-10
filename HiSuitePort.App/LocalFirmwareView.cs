@@ -83,14 +83,28 @@ public sealed class LocalFirmwareView : UserControl
         try
         {
             _packages.ItemsSource = null; _url.Text = _exact.Text = "";
-            var rows = await LocalFirmwareArchive.Search(_model.Text ?? "", _version.Text ?? "", _region.Text ?? "", _cancel.Token);
+            var result = await LocalFirmwareArchive.SearchDetailed(_model.Text ?? "", _version.Text ?? "", _region.Text ?? "", _cancel.Token);
+            var rows = result.Packages;
             _packages.ItemsSource = rows;
-            _status.Text = rows.Length == 0 ? "No matching full base package was listed. Do not substitute an older build. An exact Huawei CDN URL can be entered if you have one." : $"{rows.Length} base packages. Select the exact version to save locally.";
+            _status.Text = SearchStatus(result);
             if (rows.Length > 0) _packages.SelectedIndex = 0;
         }
         catch (OperationCanceledException) { _status.Text = "Search cancelled."; }
         catch (Exception e) { _status.Text = e.Message; }
         finally { Busy(false); _cancel.Dispose(); _cancel = null; }
+    }
+    private static string SearchStatus(LocalFirmwareSearchResult result) => result.Packages.Length != 0
+        ? $"{result.Packages.Length} base packages. Select the exact version to save locally."
+        : result.ModelListed
+            ? "The model is listed, but no base package matches these version/region filters. Check the filters or supply an exact Huawei CDN URL."
+            : "This model is not listed in the current public catalogues. No phone connection is needed. You can enter an exact Huawei CDN URL if available.";
+
+    internal void PreviewMissingModel()
+    {
+        if (App.RenderSkinPath == null) throw new InvalidOperationException("Render mode required.");
+        _model.Text = "P7-L10";
+        _version.Text = _region.Text = "";
+        _status.Text = SearchStatus(new([], false, 0));
     }
     private async Task Save()
     {

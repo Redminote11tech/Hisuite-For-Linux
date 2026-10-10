@@ -5,6 +5,8 @@ namespace HiSuitePort.Core;
 public sealed class HiSuiteClient
 {
     private readonly Transport _t;
+    private NativeBackup? _backup;
+    public NativeBackup Backup => _backup ??= new(this);
     public Session? Session { get; private set; }
 
     public string? DeviceSerial { get; }
@@ -14,6 +16,7 @@ public sealed class HiSuiteClient
     public void Connect(string code, bool oaepSha256 = true)
     {
         Session = new Session(_t);
+        Session.UnsolicitedFrame += frame => _backup?.OnFrame(frame);
         Session.ConnectSession(code, oaepSha256);
     }
 
@@ -24,7 +27,12 @@ public sealed class HiSuiteClient
         // ProcessCommand distinguishes a retry from the exact initial command:
         // repeating initial SETAPKPUSH tears down/reinitializes agent modules.
         transport.AtCommand(retry ? "AT^SETAPKPUSHRETRY" : "AT^SETAPKPUSH");
-        return new Session(transport, Session._seq) { Token1 = Session.Token1, AesKey = Session.AesKey };
+        var desktop = new Session(transport, Session._seq) { Token1 = Session.Token1, AesKey = Session.AesKey };
+        desktop.UnsolicitedFrame += frame => _backup?.OnFrame(frame);
+        // ProcessCommand writes OK before resetting/initializing modules.
+        // Its parser can answer a framed heartbeat only after that work ends.
+        desktop.Heartbeat();
+        return desktop;
     }
 
     // -- info --------------------------------------------------------------

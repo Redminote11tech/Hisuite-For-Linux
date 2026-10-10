@@ -140,7 +140,6 @@ public sealed class ConnectionManager
                         }
                         replacement = Transport.Connect(active.Host, active.Port);
                         var replacementSession = client.AttachDesktopState(replacement, retry: true);
-                        replacementSession.Heartbeat();
                         Transport? previous;
                         lock (_stateGate)
                         {
@@ -224,6 +223,14 @@ public sealed class ConnectionManager
     {
         var client = ConnectedClient(expectedVersion);
         return Task.Run(() => client.Session!.DeleteContacts(ids));
+    }
+
+    public async Task<BackupModule[]> GetBackupModulesAsync(int expectedVersion, CancellationToken ct = default)
+    {
+        var client = ConnectedClient(expectedVersion);
+        var modules = await client.Backup.Query(ct);
+        _ = ConnectedClient(expectedVersion);
+        return modules;
     }
 
     public Task<byte[]?> GetAppIconAsync(string package, int expectedVersion)

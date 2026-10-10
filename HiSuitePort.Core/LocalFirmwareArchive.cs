@@ -10,26 +10,42 @@ public sealed record LocalFirmwarePackage(string Version, string Url, string Mod
 }
 
 /// <summary>Public CDN archive downloads, including already-installed versions. No device/session or installation dependency.</summary>
+public sealed record LocalFirmwareSearchResult(LocalFirmwarePackage[] Packages, bool ModelListed, int ListedPackages);
+
 public static class LocalFirmwareArchive
 {
     public static async Task<LocalFirmwarePackage[]> Search(string model, string version = "", string region = "",
+        CancellationToken ct = default) => (await SearchDetailed(model, version, region, ct)).Packages;
+
+    public static async Task<LocalFirmwareSearchResult> SearchDetailed(string model, string version = "", string region = "",
         CancellationToken ct = default)
     {
-        if (string.IsNullOrWhiteSpace(model)) throw new ArgumentException("Enter the exact model, such as NOH-AN00.");
+        if (string.IsNullOrWhiteSpace(model)) throw new ArgumentException("Enter the exact model, such as NOH-AN00 or P7-L10.");
         string cache = Path.Combine(OfficialOta.CacheRoot, "archive-catalogues");
         var users = await UserSubmissions.LoadAsync(Path.Combine(cache, "user.hash"), ct: ct, refresh: true);
         var entries = users.Where(r => r.Model.Equals(model.Trim(), StringComparison.OrdinalIgnoreCase))
             .SelectMany(r => r.Packages.Select(p => new LocalFirmwarePackage(p.Name, p.FilelistUrl, r.Model, r.CustVendor.Split(" - ")[0])));
         var legacy = await FirmwareSearch.SearchAsync(model, Path.Combine(cache, "archive.hash"), ct: ct, refresh: true);
         entries = entries.Concat(legacy.Select(r => new LocalFirmwarePackage(r.BuildName, r.FilelistUrl,
-            r.ModelCust.Split(" - ")[0], r.ModelCust.Split(" - ").Last())));
-        return entries.Where(p => IsBase(p.Version) && (version.Length == 0 || p.Version.Contains(version.Trim(), StringComparison.OrdinalIgnoreCase)) &&
-            (region.Length == 0 || p.Region.Equals(region.Trim(), StringComparison.OrdinalIgnoreCase)))
-            .Distinct().OrderByDescending(p => p.Version, StringComparer.Ordinal).ToArray();
+            r.ModelCust.Split(" - ")[0].Trim(), r.ModelCust.Split(" - ").Last().Trim())));
+        return Filter(entries, model, version, region);
     }
 
-    internal static bool IsBase(string version) => version.Contains("-LGRP", StringComparison.Ordinal) &&
-        !version.Contains("-CUST ", StringComparison.Ordinal) && !version.Contains("-PRELOAD ", StringComparison.Ordinal);
+    internal static LocalFirmwareSearchResult Filter(IEnumerable<LocalFirmwarePackage> entries, string model, string version, string region)
+    {
+        var listed = entries.Where(p => p.Model.Equals(model.Trim(), StringComparison.OrdinalIgnoreCase)).ToArray();
+        var packages = listed.Where(p => IsBase(p.Version) && (version.Trim().Length == 0 || p.Version.Contains(version.Trim(), StringComparison.OrdinalIgnoreCase)) &&
+            (region.Trim().Length == 0 || p.Region.Equals(region.Trim(), StringComparison.OrdinalIgnoreCase)))
+            .Distinct().OrderByDescending(p => p.Version, StringComparer.Ordinal).ToArray();
+        return new(packages, listed.Length > 0, listed.Length);
+    }
+
+    internal static bool IsBase(string version)
+    {
+        if (version.Contains("-CUST", StringComparison.OrdinalIgnoreCase) || version.Contains("-PRELOAD", StringComparison.OrdinalIgnoreCase)) return false;
+        return version.Contains("-LGRP", StringComparison.OrdinalIgnoreCase) ||
+            System.Text.RegularExpressions.Regex.IsMatch(version, @"^[A-Z0-9]+-[A-Z0-9]+(?:V\d{3}R\d{3})?C\d{2,3}B\d{3}(?:$|[\s(])", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+    }
 
     public static async Task<FirmwareArchiveResult> DownloadBase(LocalFirmwarePackage package, string destination,
         bool keepZip = false, Action<OtaProgress>? progress = null, CancellationToken ct = default)
