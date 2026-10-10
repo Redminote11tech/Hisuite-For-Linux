@@ -18,10 +18,12 @@ public sealed class HiSuiteClient
     }
 
     /// <summary>The stock agent marks SETAPKPUSH's parser as its desktop heartbeat channel.</summary>
-    public Session AttachDesktopState(Transport transport)
+    public Session AttachDesktopState(Transport transport, bool retry = false)
     {
         if (Session == null) throw new InvalidOperationException("Authenticate before attaching desktop state.");
-        transport.AtCommand("AT^SETAPKPUSH");
+        // ProcessCommand distinguishes a retry from the exact initial command:
+        // repeating initial SETAPKPUSH tears down/reinitializes agent modules.
+        transport.AtCommand(retry ? "AT^SETAPKPUSHRETRY" : "AT^SETAPKPUSH");
         return new Session(transport, Session._seq) { Token1 = Session.Token1, AesKey = Session.AesKey };
     }
 

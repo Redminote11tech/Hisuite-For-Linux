@@ -139,7 +139,7 @@ public sealed class ConnectionManager
                             active = _transport;
                         }
                         replacement = Transport.Connect(active.Host, active.Port);
-                        var replacementSession = client.AttachDesktopState(replacement);
+                        var replacementSession = client.AttachDesktopState(replacement, retry: true);
                         replacementSession.Heartbeat();
                         Transport? previous;
                         lock (_stateGate)

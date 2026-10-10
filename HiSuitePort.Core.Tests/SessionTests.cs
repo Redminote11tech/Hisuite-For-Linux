@@ -102,8 +102,10 @@ public class SessionTests
             device.CloseOnCommand = null;
             Assert.NotEmpty(client.DeviceInfo());
             using var replacement = Transport.Connect("127.0.0.1", device.Port);
-            var restored = client.AttachDesktopState(replacement);
+            var restored = client.AttachDesktopState(replacement, retry: true);
             restored.Heartbeat();
+            Assert.Equal("AT^SETAPKPUSHRETRY", device.LastDesktopMode);
+            Assert.Equal(1, device.DesktopInitializations); // Retry must not initialize modules again.
             Assert.Same(original, client.Session);
             Assert.Same(original!._seq, restored._seq);
             Assert.NotEmpty(client.DeviceInfo());

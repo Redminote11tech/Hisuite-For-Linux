@@ -20,6 +20,8 @@ public sealed class MockAgent : IDisposable
 
     public int Port { get; }
     public int? CloseOnCommand;
+    public int DesktopInitializations;
+    public string? LastDesktopMode;
     public byte[] K = Array.Empty<byte>();
     public byte[] Challenge = Array.Empty<byte>();
     public byte[] Token1 = Array.Empty<byte>();
@@ -78,7 +80,13 @@ public sealed class MockAgent : IDisposable
         {
             string mode = ReadAtLine(stream);
             WriteAll(stream, ProtocolConsts.AtOk.ToAsciiBytes());
-            if (mode == ProtocolConsts.AtSetProto || mode == "AT^SETAPKPUSH") CommandLoop(stream);
+            if (mode.StartsWith("AT^SETAPKPUSH"))
+            {
+                LastDesktopMode = mode;
+                if (mode == "AT^SETAPKPUSH") Interlocked.Increment(ref DesktopInitializations);
+                CommandLoop(stream);
+            }
+            else if (mode == ProtocolConsts.AtSetProto) CommandLoop(stream);
             else if (mode == ProtocolConsts.AtSetStream) StreamLoop(stream);
         }
         catch (Exception) { /* mirror mock: swallow and drop */ }
