@@ -190,6 +190,35 @@ public sealed class ConnectionManager
         return await Task.Run(() => client.DeviceInfo());
     }
 
+    public async Task<IReadOnlyList<DeviceFileEntry>> ListFilesAsync(string directory, int expectedVersion)
+    {
+        var client = ConnectedClient(expectedVersion);
+        var entries = await Task.Run(() => client.Session!.ListFiles(directory));
+        _ = ConnectedClient(expectedVersion);
+        return entries;
+    }
+
+    public async Task CreateFolderAsync(string path, int expectedVersion)
+    {
+        var client = ConnectedClient(expectedVersion);
+        await Task.Run(() => client.Session!.CreateFolder(path));
+        _ = ConnectedClient(expectedVersion);
+    }
+
+    public async Task RenameFileAsync(string path, string target, int expectedVersion)
+    {
+        var client = ConnectedClient(expectedVersion);
+        await Task.Run(() => client.Session!.RenameFile(path, target));
+        _ = ConnectedClient(expectedVersion);
+    }
+
+    public async Task DeleteFileAsync(string path, int expectedVersion)
+    {
+        var client = ConnectedClient(expectedVersion);
+        await Task.Run(() => client.Session!.DeleteFile(path));
+        _ = ConnectedClient(expectedVersion);
+    }
+
     public Task PushAsync(string local, string remote, Action<long, long> progress, int? expectedVersion = null)
     {
         var client = ConnectedClient(expectedVersion);

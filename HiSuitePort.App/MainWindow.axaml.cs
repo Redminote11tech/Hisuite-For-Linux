@@ -67,9 +67,11 @@ public partial class MainWindow : Window
         }
         else if (App.RenderPageName == "update")
             ShowPage(_updateView);
-        else if (App.RenderPageName is "settings" or "about" or "backup")
+        else if (App.RenderPageName is "settings" or "about" or "backup" or "backup-result" or "restore" or "restore-progress" or "restore-result" or "backup-password" or "restore-password")
         {
-            Window dialog = App.RenderPageName == "settings" ? new SettingsDialog() : App.RenderPageName == "backup" ? new BackupDialog() : new AboutDialog();
+            Window dialog = App.RenderPageName switch { "settings" => new SettingsDialog(), "restore" or "restore-progress" or "restore-result" => new RestoreDialog(), "backup-password" => new BackupPasswordDialog(false), "restore-password" => new BackupPasswordDialog(true), "backup" or "backup-result" => new BackupDialog(), _ => new AboutDialog() };
+            if (dialog is BackupDialog backup) backup.Preview(App.RenderPageName == "backup-result" ? "result" : "selection");
+            if (dialog is RestoreDialog restore && App.RenderPageName != "restore") restore.Preview(App.RenderPageName == "restore-result" ? "result" : "progress");
             var content = dialog.Content; dialog.Content = null; Content = content; MinWidth = dialog.Width; MinHeight = dialog.Height; Width = dialog.Width; Height = dialog.Height;
         }
         else if (App.RenderPageName == "contacts") ShowPage(_contactsView);
@@ -83,6 +85,7 @@ public partial class MainWindow : Window
         else if (App.RenderPageName is "transfer" or "screen")
         {
             Window dialog = App.RenderPageName == "transfer" ? new FileTransferDialog() : new PhoneScreenWindow();
+            if (dialog is RestoreDialog restore && App.RenderPageName != "restore") restore.Preview(App.RenderPageName == "restore-result" ? "result" : "progress");
             var content = dialog.Content; dialog.Content = null; Content = content;
             MinWidth = dialog.Width; MinHeight = dialog.Height; Width = dialog.Width; Height = dialog.Height;
         }
@@ -244,8 +247,7 @@ public partial class MainWindow : Window
             case "sys_update_btn":
             case "xxxxxxxxxxxxxx": ShowPage(_updateView); break;
             case "backup_btn": new BackupDialog().Show(this); break;
-            case "restore_btn": ShowPage(new PlaceholderView("Restore",
-                "Restoring a HiSuite backup is not available in this Linux build yet.")); break;
+            case "restore_btn": new RestoreDialog().Show(this); break;
             case "sotfware_version": new AboutDialog().Show(this); break;
             default:
             {

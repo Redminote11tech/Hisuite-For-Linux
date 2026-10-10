@@ -37,6 +37,20 @@ public class PimTests
         Assert.Equal("alan@example.com", contacts[1].Emails.Single());
     }
 
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    public void ContactsRetainEarlyBatchesAndRenewClosedReportPolls(bool early, bool renew)
+    {
+        using var agent = new MockAgent { ContactsBeforeAck = early, ContactsNeedSecondPoll = renew };
+        using var transport = Transport.Connect("127.0.0.1", agent.Port);
+        var client = new HiSuiteClient(transport); client.Connect(MockAgent.DeviceCode);
+        var contacts = client.Session!.GetAllContacts();
+        Assert.Equal(new long[] { 1, 2 }, contacts.Select(c => c.Id));
+        if (renew) Assert.True(agent.PushPolls >= 2);
+    }
+
     [Fact]
     public void ContactGroups_Parsed()
     {

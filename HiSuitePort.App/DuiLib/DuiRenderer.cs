@@ -423,6 +423,19 @@ public sealed class DuiRenderer
                 { c.Height = height; c.VerticalAlignment = VerticalAlignment.Center; }
                 if (vertical) Grid.SetRow(c, i);
                 else Grid.SetColumn(c, i);
+                // DuiLib hidden controls do not reserve their fixed/star cell.
+                // Native dialog pages are materialized once and switched later.
+                // Keeping a hidden 420px selection row pushed progress below the window.
+                int cell = i;
+                var original = vertical ? grid.RowDefinitions[cell].Height : grid.ColumnDefinitions[cell].Width;
+                void UpdateVisibility()
+                {
+                    var length = c.IsVisible ? original : new GridLength(0);
+                    if (vertical) grid.RowDefinitions[cell].Height = length;
+                    else grid.ColumnDefinitions[cell].Width = length;
+                }
+                c.PropertyChanged += (_, change) => { if (change.Property == Control.IsVisibleProperty) UpdateVisibility(); };
+                UpdateVisibility();
                 if (childPad > 0 && i > 0)
                     c.Margin = vertical
                         ? new Thickness(0, childPad.Value, 0, 0)

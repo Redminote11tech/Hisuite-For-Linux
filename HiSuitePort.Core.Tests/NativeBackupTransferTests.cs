@@ -6,6 +6,38 @@ public class NativeBackupTransferTests
 {
     private static byte[] Inventory => PbWriter.Bytes(4, PbWriter.Concat(PbWriter.String(3, "clock"), PbWriter.Varint(4, 1), PbWriter.Varint(5, 16), PbWriter.Varint(6, 1)));
     [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task NestedRestoreRequiresSuccessfulManagedDirectoryPreparation(bool rejectDirectory)
+    {
+        string root = Path.Combine(Path.GetTempPath(), "hisuite-nested-test-" + Guid.NewGuid());
+        Directory.CreateDirectory(Path.Combine(root, "clock"));
+        var data = Encoding.UTF8.GetBytes("<backup>mock metadata</backup>");
+        foreach (string name in new[] { "info.xml", "clock/alarms.db" }) File.WriteAllBytes(Path.Combine(root, name), data);
+        var manifest = new NativeBackupManifest(1, "MOCK-TEST", "", DateTimeOffset.UtcNow, NativeBackup.ParseModules(Inventory),
+            [new("info.xml", data.Length, Convert.ToHexString(SHA256.HashData(data))), new("clock/alarms.db", data.Length, Convert.ToHexString(SHA256.HashData(data)))]);
+        NativeBackupArchive.Write(root, manifest);
+        using var agent = new MockAgent { BackupModules = Inventory, CreateFolderStatus = rejectDirectory ? 1 : 0 };
+        using var transport = Transport.Connect("127.0.0.1", agent.Port);
+        var client = new HiSuiteClient(transport); client.Connect(MockAgent.DeviceCode);
+        try
+        {
+            if (rejectDirectory)
+            {
+                await Assert.ThrowsAsync<ProtocolException>(() => client.Backup.Restore(root, "TestPassword123"));
+                Assert.Equal(0, agent.RestoreRequests); Assert.Equal(0, agent.BackupCleanupRequests);
+            }
+            else
+            {
+                await client.Backup.Restore(root, "TestPassword123");
+                Assert.Equal(1, agent.RestoreRequests); Assert.Equal(1, agent.BackupCleanupRequests);
+                Assert.Equal(data, agent.ReceivedPush);
+            }
+            Assert.Equal(1, agent.FileMutationRequests);
+        }
+        finally { Directory.Delete(root, true); }
+    }
+    [Theory]
     [InlineData("success")]
     [InlineData("missing-module")]
     [InlineData("native-error")]

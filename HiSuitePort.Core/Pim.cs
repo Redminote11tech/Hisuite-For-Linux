@@ -56,7 +56,7 @@ public static class Pim
     /// <summary>cmd 202 attaches the agent's ApkMessagePusher (com/huawei/
     /// hisuite/a.java:202-226) to this connection. Pushed messages (contact
     /// dump batches, async reports) only flow after this; Windows HiSuite
-    /// sends it right after the handshake. Sends no reply.</summary>
+    /// sends it right after the handshake. A batch ends with 203 and must be renewed.</summary>
     public static void EnablePushChannel(this Session s)
     {
         Volatile.Write(ref s.PushPollingEnabled, true);
@@ -70,29 +70,39 @@ public static class Pim
     {
         lock (s.RequestGate)
         {
-        s.EnablePushChannel();
-        s.Request(157, expect: ProtocolConsts.CmdGenericAck);
-        var outp = new List<ContactEntry>();
-        while (true)
-        {
-            var f = s.RecvFrame();
-            if (f.Type != 158)
+            var pending = new Queue<Frame>();
+            void Capture(Frame frame) { if (frame.Type is 158 or 203) pending.Enqueue(frame); }
+            s.UnsolicitedFrame += Capture;
+            try
             {
-                if (f.Type == ProtocolConsts.CmdDisconnectErr)
-                    throw new ProtocolException("device disconnected during contact dump");
-                continue;   // other interleaved pushes
+                s.EnablePushChannel();
+                s.Request(157, expect: ProtocolConsts.CmdGenericAck);
+                var outp = new List<ContactEntry>();
+                var deadline = DateTime.UtcNow.AddMinutes(5);
+                while (true)
+                {
+                    if (DateTime.UtcNow >= deadline) throw new ProtocolException("Timed out waiting for the complete contact list.");
+                    var f = pending.Count > 0 ? pending.Dequeue() : s.RecvFrame();
+                    if (f.Type == 203) { s.EnablePushChannel(); continue; }
+                    if (f.Type != 158)
+                    {
+                        if (f.Type == ProtocolConsts.CmdDisconnectErr)
+                            throw new ProtocolException("device disconnected during contact dump");
+                        continue;   // other interleaved pushes
+                    }
+                    var r = new PbReader(f.Body);
+                    bool hasMore = false;
+                    while (r.Next())
+                    {
+                        if (r.FieldNumber == 2 && r.WireType == 2) outp.Add(ParseContact(r.ReadBytes()));
+                        else if (r.FieldNumber == 3 && r.WireType == 0) hasMore = r.ReadInt64() != 0;
+                        else r.Skip();
+                    }
+                    if (!hasMore) break;
+                }
+                return outp;
             }
-            var r = new PbReader(f.Body);
-            bool hasMore = false;
-            while (r.Next())
-            {
-                if (r.FieldNumber == 2 && r.WireType == 2) outp.Add(ParseContact(r.ReadBytes()));
-                else if (r.FieldNumber == 3 && r.WireType == 0) hasMore = r.ReadInt64() != 0;
-                else r.Skip();
-            }
-            if (!hasMore) break;
-        }
-        return outp;
+            finally { s.UnsolicitedFrame -= Capture; }
         }
     }
 

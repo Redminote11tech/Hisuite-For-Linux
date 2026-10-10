@@ -42,7 +42,7 @@ public sealed class OriginalSkinUiTests
         {
             device.PreviewModule(key); device.Measure(new Size(1000, 588)); device.Arrange(new Rect(0, 0, 1000, 588));
         }
-        foreach (Window dialog in new Window[] { new SettingsDialog(), new AboutDialog(), new BackupDialog() })
+        foreach (Window dialog in new Window[] { new SettingsDialog(), new AboutDialog(), new BackupDialog(), new RestoreDialog(), new BackupPasswordDialog(false), new BackupPasswordDialog(true) })
         {
             Assert.True(dialog.Content is Control);
             var content = (Control)dialog.Content!;
@@ -52,6 +52,8 @@ public sealed class OriginalSkinUiTests
             Assert.DoesNotContain(Descendants(content).OfType<TextBox>(), t => t.Watermark == "http://127.0.0.1:7777");
             if (dialog is AboutDialog)
                 Assert.Contains(Descendants(content).OfType<TextBlock>(), t => t.Text == "Made by RedmiNote11Tech");
+            if (dialog is BackupDialog backupWindow) Assert.False(backupWindow.CanStart);
+            if (dialog is RestoreDialog restore) Assert.False(restore.CanStart);
         }
         var progress = new DuiProgress(skin, "rom_progress_bk.png", "1,1,20,6", "3,3,3,3",
             "rom_progress_value.png", "1,1,20,6", "3,3,3,3");
@@ -105,6 +107,28 @@ public sealed class OriginalSkinUiTests
         Assert.Contains(Descendants(connect).OfType<DuiProgress>(), p => p.Value == 33);
         var backup = new BackupDialog();
         Assert.All(Descendants((Control)backup.Content!).OfType<CheckBox>(), checkbox => Assert.False(checkbox.IsEnabled));
+        backup.Preview("result");
+        var backupContent = (Control)backup.Content!;
+        backupContent.Measure(new Size(700, 560)); backupContent.Arrange(new Rect(0, 0, 700, 560));
+        Assert.Contains(Descendants(backupContent).OfType<TextBlock>(), t => t.Text == "Backup completed and verified" && t.Bounds.Height > 0);
+        var restoreResult = new RestoreDialog();
+        restoreResult.Preview("result");
+        var restoreContent = (Control)restoreResult.Content!;
+        restoreContent.Measure(new Size(700, 560)); restoreContent.Arrange(new Rect(0, 0, 700, 560));
+        Assert.Contains(Descendants(restoreContent).OfType<TextBlock>(), t => t.Text == "Restore completed" && t.Bounds.Height > 0);
+        Assert.Contains(Descendants(restoreContent).OfType<TextBlock>(), t => t.Text == "Close" && t.Bounds.Height > 0);
+        var visibility = new DuiRenderer(skin);
+        var collapse = visibility.BuildElement(new System.Xml.Linq.XElement("VerticalLayout",
+            new System.Xml.Linq.XElement("Control", new System.Xml.Linq.XAttribute("name", "large_page"), new System.Xml.Linq.XAttribute("height", "300")),
+            new System.Xml.Linq.XElement("Control", new System.Xml.Linq.XAttribute("name", "footer"), new System.Xml.Linq.XAttribute("height", "32"))));
+        collapse.Measure(new Size(700, 560)); collapse.Arrange(new Rect(0, 0, 700, 560));
+        double footerBefore = visibility.Named["footer"].Bounds.Y;
+        visibility.Named["large_page"].IsVisible = false;
+        collapse.Measure(new Size(700, 560)); collapse.Arrange(new Rect(0, 0, 700, 560));
+        Assert.Equal(300, footerBefore - visibility.Named["footer"].Bounds.Y);
+        visibility.Named["large_page"].IsVisible = true;
+        collapse.Measure(new Size(700, 560)); collapse.Arrange(new Rect(0, 0, 700, 560));
+        Assert.Equal(footerBefore, visibility.Named["footer"].Bounds.Y);
     }
 
     private static IEnumerable<Control> Descendants(Control c)

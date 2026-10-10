@@ -1,5 +1,30 @@
 using HiSuitePort.Core;
 
+static string ReadBackupPassword()
+{
+    Console.Write("Backup password: ");
+    if (Console.IsInputRedirected) return Console.ReadLine() ?? "";
+    var value = new System.Text.StringBuilder();
+    while (true)
+    {
+        var key = Console.ReadKey(intercept: true);
+        if (key.Key == ConsoleKey.Enter) { Console.WriteLine(); return value.ToString(); }
+        if (key.Key == ConsoleKey.Escape) throw new OperationCanceledException("Password entry cancelled.");
+        if (key.Key == ConsoleKey.Backspace) { if (value.Length > 0) value.Length--; }
+        else if (!char.IsControl(key.KeyChar) && value.Length < 33) value.Append(key.KeyChar);
+    }
+}
+
+static Action<OtaProgress> NativeProgress()
+{
+    var watch = System.Diagnostics.Stopwatch.StartNew(); string step = "";
+    return progress =>
+    {
+        if (progress.Step == step && progress.Done != progress.Total && watch.ElapsedMilliseconds < 250) return;
+        step = progress.Step; watch.Restart(); Console.WriteLine($"{progress.Step}: {progress.Done}/{progress.Total}");
+    };
+}
+
 if (args.Length == 0)
 {
     Console.WriteLine("usage: huiteport doctor                          — diagnose USB/adb/agent/forward\n" +
@@ -118,12 +143,13 @@ try
                   {
                       await Task.Delay(5000, stop.Token);
                       desktopSession.Heartbeat();
+                      cl.Session!.MaintainPushChannel();
                   }
               }
               catch (OperationCanceledException) { }
               catch (Exception e) { Console.Error.WriteLine("heartbeat failed: " + e.Message); stop.Cancel(); }
           });
-          Console.WriteLine("Persistent session ready. Commands: info, ota-info, ota-versions, ota-check [profile.json], ota-target-check <target.json>, ota-custom-check <selection.json>, ota-recovery-check <target.json>, ota-recovery-current, ota-rollback-current, ota-recovery-authorize <target.json>, ota-recovery-details, ota-recovery-export <file.json>, ota-recovery-save, ota-recovery-save-target <target.json>, apps, contacts, sms, images, videos, ping, ota-authorize <plan.json>, ota-stage <plan.json>, ota-install, quit. Listings print counts only.");
+          Console.WriteLine("Persistent session ready. Commands: info, files <shared-storage-path>, backup-modules, backup, restore <backup-directory>, ota-info, ota-versions, ota-check [profile.json], ota-target-check <target.json>, ota-custom-check <selection.json>, ota-recovery-check <target.json>, ota-recovery-current, ota-rollback-current, ota-recovery-authorize <target.json>, ota-recovery-details, ota-recovery-export <file.json>, ota-recovery-save, ota-recovery-save-target <target.json>, apps, contacts, sms, images, videos, ping, ota-authorize <plan.json>, ota-stage <plan.json>, ota-install, quit. Listings print counts only.");
           try
           {
               while (!stop.IsCancellationRequested)
@@ -161,6 +187,24 @@ try
                               break;
                           case "apps": Console.WriteLine($"apps: {cl.Session!.GetApps().Count}"); break;
                           case "contacts": Console.WriteLine($"contacts: {cl.Session!.GetAllContacts().Count}"); break;
+                          case "backup-modules":
+                              foreach (var module in await cl.Backup.Query(stop.Token))
+                                  Console.WriteLine($"{module.Name}: {(module.Supported ? "supported" : "unavailable")}, {module.Count} items, {module.Size} bytes");
+                              break;
+                          case "backup":
+                              Console.WriteLine("Destination parent folder:");
+                              string destination = await Console.In.ReadLineAsync(stop.Token) ?? throw new OperationCanceledException();
+                              Console.WriteLine("Module names, separated by commas (use backup-modules to list):");
+                              string[] names = (await Console.In.ReadLineAsync(stop.Token) ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+                              string backupPassword = ReadBackupPassword();
+                              try
+                              {
+                                  _ = await cl.Backup.Query(stop.Token);
+                                  var saved = await cl.Backup.Save(names, destination, backupPassword, progress: NativeProgress(), ct: stop.Token);
+                                  Console.WriteLine($"Backup completed and verified: {saved.Directory}. Phone cleanup acknowledged: {saved.PhoneCleanupAcknowledged}.");
+                              }
+                              finally { backupPassword = ""; }
+                              break;
                           case "sms": Console.WriteLine($"messages: {cl.Session!.GetSms().Count}"); break;
                           case "images": Console.WriteLine($"images: {cl.Session!.List(Media.Images).Items.Count}"); break;
                           case "videos": Console.WriteLine($"videos: {cl.Session!.List(Media.Video).Items.Count}"); break;
@@ -184,7 +228,22 @@ try
                               stagedOta = null;
                               break;
                           default:
-                              if (command.Trim() == "ota-check" || command.Trim().StartsWith("ota-check ", StringComparison.Ordinal) ||
+                              if (command.Trim().StartsWith("files ", StringComparison.Ordinal))
+                              {
+                                  foreach (var entry in cl.Session!.ListFiles(command.Trim()[6..]))
+                                      Console.WriteLine($"{(entry.IsDirectory ? "directory" : "file")} {entry.Name} {entry.Size} bytes");
+                              }
+                              else if (command.Trim().StartsWith("restore ", StringComparison.Ordinal))
+                              {
+                                  string directory = command.Trim()[8..];
+                                  var manifest = NativeBackupArchive.Verify(directory, stop.Token);
+                                  Console.WriteLine($"Restore {manifest.Modules.Length} modules from {manifest.Model}? Existing phone data may be replaced. Type RESTORE to proceed:");
+                                  if (await Console.In.ReadLineAsync(stop.Token) != "RESTORE") break;
+                                  string restorePassword = ReadBackupPassword();
+                                  try { await cl.Backup.Restore(directory, restorePassword, NativeProgress(), stop.Token); Console.WriteLine("Native restore completed."); }
+                                  finally { restorePassword = ""; }
+                              }
+                              else if (command.Trim() == "ota-check" || command.Trim().StartsWith("ota-check ", StringComparison.Ordinal) ||
                                   command.Trim().StartsWith("ota-target-check ", StringComparison.Ordinal))
                               {
                                   var target = command.Trim().StartsWith("ota-target-check ", StringComparison.Ordinal)

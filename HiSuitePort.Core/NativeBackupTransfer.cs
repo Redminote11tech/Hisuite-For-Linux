@@ -152,8 +152,6 @@ public sealed partial class NativeBackup
     {
         ValidatePassword(password);
         var manifest = await Task.Run(() => NativeBackupArchive.Verify(directory, ct), ct);
-        if (manifest.Files.Any(f => f.Name.Contains('/')))
-            throw new ProtocolException("Restore of nested backup files is not implemented yet. No phone data was transferred.");
         _ = await Query(ct);
         await _gate.WaitAsync(ct);
         try
@@ -180,6 +178,7 @@ public sealed partial class NativeBackup
                         ct.ThrowIfCancellationRequested();
                         _client.Session.EnablePushChannel();
                         Request(281, PbWriter.Varint(2, 1)); active = true;
+                        var directories = new HashSet<string>(StringComparer.Ordinal) { remoteRoot };
                         foreach (var file in manifest.Files)
                         {
                             ct.ThrowIfCancellationRequested();
@@ -187,6 +186,22 @@ public sealed partial class NativeBackup
                             if (new FileInfo(local).Length != file.Size || !NativeBackupArchive.Hash(local).Equals(file.Sha256, StringComparison.OrdinalIgnoreCase))
                                 throw new ProtocolException("Backup changed after verification.");
                             string remote = remoteRoot + "/" + file.Name;
+                            // Native recording/app backups can contain subdirectories.
+                            // Only create validated parents inside this service's managed root.
+                            string parent = remoteRoot;
+                            foreach (string part in file.Name.Split('/').SkipLast(1))
+                            {
+                                string child = DeviceFiles.ChildPath(parent, part);
+                                if (!directories.Contains(child))
+                                {
+                                    ct.ThrowIfCancellationRequested();
+                                    var existing = _client.Session.ListFiles(parent).SingleOrDefault(e => e.Name == part);
+                                    if (existing != null && !existing.IsDirectory) throw new ProtocolException("Restore folder conflicts with an existing phone file.");
+                                    if (existing == null) _client.Session.CreateFolder(child);
+                                    directories.Add(child);
+                                }
+                                parent = child;
+                            }
                             _client.PushFile(local, remote, (done, total) => { ct.ThrowIfCancellationRequested(); progress?.Invoke(new("Preparing encrypted restore file", done, total)); });
                             if (!file.Sha256.Equals(_client.Session.GetSha256(remote), StringComparison.OrdinalIgnoreCase))
                                 throw new ProtocolException("Transferred restore file failed native SHA-256 verification. Restore has not started.");
@@ -216,6 +231,9 @@ public sealed partial class NativeBackup
                                 throw new ProtocolException("Native restore did not complete successfully.");
                             break;
                         }
+                        // Cleanup is after native completion, never before restore consumes files.
+                        try { Request(215); }
+                        catch (Exception error) { PortLog.Warn("Restore completed, but phone cleanup was not acknowledged: " + error.Message); }
                     }
                     catch (OperationCanceledException)
                     {

@@ -34,6 +34,10 @@ public sealed class MockAgent : IDisposable
     public string? HashReplyOverride;
     public string? HashEchoOverride;
     public int HashRequests;
+    public byte[] FileListing = [];
+    public long FileListStatus;
+    public long CreateFolderStatus, RenameFileStatus = 1, DeleteFileStatus = 1;
+    public int FileMutationRequests;
     public int PullRequests;
     public int OtaInstallRequests;
     public bool OtaInstallRollbackRequested;
@@ -52,6 +56,8 @@ public sealed class MockAgent : IDisposable
     public bool BackupNeedsSecondPoll;
     public int PushPolls;
     public bool ClosePushReportBatches;
+    public bool ContactsBeforeAck, ContactsNeedSecondPoll;
+    private byte[]? _pendingContacts;
     public int BackupRequests, RestoreRequests, BackupCleanupRequests;
     public bool IncompleteBackup;
     public bool FailBackupOperation;
@@ -208,6 +214,21 @@ public sealed class MockAgent : IDisposable
                 return;
             switch (type)
             {
+                case 551:
+                    WriteFrame(s, 552, PbWriter.Concat(FileListing, PbWriter.Varint(3, (ulong)FileListStatus)), ProtocolConsts.FlagEncrypted);
+                    break;
+                case 553:
+                    FileMutationRequests++;
+                    WriteFrame(s, 554, PbWriter.Varint(2, (ulong)CreateFolderStatus), ProtocolConsts.FlagEncrypted);
+                    break;
+                case 557:
+                    FileMutationRequests++;
+                    WriteFrame(s, 558, RenameFileStatus == 1 ? [] : PbWriter.Varint(2, (ulong)RenameFileStatus), ProtocolConsts.FlagEncrypted);
+                    break;
+                case 46:
+                    FileMutationRequests++;
+                    WriteFrame(s, 47, DeleteFileStatus == 1 ? [] : PbWriter.Varint(2, (ulong)DeleteFileStatus), ProtocolConsts.FlagEncrypted);
+                    break;
                 case 578:
                     HashRequests++;
                     WriteFrame(s, 579, PbWriter.Concat(PbWriter.Varint(1, 579),
@@ -261,7 +282,7 @@ public sealed class MockAgent : IDisposable
                         ProtocolConsts.FlagEncrypted);
                     break;
                 case 157:   // contact dump: ack then pushed l2 batches (d.java)
-                    WriteFrame(s, ProtocolConsts.CmdGenericAck,
+                    if (!ContactsBeforeAck) WriteFrame(s, ProtocolConsts.CmdGenericAck,
                         PbWriter.Varint(1, ProtocolConsts.CmdGenericAck),
                         ProtocolConsts.FlagEncrypted);
                     byte[] b1 = PbWriter.Concat(
@@ -271,7 +292,9 @@ public sealed class MockAgent : IDisposable
                     byte[] b2 = PbWriter.Concat(
                         PbWriter.Bytes(2, ContactMessage(2, "Alan", "Turing", "+15550002")),
                         PbWriter.Varint(3, 0));
-                    WriteFrame(s, 158, b2, ProtocolConsts.FlagEncrypted);
+                    if (ContactsNeedSecondPoll) { _pendingContacts = b2; WriteFrame(s, 203, [], ProtocolConsts.FlagEncrypted); }
+                    else WriteFrame(s, 158, b2, ProtocolConsts.FlagEncrypted);
+                    if (ContactsBeforeAck) WriteFrame(s, 239, [], ProtocolConsts.FlagEncrypted);
                     break;
                 case 153:   // delete contacts -> q(5) type 238: field2 = status
                     WriteFrame(s, 238, PbWriter.Varint(2, 1),
@@ -307,6 +330,11 @@ public sealed class MockAgent : IDisposable
                         ProtocolConsts.FlagEncrypted);
                     break;
                 case 202:   // ApkMessagePusher attach — no reply (a.java)
+                    if (_pendingContacts != null)
+                    {
+                        WriteFrame(s, 158, _pendingContacts, ProtocolConsts.FlagEncrypted);
+                        _pendingContacts = null;
+                    }
                     Interlocked.Increment(ref PushPolls);
                     if (_backupPending)
                     {
