@@ -51,6 +51,10 @@ public sealed class MockAgent : IDisposable
     public bool BackupResultBeforeAck;
     public bool BackupNeedsSecondPoll;
     public int PushPolls;
+    public bool ClosePushReportBatches;
+    public int BackupRequests, RestoreRequests, BackupCleanupRequests;
+    public bool IncompleteBackup;
+    public bool FailBackupOperation;
     private bool _backupPending;
     public byte[]? PropertyRequest;
     public bool? ProtectedIdentityRequested;
@@ -309,6 +313,28 @@ public sealed class MockAgent : IDisposable
                         _backupPending = false;
                         WriteFrame(s, 207, PbWriter.Bytes(2, BackupModules), ProtocolConsts.FlagEncrypted);
                     }
+                    if (ClosePushReportBatches) WriteFrame(s, 203, [], ProtocolConsts.FlagEncrypted);
+                    break;
+                case 281:
+                case 237:
+                    WriteFrame(s, 239, [], ProtocolConsts.FlagEncrypted);
+                    break;
+                case 215:
+                    BackupCleanupRequests++;
+                    WriteFrame(s, 239, [], ProtocolConsts.FlagEncrypted);
+                    break;
+                case 208:
+                    BackupRequests++;
+                    WriteFrame(s, 239, [], ProtocolConsts.FlagEncrypted);
+                    if (FailBackupOperation) { WriteFrame(s, 256, PbWriter.Varint(2, 5), ProtocolConsts.FlagEncrypted); break; }
+                    if (!IncompleteBackup) WriteFrame(s, 213, PbWriter.Concat(PbWriter.String(3, "clock"), PbWriter.Varint(6, 2), PbWriter.String(8, "clock.db")), ProtocolConsts.FlagEncrypted);
+                    WriteFrame(s, 214, PbWriter.Concat(PbWriter.Varint(2, 2), PbWriter.String(4, "info.xml"), PbWriter.String(4, "clock.db")), ProtocolConsts.FlagEncrypted);
+                    break;
+                case 228:
+                    RestoreRequests++;
+                    WriteFrame(s, 239, [], ProtocolConsts.FlagEncrypted);
+                    WriteFrame(s, 213, PbWriter.Concat(PbWriter.String(3, "clock"), PbWriter.Varint(6, 2), PbWriter.Varint(7, 2)), ProtocolConsts.FlagEncrypted);
+                    if (PbReader.GetVarint(body, 5) == 0) WriteFrame(s, 214, PbWriter.Concat(PbWriter.Varint(2, 2), PbWriter.Varint(3, 2)), ProtocolConsts.FlagEncrypted);
                     break;
                 case 279:
                     WriteFrame(s, 280, PbWriter.Varint(2, (ulong)BackupCompatibilityStatus), ProtocolConsts.FlagEncrypted);
@@ -405,7 +431,7 @@ public sealed class MockAgent : IDisposable
                     WriteFrame(s, 356,
                         PbWriter.Concat(
                             PbWriter.Varint(2, (ulong)PbReader.GetVarint(body, 2, 1)),
-                            PbWriter.String(5, "/data/update/HiSuiteOUC"),
+                            PbWriter.String(5, PbReader.GetVarint(body, 2) == 4 ? NativeBackupArchive.RemoteRoot : "/data/update/HiSuiteOUC"),
                             DirectoryStatus == 1 ? Array.Empty<byte>() : PbWriter.Varint(6, (ulong)DirectoryStatus)),
                         ProtocolConsts.FlagEncrypted);
                     break;

@@ -2,6 +2,33 @@ namespace HiSuitePort.Core.Tests;
 
 public class NativeBackupTests
 {
+    [Fact]
+    public async Task IdlePushMaintenanceStartsOnlyAfterOptInAndDoesNotStealAnActiveReader()
+    {
+        using var device = new MockAgent { ClosePushReportBatches = true };
+        using var transport = Transport.Connect("127.0.0.1", device.Port);
+        var client = new HiSuiteClient(transport);
+        client.Connect(MockAgent.DeviceCode);
+        var session = client.Session!;
+        session.MaintainPushChannel();
+        Assert.Equal(0, device.PushPolls);
+        session.EnablePushChannel();
+        session.Request(10, expect: 11); // Drain the first report batch without stealing later replies.
+        session.MaintainPushChannel();
+        Assert.Equal(2, device.PushPolls);
+        using var held = new ManualResetEventSlim();
+        using var release = new ManualResetEventSlim();
+        var holder = Task.Run(() => { lock (session.RequestGate) { held.Set(); release.Wait(TimeSpan.FromSeconds(10)); } });
+        Assert.True(await Task.Run(() => held.Wait(TimeSpan.FromSeconds(5))));
+        try
+        {
+            await Task.Run(() => session.MaintainPushChannel());
+            Assert.Equal(2, device.PushPolls);
+        }
+        finally { release.Set(); }
+        await holder;
+        session.Heartbeat();
+    }
     [Theory]
     [InlineData(false, false)]
     [InlineData(true, false)]

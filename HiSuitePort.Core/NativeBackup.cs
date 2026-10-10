@@ -6,11 +6,13 @@ namespace HiSuitePort.Core;
 public sealed record BackupModule(string Name, int Field, byte[] Payload, long Count, long Size, bool Supported);
 
 /// <summary>Huawei backup service messages; request acknowledgement is separate from asynchronous results.</summary>
-public sealed class NativeBackup
+public sealed partial class NativeBackup
 {
     private readonly HiSuiteClient _client;
     private readonly SemaphoreSlim _gate = new(1, 1);
     private Channel<Frame>? _events;
+    private BackupModule[] _inventory = [];
+    private Session? _inventorySession;
     internal NativeBackup(HiSuiteClient client) => _client = client;
     internal void OnFrame(Frame frame) => Volatile.Read(ref _events)?.Writer.TryWrite(frame);
     private Frame Request(int command, byte[]? fields = null, int expect = 239) => _client.Session!.Request(command,
@@ -29,6 +31,8 @@ public sealed class NativeBackup
             if (frame.Type == 203) _client.Session!.EnablePushChannel();
             if (frame.Type == 256) throw new ProtocolException($"The phone's backup service reported error {PbReader.GetVarint(frame.Body, 2)}.");
             if (frame.Type == 264) throw new ProtocolException("The phone's backup service stopped.");
+            if (frame.Type == 241 && PbReader.GetVarint(frame.Body, 2) != 0)
+                throw new ProtocolException($"Native backup task failed (status {PbReader.GetVarint(frame.Body, 2)}).");
         }
     }
     public async Task<BackupModule[]> Query(CancellationToken ct = default)
@@ -58,7 +62,10 @@ public sealed class NativeBackup
                     }
                     Request(206);
                     var response = Wait(207, ct);
-                    return ParseModules(PbReader.GetBytes(response.Body, 2) ?? throw new ProtocolException("Backup module result is empty."));
+                    var modules = ParseModules(PbReader.GetBytes(response.Body, 2) ?? throw new ProtocolException("Backup module result is empty."));
+                    _inventory = modules.Select(m => m with { Payload = m.Payload.ToArray() }).ToArray();
+                    _inventorySession = _client.Session;
+                    return modules;
                 }
             }, ct);
         }

@@ -115,6 +115,7 @@ public sealed class ConnectionManager
             {
                 await Task.Delay(5_000, ct);
                 desktopSession.Heartbeat();
+                client.Session!.MaintainPushChannel();
             }
             catch (OperationCanceledException) { return; }
             catch (Exception e)
@@ -231,6 +232,38 @@ public sealed class ConnectionManager
         var modules = await client.Backup.Query(ct);
         _ = ConnectedClient(expectedVersion);
         return modules;
+    }
+
+    public async Task<NativeBackupResult> SaveBackupAsync(string[] names, string destination, string password,
+        int expectedVersion, string hint = "", Action<OtaProgress>? progress = null, CancellationToken ct = default)
+    {
+        var client = ConnectedClient(expectedVersion);
+        var result = await client.Backup.Save(names, destination, password, hint, BackupProgress(expectedVersion, progress), ct);
+        return result; // A completed local archive survives a subsequent unplug.
+    }
+
+    public async Task RestoreBackupAsync(string directory, string password, int expectedVersion,
+        Action<OtaProgress>? progress = null, CancellationToken ct = default)
+    {
+        var client = ConnectedClient(expectedVersion);
+        await client.Backup.Restore(directory, password, BackupProgress(expectedVersion, progress), ct);
+        _ = ConnectedClient(expectedVersion);
+    }
+
+    private Action<OtaProgress> BackupProgress(int expectedVersion, Action<OtaProgress>? progress)
+    {
+        long tick = 0;
+        string step = "";
+        return p =>
+        {
+            _ = ConnectedClient(expectedVersion);
+            long now = System.Diagnostics.Stopwatch.GetTimestamp();
+            if (p.Step != step || p.Done == p.Total || now - tick >= System.Diagnostics.Stopwatch.Frequency / 4)
+            {
+                step = p.Step; tick = now;
+                progress?.Invoke(p);
+            }
+        };
     }
 
     public Task<byte[]?> GetAppIconAsync(string package, int expectedVersion)

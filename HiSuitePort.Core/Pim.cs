@@ -57,8 +57,11 @@ public static class Pim
     /// hisuite/a.java:202-226) to this connection. Pushed messages (contact
     /// dump batches, async reports) only flow after this; Windows HiSuite
     /// sends it right after the handshake. Sends no reply.</summary>
-    public static void EnablePushChannel(this Session s) =>
+    public static void EnablePushChannel(this Session s)
+    {
+        Volatile.Write(ref s.PushPollingEnabled, true);
         s.SendFrame(202, PbWriter.Varint(1, 202), encrypt: true, auth: true);
+    }
 
     /// <summary>cmd 157 -> generic ack 239, then the device PUSHES type-158
     /// batches (i0.l2: field 2 = repeated d1 contact, field 3 = has-more

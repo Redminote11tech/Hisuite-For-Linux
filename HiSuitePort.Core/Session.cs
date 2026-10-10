@@ -15,6 +15,16 @@ public sealed class Session
     private byte[] _rxBuf = Array.Empty<byte>();
 
     public System.IO.Stream Stream => _t.Stream;
+    internal bool PushPollingEnabled;
+
+    /// <summary>Renew an idle agent report poll without interrupting a command
+    /// operation that owns the socket. Long native operations renew their own polls.</summary>
+    public void MaintainPushChannel()
+    {
+        if (!Volatile.Read(ref PushPollingEnabled) || !Monitor.TryEnter(RequestGate)) return;
+        try { Request(202, PbWriter.Varint(1, 202), expect: 203); }
+        finally { Monitor.Exit(RequestGate); }
+    }
 
     public byte[] Token1 { get; internal set; } = Array.Empty<byte>();
     public byte[] AesKey { get; set; } = Array.Empty<byte>();
@@ -56,7 +66,7 @@ public sealed class Session
         return outp;
     }
 
-    private int NextSeq() => ++_seq.Value;
+    private int NextSeq() => Interlocked.Increment(ref _seq.Value);
 
     /// <summary>Bytes over-read by RecvFrame but not yet consumed as a frame —
     /// raw stream data (e.g. a pull's file bytes) may already be buffered.</summary>
