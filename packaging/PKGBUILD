@@ -21,6 +21,8 @@ options=(!strip)
 prepare() {
   cd "$srcdir"
   rm -rf "$pkgname"
+  # Publish does not remove obsolete files from a previous build's output.
+  rm -rf "$srcdir/out-app" "$srcdir/out-cli"
   mkdir -p "$pkgname"
   # copy the solution from the repo (parent of the packaging/ dir)
   (cd "$startdir/.." && tar --exclude='./.git' --exclude='./packaging' \
