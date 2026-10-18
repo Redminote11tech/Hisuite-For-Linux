@@ -11,6 +11,7 @@
 /packaging/src/
 /packaging/pkg/
 /packaging/*.log
+/packaging/SHA256SUMS
 **/bin/
 **/obj/
 *.pkg.tar.*
