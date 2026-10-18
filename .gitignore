@@ -30,3 +30,6 @@
 # Downloaded firmware containers are not source.
 *.APP
 *.app
+
+# Public landing page; investigation documents remain local.
+!/README.md
