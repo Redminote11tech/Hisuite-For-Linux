@@ -51,12 +51,19 @@ public static class ProtocolConsts
     public const int CmdPasswordVerify = 71;
     public const int CmdPasswordAck = 72;
     public const int CmdShowUi = 73;
+    public const int CmdAuthExchange = 75;
+    public const int CmdAuthExchangeAck = 76;
+    public const int CmdConnectionAuthReport = 82;
     public const int CmdPcDisconnect = 200;
     public const int CmdDeviceInfoAck = 201;   // s4 snapshot reply
+    public const int CmdHmosHeartbeat = 202;
+    public const int CmdHmosHeartbeatAck = 203;
     public const int CmdStorageInfo = 205;     // device-info request (k.java)
     public const int CmdGenericAck = 239;
     public const int CmdOtaInstall = 451;
     public const int CmdOtaInstallAck = 452;
+    public const int CmdHmosRollback = 634;
+    public const int CmdHmosRollbackReport = 635;
     public const int CmdModuleRomDir = 355;     // l.w: resolve agent-managed dirs
     public const int CmdModuleRomDirAck = 356;
 

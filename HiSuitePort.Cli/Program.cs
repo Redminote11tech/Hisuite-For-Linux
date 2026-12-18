@@ -132,7 +132,7 @@ try
           }
           StagedOtaBundle? stagedOta = null;
           OtaRecoveryResult? recoveryQuery = null;
-          using var desktopState = Transport.Connect(t!.Host, t.Port);
+          using var desktopState = Transport.Connect(t!.Host, t.Port, isHdc: t.IsHdc);
           var desktopSession = cl.AttachDesktopState(desktopState);
           using var stop = new CancellationTokenSource();
           var heartbeat = Task.Run(async () =>
@@ -149,7 +149,7 @@ try
               catch (OperationCanceledException) { }
               catch (Exception e) { Console.Error.WriteLine("heartbeat failed: " + e.Message); stop.Cancel(); }
           });
-          Console.WriteLine("Persistent session ready. Commands: info, files <shared-storage-path>, backup-modules, backup, restore <backup-directory>, ota-info, ota-versions, ota-check [profile.json], ota-target-check <target.json>, ota-custom-check <selection.json>, ota-recovery-check <target.json>, ota-recovery-current, ota-rollback-current, ota-recovery-authorize <target.json>, ota-recovery-details, ota-recovery-export <file.json>, ota-recovery-save, ota-recovery-save-target <target.json>, apps, contacts, sms, images, videos, ping, ota-authorize <plan.json>, ota-stage <plan.json>, ota-install, quit. Listings print counts only.");
+          Console.WriteLine("Persistent session ready. Commands: info, files <shared-storage-path>, backup-modules, backup, restore <backup-directory>, ota-info, ota-versions, ota-check [profile.json], ota-target-check <target.json>, ota-custom-check <selection.json>, ota-recovery-check <target.json>, ota-recovery-current, ota-rollback-current, ota-recovery-authorize <target.json>, ota-recovery-details, ota-recovery-export <file.json>, ota-recovery-save, ota-recovery-save-target <target.json>, hmos-rollback, apps, contacts, sms, images, videos, ping, ota-authorize <plan.json>, ota-stage <plan.json>, ota-install, quit. Listings print counts only.");
           try
           {
               while (!stop.IsCancellationRequested)
@@ -161,6 +161,13 @@ try
                       switch (command.Trim())
                       {
                           case "ping": desktopSession.Heartbeat(); Console.WriteLine("heartbeat OK"); break;
+                          case "hmos-rollback":
+                              var rb = cl.RequestHmosRollback();
+                              if (rb.ReplyType == ProtocolConsts.CmdHmosRollbackReport)
+                                  Console.WriteLine($"HMOSRollbackReport (635): code={rb.Code} message={rb.Message}");
+                              else
+                                  Console.WriteLine($"HMOSRollbackRequest (634) reply: type={rb.ReplyType} ({rb.RawBody.Length} bytes)");
+                              break;
                           case "info":
                               var info = DeviceSummary.FromFields(cl.DeviceInfo());
                               foreach (var item in info.Details().Where(x => x.Value.Length > 0))

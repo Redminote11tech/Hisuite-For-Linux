@@ -20,19 +20,62 @@ public sealed class HiSuiteClient
         Session.ConnectSession(code, oaepSha256);
     }
 
+    private string ReceiveConnectionAuthRandom(Transport transport)
+    {
+        var tmp = new Session(transport, Session!._seq) { Token1 = Session!.Token1, AesKey = Session!.AesKey, UseGcm = Session!.UseGcm };
+        var frame = tmp.RecvFrame();
+        if (frame.Type != ProtocolConsts.CmdConnectionAuthReport)
+            throw new ProtocolException($"expected ConnectionAuthReport ({ProtocolConsts.CmdConnectionAuthReport}), got {frame.Type}");
+        string randomCode = PbReader.GetBytes(frame.Body, 2) is { } b ? System.Text.Encoding.UTF8.GetString(b) : "";
+        if (string.IsNullOrEmpty(randomCode))
+            throw new ProtocolException("ConnectionAuthReport (82) missing randomCode");
+        PortLog.Info("received ConnectionAuthReport (82) randomCode");
+        return randomCode;
+    }
+
+    private void HandshakeSecondaryChannel(Transport transport, string atCmd)
+    {
+        if (_t.IsHdc)
+        {
+            string randomCode = ReceiveConnectionAuthRandom(transport);
+            transport.AtCommandRaw(atCmd + "\r\n" + randomCode);
+        }
+        else
+        {
+            transport.AtCommand(atCmd);
+        }
+    }
+
     /// <summary>The stock agent marks SETAPKPUSH's parser as its desktop heartbeat channel.</summary>
     public Session AttachDesktopState(Transport transport, bool retry = false)
     {
         if (Session == null) throw new InvalidOperationException("Authenticate before attaching desktop state.");
         // ProcessCommand distinguishes a retry from the exact initial command:
         // repeating initial SETAPKPUSH tears down/reinitializes agent modules.
-        transport.AtCommand(retry ? "AT^SETAPKPUSHRETRY" : "AT^SETAPKPUSH");
-        var desktop = new Session(transport, Session._seq) { Token1 = Session.Token1, AesKey = Session.AesKey };
+        HandshakeSecondaryChannel(transport, retry ? "AT^SETAPKPUSHRETRY" : "AT^SETAPKPUSH");
+        var desktop = new Session(transport, Session._seq) { Token1 = Session.Token1, AesKey = Session.AesKey, UseGcm = Session.UseGcm };
         desktop.UnsolicitedFrame += frame => _backup?.OnFrame(frame);
         // ProcessCommand writes OK before resetting/initializing modules.
         // Its parser can answer a framed heartbeat only after that work ends.
         desktop.Heartbeat();
         return desktop;
+    }
+
+    public sealed record HmosRollbackResult(int ReplyType, long Code, string Message, byte[] RawBody);
+
+    /// <summary>Trigger HarmonyOS NEXT / HMOS 5+ rollback via HMOSRollbackRequest (cmd 634 -> 635).</summary>
+    public HmosRollbackResult RequestHmosRollback()
+    {
+        if (Session == null) throw new InvalidOperationException("Authenticate before requesting HMOS rollback.");
+        var reply = Session.Request(ProtocolConsts.CmdHmosRollback, PbWriter.Varint(1, ProtocolConsts.CmdHmosRollback));
+        if (reply.Type == ProtocolConsts.CmdHmosRollbackReport)
+        {
+            long code = PbReader.GetVarint(reply.Body, 2);
+            string message = PbReader.GetBytes(reply.Body, 3) is { } msgBytes
+                ? System.Text.Encoding.UTF8.GetString(msgBytes) : "";
+            return new HmosRollbackResult(reply.Type, code, message, reply.Body);
+        }
+        return new HmosRollbackResult(reply.Type, 0, "", reply.Body);
     }
 
     // -- info --------------------------------------------------------------
@@ -61,12 +104,13 @@ public sealed class HiSuiteClient
     /// seq counter (agent replay window is global; type 17 needs the HMAC).</summary>
     private (Session S, Transport T) OpenStream(string? capturePath = null)
     {
-        var t2 = Transport.Connect(_t.Host, _t.Port, capturePath);
-        try { t2.AtCommand(ProtocolConsts.AtSetStream); }
+        var t2 = Transport.Connect(_t.Host, _t.Port, capturePath, isHdc: _t.IsHdc);
+        try { HandshakeSecondaryChannel(t2, ProtocolConsts.AtSetStream); }
         catch { t2.Dispose(); throw; }
         var st = new Session(t2, Session!._seq);
         st.Token1 = Session!.Token1;
         st.AesKey = Session!.AesKey;
+        st.UseGcm = Session!.UseGcm;
         return (st, t2);
     }
 

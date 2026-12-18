@@ -28,6 +28,7 @@ public sealed class Session
 
     public byte[] Token1 { get; internal set; } = Array.Empty<byte>();
     public byte[] AesKey { get; set; } = Array.Empty<byte>();
+    public bool UseGcm { get; set; }
 
     /// <summary>Fired for frames received while waiting for another reply
     /// (agent pushes cmd 73 / 239 / crash reports — i0/o.java, m0/a.java).</summary>
@@ -89,7 +90,7 @@ public sealed class Session
                 throw new ProtocolException("cannot encrypt before key exchange");
             flags |= ProtocolConsts.FlagEncrypted;
             iv = RandomNumberGenerator.GetBytes(16);
-            payload = AesUtil.EncryptCbcPkcs7(AesKey, iv, body);
+            payload = UseGcm ? AesUtil.EncryptGcm16(AesKey, iv, body) : AesUtil.EncryptCbcPkcs7(AesKey, iv, body);
         }
         if (auth)
         {
@@ -150,17 +151,16 @@ public sealed class Session
             iv = RecvExact(16);
             raw.AddRange(iv);
             // Device agent send-path quirk (o0/i0.java h(), lines 216-242):
-            // header length carries the PLAINTEXT protobuf size, but the wire
-            // carries the PKCS5-padded ciphertext — always the next multiple
-            // of 16 (one extra block when length % 16 == 0). PC->device frames
-            // are the opposite: the agent's receive path expects ciphertext
-            // length, which SendFrame writes.
-            int nCt = (length / 16 + 1) * 16;
+            // under legacy AES-CBC, header length carries the PLAINTEXT protobuf
+            // size while the wire carries PKCS5-padded ciphertext (next multiple
+            // of 16). Under HMOS 5+ AES-GCM, header length carries the exact
+            // ciphertext + 16-byte tag length.
+            int nCt = UseGcm ? length : (length / 16 + 1) * 16;
             byte[] ct = RecvExact(nCt);
             raw.AddRange(ct);
             try
             {
-                body = AesUtil.DecryptCbcPkcs7(AesKey, iv, ct);
+                body = UseGcm ? AesUtil.DecryptGcm16(AesKey, iv, ct) : AesUtil.DecryptCbcPkcs7(AesKey, iv, ct);
             }
             catch (CryptographicException e)
             {
@@ -196,6 +196,12 @@ public sealed class Session
         string? clientName = null)
     {
         _t.AtCommand(ProtocolConsts.AtSetProto);
+
+        if (_t.IsHdc)
+        {
+            AuthExchange(code, clientName);
+            return;
+        }
 
         byte[] salt = RandomNumberGenerator.GetBytes(16);
         byte[] pwHash = Rfc2898DeriveBytes.Pbkdf2(code, salt, 300000,
@@ -264,6 +270,73 @@ public sealed class Session
         PortLog.Info("key exchange complete — session secured (token1 + AES key derived)");
     }
 
+    /// <summary>HarmonyOS NEXT / HMOS 5+ AuthExchange (cmd 75 -> 76): PBKDF2-SHA256 +
+    /// brainpoolP256r1 compressed ECDH + HMAC-SHA256 session key derivation.</summary>
+    private void AuthExchange(string code, string? clientName)
+    {
+        byte[] salt = RandomNumberGenerator.GetBytes(18);
+        string saltHex = Convert.ToHexString(salt).ToLowerInvariant();
+        byte[] pwHash = Rfc2898DeriveBytes.Pbkdf2(code, salt, 300000, HashAlgorithmName.SHA256, 32);
+        string pwHexLower = Convert.ToHexString(pwHash).ToLowerInvariant();
+        string authKeyHex;
+        using (var hmac = new HMACSHA256(pwHexLower.ToAsciiBytes()))
+            authKeyHex = Convert.ToHexString(hmac.ComputeHash(
+                ProtocolConsts.DevicePort.ToString().ToAsciiBytes())).ToLowerInvariant();
+
+        var curve = ECCurve.CreateFromOid(AesUtil.BrainpoolP256r1Oid);
+        using var ecdh = ECDiffieHellman.Create(curve);
+        var pubParams = ecdh.ExportParameters(includePrivateParameters: false);
+        string pubB64 = Convert.ToBase64String(AesUtil.CompressBrainpoolP256r1(pubParams.Q));
+
+        string macHex;
+        using (var hmac = new HMACSHA256(authKeyHex.ToAsciiBytes()))
+            macHex = Convert.ToHexString(hmac.ComputeHash(pubB64.ToAsciiBytes())).ToLowerInvariant();
+
+        var req = PbWriter.Concat(
+            PbWriter.Varint(1, ProtocolConsts.CmdAuthExchange),
+            PbWriter.String(2, pubB64),
+            PbWriter.String(3, macHex),
+            PbWriter.String(4, saltHex),
+            PbWriter.String(5, string.IsNullOrWhiteSpace(clientName) ? Environment.MachineName : clientName));
+        SendFrame(ProtocolConsts.CmdAuthExchange, req, encrypt: false, auth: false);
+
+        var reply = RecvFrame();
+        if (reply.Type != ProtocolConsts.CmdAuthExchangeAck)
+            throw new ProtocolException($"expected auth exchange ack (76), got {reply.Type}");
+        if (PbReader.GetVarint(reply.Body, 2) == 0)
+        {
+            PortLog.Warn("cmd 75: verification code rejected");
+            throw new AuthRejected("verification code rejected by device");
+        }
+        string peerPubB64 = PbReader.GetBytes(reply.Body, 3) is { } pb ? System.Text.Encoding.UTF8.GetString(pb) : "";
+        string peerMacHex = PbReader.GetBytes(reply.Body, 4) is { } pm ? System.Text.Encoding.UTF8.GetString(pm) : "";
+        if (string.IsNullOrEmpty(peerPubB64) || string.IsNullOrEmpty(peerMacHex))
+            throw new ProtocolException("cmd 76: missing peer public key or MAC");
+
+        string expectedPeerMac;
+        using (var hmac = new HMACSHA256(authKeyHex.ToAsciiBytes()))
+            expectedPeerMac = Convert.ToHexString(hmac.ComputeHash(peerPubB64.ToAsciiBytes())).ToLowerInvariant();
+        if (!CryptographicOperations.FixedTimeEquals(peerMacHex.ToAsciiBytes(), expectedPeerMac.ToAsciiBytes()))
+            throw new ProtocolException("cmd 76: peer MAC verification failed");
+
+        byte[] peerCompressed;
+        try { peerCompressed = Convert.FromBase64String(peerPubB64); }
+        catch (FormatException e) { throw new ProtocolException("cmd 76: invalid peer public key encoding: " + e.Message); }
+        var (peerX, peerY) = AesUtil.DecompressBrainpoolP256r1(peerCompressed);
+        using var peerKey = ECDiffieHellman.Create(new ECParameters
+        {
+            Curve = curve,
+            Q = new ECPoint { X = peerX, Y = peerY }
+        });
+        byte[] shared = ecdh.DeriveRawSecretAgreement(peerKey.PublicKey);
+        using (var h1 = new HMACSHA256(shared))
+            Token1 = h1.ComputeHash(ProtocolConsts.DeriveOne);
+        using (var h2 = new HMACSHA256(shared))
+            AesKey = h2.ComputeHash(ProtocolConsts.DeriveTwo);
+        UseGcm = true;
+        PortLog.Info("cmd 75/76: HMOS AuthExchange complete — session secured (token1 + AES-GCM key derived)");
+    }
+
     // -- convenience commands ------------------------------------------------
     public Frame Request(int cmd, byte[]? body = null, int? expect = null,
         int timeoutMs = 30_000)
@@ -296,10 +369,19 @@ public sealed class Session
         }
     }
 
-    public void Heartbeat() =>
+    public void Heartbeat()
+    {
+        if (UseGcm)
+        {
+            Request(ProtocolConsts.CmdHmosHeartbeat,
+                PbWriter.Varint(1, ProtocolConsts.CmdHmosHeartbeat),
+                expect: ProtocolConsts.CmdHmosHeartbeatAck);
+            return;
+        }
         Request(ProtocolConsts.CmdHeartbeat,
             PbWriter.Varint(1, ProtocolConsts.CmdHeartbeat),
             expect: ProtocolConsts.CmdHeartbeatAck);
+    }
 
     public void Disconnect()
     {
