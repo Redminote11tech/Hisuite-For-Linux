@@ -61,15 +61,15 @@ public sealed class ConnectionManager
             {
                 Transport? transport = null;
                 Transport? desktopState = null;
-                int port = 0;
+                Transport.ForwardBinding binding = default;
                 bool handedOff = false;
                 try
                 {
                     Log($"connecting{(serial != null ? $" [{serial}]" : "")}…");
-                    port = Transport.EstablishForward(serial);
-                    if (!AgentDeploy.EnsureRunning(serial, port, log: Log))
+                    binding = Transport.EstablishForwardBinding(serial);
+                    if (!binding.IsHdc && !AgentDeploy.EnsureRunning(serial, binding.Port, log: Log))
                         throw new ProtocolException("The HiSuite agent is unreachable. Check the phone and retry setup.");
-                    transport = Transport.Connect("127.0.0.1", port, capturePath);
+                    transport = Transport.Connect("127.0.0.1", binding.Port, capturePath, isHdc: binding.IsHdc);
                     var client = new HiSuiteClient(transport, serial);
                     client.Connect(code);
                     client.Session!.ConnectionLost += error =>
@@ -77,7 +77,7 @@ public sealed class ConnectionManager
                         Log("Command channel lost: " + error.Message);
                         DisconnectCore(client);
                     };
-                    desktopState = Transport.Connect("127.0.0.1", port);
+                    desktopState = Transport.Connect("127.0.0.1", binding.Port, isHdc: binding.IsHdc);
                     var desktopSession = client.AttachDesktopState(desktopState);
                     lock (_stateGate)
                     {
@@ -100,7 +100,7 @@ public sealed class ConnectionManager
                 {
                     transport?.Dispose();
                     desktopState?.Dispose();
-                    if (!handedOff && port > 0) Transport.RemoveForward(serial, port);
+                    if (!handedOff && binding.Port > 0) Transport.RemoveForward(serial, binding.Port, binding.IsHdc);
                 }
             });
         }
@@ -171,16 +171,17 @@ public sealed class ConnectionManager
     {
         return Task.Run(() =>
         {
-            int port = Transport.EstablishForward(serial);
+            var binding = Transport.EstablishForwardBinding(serial);
             try
             {
-                return AgentDeploy.EnsureRunning(serial, port, log: m =>
+                if (binding.IsHdc) return true;
+                return AgentDeploy.EnsureRunning(serial, binding.Port, log: m =>
                 {
                     log?.Invoke(m);
                     PortLog.Info(m);
                 });
             }
-            finally { Transport.RemoveForward(serial, port); }
+            finally { Transport.RemoveForward(serial, binding.Port, binding.IsHdc); }
         });
     }
 
@@ -620,7 +621,7 @@ public sealed class ConnectionManager
         // while waiting for a disconnect acknowledgement from a lost phone.
         transport?.Dispose();
         desktopState?.Dispose();
-        if (transport != null) _ = Task.Run(() => Transport.RemoveForward(serial, transport.Port));
+        if (transport != null) _ = Task.Run(() => Transport.RemoveForward(serial, transport.Port, transport.IsHdc));
         if (wasConnected) ConnectionChanged?.Invoke(false);
     }
 

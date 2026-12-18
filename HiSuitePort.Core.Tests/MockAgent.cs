@@ -26,6 +26,13 @@ public sealed class MockAgent : IDisposable
     public byte[] Challenge = Array.Empty<byte>();
     public byte[] Token1 = Array.Empty<byte>();
     public byte[] AesKey = Array.Empty<byte>();
+    public bool HmosMode;
+    public bool UseGcm;
+    public bool CorruptAuthExchangeMac;
+    public int HmosRollbackRequests;
+    public long HmosRollbackCode = 1;
+    public string HmosRollbackMessage = "rollback started";
+    public int SecondaryRandomCodeChecks;
     public bool FaithfulLengths = true;   // false = pre-fix client-style lengths
     public byte[] ReceivedPush = Array.Empty<byte>();
     public string PushPath = "";
@@ -95,7 +102,25 @@ public sealed class MockAgent : IDisposable
         stream.ReadTimeout = 15_000;
         try
         {
-            string mode = ReadAtLine(stream);
+            string mode;
+            if (HmosMode && Token1.Length > 0)
+            {
+                // HMOS 5+ secondary channels push ConnectionAuthReport (cmd 82)
+                // and require the client to append randomCode after AT^...\r\n.
+                string randomCode = "HMOSRAND" + Interlocked.Increment(ref SecondaryRandomCodeChecks);
+                WriteFrame(stream, ProtocolConsts.CmdConnectionAuthReport,
+                    PbWriter.Concat(
+                        PbWriter.Varint(1, ProtocolConsts.CmdConnectionAuthReport),
+                        PbWriter.String(2, randomCode)),
+                    ProtocolConsts.FlagEncrypted);
+                mode = ReadAtLine(stream);
+                string echoed = System.Text.Encoding.ASCII.GetString(ReadExact(stream, randomCode.Length));
+                if (echoed != randomCode) return;
+            }
+            else
+            {
+                mode = ReadAtLine(stream);
+            }
             WriteAll(stream, ProtocolConsts.AtOk.ToAsciiBytes());
             if (mode.StartsWith("AT^SETAPKPUSH"))
             {
@@ -142,7 +167,7 @@ public sealed class MockAgent : IDisposable
             iv = ReadExact(s, 16);
         byte[] body = ReadExact(s, length);
         if ((flags & ProtocolConsts.FlagEncrypted) != 0 && AesKey.Length > 0)
-            body = AesUtil.DecryptCbcPkcs7(AesKey, iv!, body);
+            body = UseGcm ? AesUtil.DecryptGcm16(AesKey, iv!, body) : AesUtil.DecryptCbcPkcs7(AesKey, iv!, body);
         return (type, seq, flags, body, iv, auth);
     }
 
@@ -167,8 +192,8 @@ public sealed class MockAgent : IDisposable
         if ((flags & ProtocolConsts.FlagEncrypted) != 0 && AesKey.Length > 0)
         {
             byte[] iv = RandomNumberGenerator.GetBytes(16);
-            byte[] ct = AesUtil.EncryptCbcPkcs7(AesKey, iv, body);
-            int declared = FaithfulLengths ? body.Length : ct.Length;
+            byte[] ct = UseGcm ? AesUtil.EncryptGcm16(AesKey, iv, body) : AesUtil.EncryptCbcPkcs7(AesKey, iv, body);
+            int declared = UseGcm || !FaithfulLengths ? ct.Length : body.Length;
             header = Header(type, 0, flags, declared);
             WriteAll(s, PbWriter.Concat(header, iv, ct));
         }
@@ -209,7 +234,7 @@ public sealed class MockAgent : IDisposable
             var (type, seq, flags, body, iv, auth) = ReadFrame(s);
             if (CloseOnCommand == type) return;
             if (type is not (ProtocolConsts.CmdPasswordVerify or ProtocolConsts.CmdShowUi
-                or ProtocolConsts.CmdKeyExchange)
+                or ProtocolConsts.CmdKeyExchange or ProtocolConsts.CmdAuthExchange)
                 && (Token1.Length == 0 || !CheckMac(type, seq, flags, body, iv, auth)))
                 return;
             switch (type)
@@ -260,6 +285,18 @@ public sealed class MockAgent : IDisposable
                     break;
                 case ProtocolConsts.CmdKeyExchange:
                     if (KeyExchange(body, s)) { /* connected */ }
+                    break;
+                case ProtocolConsts.CmdAuthExchange:
+                    AuthExchange(body, s);
+                    break;
+                case ProtocolConsts.CmdHmosRollback:
+                    HmosRollbackRequests++;
+                    WriteFrame(s, ProtocolConsts.CmdHmosRollbackReport,
+                        PbWriter.Concat(
+                            PbWriter.Varint(1, ProtocolConsts.CmdHmosRollbackReport),
+                            PbWriter.Varint(2, (ulong)HmosRollbackCode),
+                            PbWriter.String(3, HmosRollbackMessage)),
+                        ProtocolConsts.FlagEncrypted);
                     break;
                 case ProtocolConsts.CmdHeartbeat:
                     WriteFrame(s, ProtocolConsts.CmdHeartbeatAck,
@@ -329,7 +366,14 @@ public sealed class MockAgent : IDisposable
                         PbWriter.Bytes(2, new byte[] { 0x89, 0x50, 0x4E, 0x47 }),
                         ProtocolConsts.FlagEncrypted);
                     break;
-                case 202:   // ApkMessagePusher attach — no reply (a.java)
+                case 202:   // ApkMessagePusher attach (legacy) or HMOS 5+ heartbeat (202 -> 203)
+                    if (UseGcm)
+                    {
+                        WriteFrame(s, ProtocolConsts.CmdHmosHeartbeatAck,
+                            PbWriter.Varint(1, ProtocolConsts.CmdHmosHeartbeatAck),
+                            ProtocolConsts.FlagEncrypted);
+                        break;
+                    }
                     if (_pendingContacts != null)
                     {
                         WriteFrame(s, 158, _pendingContacts, ProtocolConsts.FlagEncrypted);
@@ -585,6 +629,61 @@ public sealed class MockAgent : IDisposable
             return true;
         }
         return false;
+    }
+
+    private void AuthExchange(byte[] body, NetworkStream s)
+    {
+        string peerPubB64 = PbReader.GetBytes(body, 2) is { } pb ? System.Text.Encoding.UTF8.GetString(pb) : "";
+        string peerMacHex = PbReader.GetBytes(body, 3) is { } pm ? System.Text.Encoding.UTF8.GetString(pm) : "";
+        string saltHex = PbReader.GetBytes(body, 4) is { } sb ? System.Text.Encoding.UTF8.GetString(sb) : "";
+        byte[] salt = saltHex.FromHex();
+        byte[] pwHash = Rfc2898DeriveBytes.Pbkdf2(DeviceCode, salt, 300000, HashAlgorithmName.SHA256, 32);
+        string pwHexLower = Convert.ToHexString(pwHash).ToLowerInvariant();
+        string authKeyHex;
+        using (var hmac = new HMACSHA256(pwHexLower.ToAsciiBytes()))
+            authKeyHex = Convert.ToHexString(hmac.ComputeHash(
+                ProtocolConsts.DevicePort.ToString().ToAsciiBytes())).ToLowerInvariant();
+        string expectedMac;
+        using (var hmac = new HMACSHA256(authKeyHex.ToAsciiBytes()))
+            expectedMac = Convert.ToHexString(hmac.ComputeHash(peerPubB64.ToAsciiBytes())).ToLowerInvariant();
+        if (!string.Equals(expectedMac, peerMacHex, StringComparison.OrdinalIgnoreCase))
+        {
+            WriteFrame(s, ProtocolConsts.CmdAuthExchangeAck,
+                PbWriter.Concat(
+                    PbWriter.Varint(1, ProtocolConsts.CmdAuthExchangeAck),
+                    PbWriter.Varint(2, 0)), 0);
+            return;
+        }
+
+        var curve = ECCurve.CreateFromOid(AesUtil.BrainpoolP256r1Oid);
+        using var ecdh = ECDiffieHellman.Create(curve);
+        var pubParams = ecdh.ExportParameters(includePrivateParameters: false);
+        string devicePubB64 = Convert.ToBase64String(AesUtil.CompressBrainpoolP256r1(pubParams.Q));
+        string deviceMacHex;
+        using (var hmac = new HMACSHA256(authKeyHex.ToAsciiBytes()))
+            deviceMacHex = Convert.ToHexString(hmac.ComputeHash(devicePubB64.ToAsciiBytes())).ToLowerInvariant();
+        if (CorruptAuthExchangeMac)
+            deviceMacHex = "00" + deviceMacHex[2..];
+
+        var (peerX, peerY) = AesUtil.DecompressBrainpoolP256r1(Convert.FromBase64String(peerPubB64));
+        using var peerKey = ECDiffieHellman.Create(new ECParameters
+        {
+            Curve = curve,
+            Q = new ECPoint { X = peerX, Y = peerY }
+        });
+        byte[] shared = ecdh.DeriveRawSecretAgreement(peerKey.PublicKey);
+        using (var h1 = new HMACSHA256(shared))
+            Token1 = h1.ComputeHash(ProtocolConsts.DeriveOne);
+        using (var h2 = new HMACSHA256(shared))
+            AesKey = h2.ComputeHash(ProtocolConsts.DeriveTwo);
+        UseGcm = true;
+
+        WriteFrame(s, ProtocolConsts.CmdAuthExchangeAck,
+            PbWriter.Concat(
+                PbWriter.Varint(1, ProtocolConsts.CmdAuthExchangeAck),
+                PbWriter.Varint(2, 1),
+                PbWriter.String(3, devicePubB64),
+                PbWriter.String(4, deviceMacHex)), 0);
     }
 
     // -- stream --------------------------------------------------------------

@@ -82,4 +82,81 @@ public class CryptoTests
         Assert.Equal(a, b);
         Assert.Equal(32, a.Length);
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(16)]
+    [InlineData(257)]
+    public void Gcm16_Roundtrip(int length)
+    {
+        byte[] key = RandomNumberGenerator.GetBytes(32);
+        byte[] iv = RandomNumberGenerator.GetBytes(16);
+        byte[] plain = RandomNumberGenerator.GetBytes(length);
+        byte[] ctAndTag = AesUtil.EncryptGcm16(key, iv, plain);
+        Assert.Equal(length + 16, ctAndTag.Length);
+        Assert.Equal(plain, AesUtil.DecryptGcm16(key, iv, ctAndTag));
+    }
+
+    [Fact]
+    public void Gcm16_TamperedTagOrCiphertext_Throws()
+    {
+        byte[] key = RandomNumberGenerator.GetBytes(32);
+        byte[] iv = RandomNumberGenerator.GetBytes(16);
+        byte[] plain = Encoding.UTF8.GetBytes("harmonyos-next-frame");
+        byte[] ctAndTag = AesUtil.EncryptGcm16(key, iv, plain);
+
+        byte[] badTag = (byte[])ctAndTag.Clone();
+        badTag[^1] ^= 0x01;
+        Assert.Throws<CryptographicException>(() => AesUtil.DecryptGcm16(key, iv, badTag));
+
+        byte[] badCt = (byte[])ctAndTag.Clone();
+        badCt[0] ^= 0x80;
+        Assert.Throws<CryptographicException>(() => AesUtil.DecryptGcm16(key, iv, badCt));
+    }
+
+    [Fact]
+    public void BrainpoolP256r1_CompressDecompress_Roundtrip()
+    {
+        var curve = ECCurve.CreateFromOid(AesUtil.BrainpoolP256r1Oid);
+        for (int i = 0; i < 16; i++)
+        {
+            using var ecdh = ECDiffieHellman.Create(curve);
+            var q = ecdh.ExportParameters(includePrivateParameters: false).Q;
+            byte[] compressed = AesUtil.CompressBrainpoolP256r1(q);
+            Assert.Equal(33, compressed.Length);
+            Assert.True(compressed[0] is 0x02 or 0x03);
+            var (x, y) = AesUtil.DecompressBrainpoolP256r1(compressed);
+            Assert.Equal(AesUtil.PadBigEndian32(q.X!), x);
+            Assert.Equal(AesUtil.PadBigEndian32(q.Y!), y);
+        }
+    }
+
+    [Fact]
+    public void BrainpoolP256r1_RejectsInvalidPoints()
+    {
+        // Wrong length / prefix
+        Assert.Throws<ProtocolException>(() => AesUtil.DecompressBrainpoolP256r1(new byte[32]));
+        byte[] badPrefix = new byte[33];
+        badPrefix[0] = 0x04;
+        Assert.Throws<ProtocolException>(() => AesUtil.DecompressBrainpoolP256r1(badPrefix));
+
+        // X >= p (all 0xFF)
+        byte[] outOfRange = new byte[33];
+        outOfRange[0] = 0x02;
+        Array.Fill(outOfRange, (byte)0xFF, 1, 32);
+        Assert.Throws<ProtocolException>(() => AesUtil.DecompressBrainpoolP256r1(outOfRange));
+
+        // Find an X < p where x^3 + ax + b is a non-residue (not on curve) and verify rejection
+        byte[] offCurve = new byte[33];
+        offCurve[0] = 0x02;
+        bool rejected = false;
+        for (byte candidate = 1; candidate < 64; candidate++)
+        {
+            offCurve[32] = candidate;
+            try { AesUtil.DecompressBrainpoolP256r1(offCurve); }
+            catch (ProtocolException) { rejected = true; break; }
+        }
+        Assert.True(rejected, "Expected at least one off-curve X coordinate to be rejected.");
+    }
 }

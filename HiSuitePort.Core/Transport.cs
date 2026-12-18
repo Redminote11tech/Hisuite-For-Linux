@@ -18,6 +18,7 @@ public sealed class Transport : IDisposable
     public string? CapturePath { get; }
     public string Host { get; }
     public int Port { get; }
+    public bool IsHdc { get; private set; }
 
     private Transport(TcpClient client, string host, int port, string? capturePath)
     {
@@ -31,24 +32,24 @@ public sealed class Transport : IDisposable
                 FileAccess.Write, FileShare.Read)) { AutoFlush = true };
     }
 
-    /// <summary>Create the adb forward and connect to the device agent.</summary>
+    /// <summary>Create an adb (or HarmonyOS HDC fallback) forward and connect to the device agent.</summary>
     public static Transport ConnectForwarded(string? serial = null,
         string? capturePath = null, int timeoutMs = 10_000)
     {
-        int port = EstablishForward(serial);
+        var binding = EstablishForwardBinding(serial);
         try
         {
-            var transport = Connect("127.0.0.1", port, capturePath, timeoutMs);
+            var transport = Connect("127.0.0.1", binding.Port, capturePath, timeoutMs, binding.IsHdc);
             transport._ownsForward = true;
             transport._forwardSerial = serial;
             return transport;
         }
-        catch { RemoveForward(serial, port); throw; }
+        catch { RemoveForward(serial, binding.Port, binding.IsHdc); throw; }
     }
 
     /// <summary>Second connection (stream channel) to an already-forwarded port.</summary>
     public static Transport Connect(string host, int port,
-        string? capturePath = null, int timeoutMs = 10_000)
+        string? capturePath = null, int timeoutMs = 10_000, bool isHdc = false)
     {
         var client = new TcpClient();
         try
@@ -57,12 +58,23 @@ public sealed class Transport : IDisposable
             client.ConnectAsync(host, port, timeout.Token).AsTask().GetAwaiter().GetResult();
             client.ReceiveTimeout = timeoutMs;
             client.SendTimeout = timeoutMs;
-            return new Transport(client, host, port, capturePath);
+            return new Transport(client, host, port, capturePath) { IsHdc = isHdc };
         }
         catch { client.Dispose(); throw; }
     }
 
-    public static int EstablishForward(string? serial)
+    public readonly record struct ForwardBinding(int Port, bool IsHdc);
+
+    private static int ReserveFreePort()
+    {
+        using var listener = new TcpListener(System.Net.IPAddress.Loopback, 0);
+        listener.Start();
+        return ((System.Net.IPEndPoint)listener.LocalEndpoint).Port;
+    }
+
+    public static int EstablishForward(string? serial) => EstablishForwardBinding(serial).Port;
+
+    public static ForwardBinding EstablishForwardBinding(string? serial)
     {
         var start = new System.Diagnostics.ProcessStartInfo("adb");
         if (!string.IsNullOrWhiteSpace(serial))
@@ -75,13 +87,51 @@ public sealed class Transport : IDisposable
         start.ArgumentList.Add("tcp:0");
         start.ArgumentList.Add($"tcp:{ProtocolConsts.DevicePort}");
         var result = AdbProcess.Run(start);
-        if (result.Code != 0 || !int.TryParse(result.Out.Trim(), out int port) || port is <= 0 or > 65535)
-            throw new ProtocolException("Could not establish adb forward: " + result.Err.Trim());
-        return port;
+        if (result.Code == 0 && int.TryParse(result.Out.Trim(), out int port) && port is > 0 and <= 65535)
+            return new ForwardBinding(port, IsHdc: false);
+
+        // Fallback to HarmonyOS HDC forwarding when adb is unavailable.
+        int hdcPort = ReserveFreePort();
+        var hdcStart = new System.Diagnostics.ProcessStartInfo("hdc");
+        if (!string.IsNullOrWhiteSpace(serial))
+        {
+            hdcStart.ArgumentList.Add("-t");
+            hdcStart.ArgumentList.Add(serial);
+        }
+        hdcStart.ArgumentList.Add("fport");
+        hdcStart.ArgumentList.Add($"tcp:{hdcPort}");
+        hdcStart.ArgumentList.Add($"tcp:{ProtocolConsts.DevicePort}");
+        try
+        {
+            var hdcResult = AdbProcess.Run(hdcStart);
+            if (hdcResult.Code == 0 && !hdcResult.Out.StartsWith("[Fail]", StringComparison.Ordinal) &&
+                hdcResult.Out.Contains("OK", StringComparison.OrdinalIgnoreCase))
+                return new ForwardBinding(hdcPort, IsHdc: true);
+            throw new ProtocolException("Could not establish adb or hdc forward: adb=" + result.Err.Trim() +
+                "; hdc=" + (hdcResult.Out + " " + hdcResult.Err).Trim());
+        }
+        catch (ProtocolException) { throw; }
+        catch (Exception e)
+        {
+            throw new ProtocolException("Could not establish adb forward (" + result.Err.Trim() + ") or hdc forward (" + e.Message + ")");
+        }
     }
 
-    public static void RemoveForward(string? serial, int port)
+    public static void RemoveForward(string? serial, int port, bool isHdc = false)
     {
+        if (isHdc)
+        {
+            var hdcStart = new System.Diagnostics.ProcessStartInfo("hdc");
+            if (!string.IsNullOrWhiteSpace(serial))
+            { hdcStart.ArgumentList.Add("-t"); hdcStart.ArgumentList.Add(serial); }
+            hdcStart.ArgumentList.Add("fport");
+            hdcStart.ArgumentList.Add("rm");
+            hdcStart.ArgumentList.Add($"tcp:{port}");
+            hdcStart.ArgumentList.Add($"tcp:{ProtocolConsts.DevicePort}");
+            try { AdbProcess.Run(hdcStart); }
+            catch (Exception e) { PortLog.Warn("Could not remove hdc forward: " + e.Message); }
+            return;
+        }
         var start = new System.Diagnostics.ProcessStartInfo("adb");
         if (!string.IsNullOrWhiteSpace(serial))
         { start.ArgumentList.Add("-s"); start.ArgumentList.Add(serial); }
@@ -101,11 +151,14 @@ public sealed class Transport : IDisposable
     public Stream Stream => _stream;
 
     /// <summary>Send an AT line and consume the "\r\nOK\r\n" reply.</summary>
-    public void AtCommand(string cmd)
+    public void AtCommand(string cmd) => AtCommandRaw(cmd + "\r\n");
+
+    /// <summary>Send raw AT bytes (already including any \r\n or randomCode) and consume "\r\nOK\r\n".</summary>
+    public void AtCommandRaw(string rawCmd)
     {
-        byte[] bytes = Encoding.ASCII.GetBytes(cmd + "\r\n");
+        byte[] bytes = Encoding.ASCII.GetBytes(rawCmd);
         Capture(">>", bytes);
-        PortLog.Info($"AT -> {cmd}");
+        PortLog.Info($"AT -> {rawCmd.Replace("\r", "\\r").Replace("\n", "\\n")}");
         _stream.Write(bytes);
         var buf = new List<byte>(16);
         byte[] one = new byte[1];
@@ -150,6 +203,6 @@ public sealed class Transport : IDisposable
         _captureWriter?.Dispose();
         _stream.Dispose();
         _client.Dispose();
-        if (_ownsForward) RemoveForward(_forwardSerial, Port);
+        if (_ownsForward) RemoveForward(_forwardSerial, Port, IsHdc);
     }
 }
